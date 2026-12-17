@@ -7,9 +7,11 @@ import { HistoryTimelineRail } from '@/components/history/HistoryTimelineRail';
 import { ConsultationComposer } from '@/components/opd/ConsultationComposer';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { BrandedLoader } from '@/components/ui/BrandedLoader';
+import { useOpdKeyboardNavigation } from '@/hooks/useOpdKeyboardNavigation';
 
 export default function OpdPage() {
   const searchInputRef = useRef<HTMLInputElement>(null);
+  useOpdKeyboardNavigation({ searchInputRef });
 
   const {
     selectedPatient,
@@ -112,7 +114,10 @@ export default function OpdPage() {
   return (
     <main className="content-reveal flex-1 p-4 sm:p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
       {/* Pane 1 (Left 3 cols): Find Patient */}
-      <div className="lg:col-span-3 h-full">
+      <div
+        className="lg:col-span-3 h-full"
+        data-opd-column="patients"
+      >
         <PatientSearchRail
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -124,12 +129,18 @@ export default function OpdPage() {
       </div>
 
       {/* Pane 2 (Center 4 cols): Patient Banner, Sparkline & Historical Timeline */}
-      <div className="lg:col-span-4 h-full">
+      <div
+        className="lg:col-span-4 h-full"
+        data-opd-column="history"
+      >
         <HistoryTimelineRail patient={selectedPatient} />
       </div>
 
       {/* Pane 3 (Right 5 cols): Consultation Composer & Prescription Builder */}
-      <div className="lg:col-span-5 h-full">
+      <div
+        className="lg:col-span-5 h-full"
+        data-opd-column="editor"
+      >
         <ConsultationComposer
           key={selectedPatient.id}
           patient={selectedPatient}

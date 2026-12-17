@@ -63,6 +63,7 @@ export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 							type="button"
 							aria-pressed={isSelected}
 							onClick={() => onSelectReaction(reaction)}
+							data-opd-focusable
 							className="group relative z-10 flex flex-col items-center gap-2 px-1 cursor-pointer focus:outline-none"
 						>
 							<span

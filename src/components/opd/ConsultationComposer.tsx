@@ -104,6 +104,41 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     feeStatus,
   ]);
 
+  const handleAddRemedyWithFocus = useCallback(() => {
+    const nextIndex = prescriptions.length;
+    handleAddRemedy();
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>(
+          `[data-prescription-index="${nextIndex}"][data-prescription-field="remedy"]`
+        )
+        ?.focus();
+    });
+  }, [handleAddRemedy, prescriptions.length]);
+
+  const handleRemoveRemedyWithFocus = useCallback(
+    (index: number) => {
+      handleRemoveRemedy(index);
+      const nextIndex = index < prescriptions.length - 1 ? index : index - 1;
+      requestAnimationFrame(() => {
+        if (nextIndex >= 0) {
+          document
+            .querySelector<HTMLElement>(
+              `[data-prescription-index="${nextIndex}"][data-prescription-field="remedy"]`
+            )
+            ?.focus();
+        } else {
+          document
+            .querySelector<HTMLElement>(
+              '[data-opd-focusable][title*="Add Medicine"]'
+            )
+            ?.focus();
+        }
+      });
+    },
+    [handleRemoveRemedy, prescriptions.length]
+  );
+
   // Global & OPD Keyboard Shortcuts Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -128,7 +163,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
       // 3. Alt + A: Add Medicine Row
       if (e.altKey && (e.key === 'a' || e.key === 'A')) {
         e.preventDefault();
-        handleAddRemedy();
+        handleAddRemedyWithFocus();
         return;
       }
 
@@ -148,8 +183,15 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleSave, handleRepeatLastRx, handleAddRemedy, setReaction, singleKeyShortcutsEnabled]);
+    const handleCustomSave = () => {
+      void handleSave();
+    };
+    window.addEventListener('nuskha:save-consultation', handleCustomSave);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('nuskha:save-consultation', handleCustomSave);
+    };
+  }, [handleSave, handleRepeatLastRx, handleAddRemedyWithFocus, setReaction, singleKeyShortcutsEnabled]);
 
   return (
     <section className="rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-5 sm:gap-6 h-full overflow-y-auto">
@@ -168,6 +210,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         <button
           type="button"
           onClick={handleRepeatLastRx}
+          data-opd-focusable
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full hover:shadow-xs text-xs font-bold transition-all active:scale-98 cursor-pointer`}
           title="Repeat Previous Prescription (Alt+R)"
         >
@@ -188,6 +231,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         </label>
         <textarea
           id="complaints"
+        data-opd-focusable
           rows={3}
           value={symptoms}
           onChange={(e) => setSymptoms(e.target.value)}
@@ -204,7 +248,8 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           </span>
           <button
             type="button"
-            onClick={handleAddRemedy}
+            onClick={handleAddRemedyWithFocus}
+            data-opd-focusable
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-2xl font-bold text-brand-primary hover:text-white transition-colors cursor-pointer"
             title="Add Medicine Row (Alt+A)"
           >
@@ -216,12 +261,13 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           {prescriptions.map((prescriptionItem, idx) => (
             <PrescriptionRow
               key={prescriptionItem.id}
+              index={idx}
               prescription={prescriptionItem}
               isSearchActive={activeRemedySearchIndex === idx}
               onOpenSearch={() => setActiveRemedySearchIndex(idx)}
               onCloseSearch={() => setActiveRemedySearchIndex(null)}
               onUpdateField={(field, value) => handleUpdateRemedy(idx, field, value)}
-              onRemove={() => handleRemoveRemedy(idx)}
+              onRemove={() => handleRemoveRemedyWithFocus(idx)}
             />
           ))}
         </div>
@@ -242,6 +288,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           </label>
           <input
             id="doctor-notes"
+            data-opd-focusable
             type="text"
             value={doctorNotes}
             onChange={(e) => setDoctorNotes(e.target.value)}
@@ -260,6 +307,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           <div className="relative flex items-center">
             <input
               id="fee"
+              data-opd-focusable
               type="number"
               value={fee}
               onChange={(e) => setFee(Number(e.target.value))}
@@ -280,6 +328,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           type="button"
           disabled={isSubmitting}
           onClick={() => void handleSave()}
+          data-opd-focusable
           className="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-white shadow-md flex items-center justify-center gap-2 text-md font-bold transition-all active:scale-98 cursor-pointer"
           title="Save & Proceed to Next Patient (Ctrl + Enter)"
         >

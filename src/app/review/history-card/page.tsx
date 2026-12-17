@@ -39,7 +39,7 @@ const visit: PastVisit = {
 export default function ReviewHistoryCardPage() {
   return (
     <main className="min-h-screen bg-brand-surface p-6">
-      <div className="w-full max-w-[440px]">
+      <div className="w-full max-w-110">
         <OpdHistoryVisitCard visit={visit} patientName="Saeedullah Khan" isLatest />
       </div>
     </main>

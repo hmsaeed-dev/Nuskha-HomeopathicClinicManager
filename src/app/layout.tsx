@@ -4,7 +4,7 @@ import { AppShell } from '@/components/layout/AppShell';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://nuskha.clinic'),
-  title: 'Nuskha — Dr. Aslam Homoeopathic Clinic',
+  title: 'Nuskha — Homoeopathic Clinic',
   description: 'High-throughput clinical consultation & patient record management system',
   manifest: '/manifest.json',
   icons: {
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'Nuskha — Dr. Aslam Homoeopathic Clinic',
-    description: 'High-throughput clinical consultation & patient record management system',
+    title: 'Nuskha — Homoeopathic Clinic',
+    description: 'Clinical consultation & patient record management system',
     images: [
       {
         url: '/og-image.png',

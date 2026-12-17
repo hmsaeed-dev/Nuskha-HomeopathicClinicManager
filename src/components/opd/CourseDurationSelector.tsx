@@ -65,6 +65,7 @@ export const CourseDurationSelector: React.FC<CourseDurationSelectorProps> = ({
                 type="button"
                 onClick={() => onChangeDuration(option.days)}
                 aria-pressed={isSelected}
+                data-opd-focusable
                 className="group flex flex-col items-center gap-2 cursor-pointer focus:outline-none select-none"
               >
                 <div

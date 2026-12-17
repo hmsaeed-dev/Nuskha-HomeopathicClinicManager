@@ -246,9 +246,14 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 										setSelectedPatientId(patientItem.id)
 									}
 									onKeyDown={(event) => {
-										if (event.key === "Enter" || event.key === " ") {
+										if (
+											event.key === "Enter" ||
+											event.key === " "
+										) {
 											event.preventDefault();
-											setSelectedPatientId(patientItem.id);
+											setSelectedPatientId(
+												patientItem.id,
+											);
 										}
 									}}
 									className={`group p-3 rounded-xl flex items-center gap-2.5 cursor-pointer transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
@@ -320,7 +325,9 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 											</p>
 											<p className="pt-1.5 font-light text-xs flex items-center gap-1">
 												<MapPin className="w-4 h-4 shrink-0" />
-												<span>{patientItem.locality}</span>
+												<span>
+													{patientItem.locality}
+												</span>
 											</p>
 										</div>
 									</div>
@@ -338,41 +345,31 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 				{selectedPatient ? (
 					<>
 						{/* 1. Header Card (Patient Identity in Brand Hero Dark Green) */}
-						<div
-							className="rounded-2xl bg-brand-primary-dark text-white p-5 shadow-sm flex flex-col gap-4 shrink-0 transition-colors duration-200"
-						>
+						<div className="rounded-2xl bg-brand-primary-dark text-white p-5 shadow-sm flex flex-col gap-4 shrink-0 transition-colors duration-200">
 							<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 								<div className="flex flex-col gap-1">
 									<div className="flex items-center gap-2.5 flex-wrap">
 										<h1 className="font-display text-2xl font-bold tracking-tight text-white">
 											{selectedPatient.fullName}
 										</h1>
-										<span
-											className="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-white/20 border border-white/25 text-white"
-										>
+										<span className="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-white/20 border border-white/25 text-white">
 											{selectedPatient.age} yrs
 										</span>
 									</div>
 
-									<p
-										className="text-xs text-white/80 flex items-center gap-2 flex-wrap font-medium"
-									>
+									<p className="text-xs text-white/80 flex items-center gap-2 flex-wrap font-medium">
 										<span className="font-bold text-white">
 											{selectedPatient.relationType}{" "}
 											{selectedPatient.relativeName}
 										</span>
 										<span>·</span>
 										<span className="flex items-center gap-1 font-semibold">
-											<MapPin
-												className="w-3.5 h-3.5 text-brand-primary-light"
-											/>
+											<MapPin className="w-3.5 h-3.5 text-brand-primary-light" />
 											{selectedPatient.locality}
 										</span>
 										<span>·</span>
 										<span className="flex items-center gap-1 font-mono font-bold">
-											<Phone
-												className="w-3.5 h-3.5 text-brand-primary-light"
-											/>
+											<Phone className="w-3.5 h-3.5 text-brand-primary-light" />
 											{selectedPatient.phone}
 										</span>
 									</p>
@@ -385,18 +382,35 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 											type="button"
 											onClick={async () => {
 												try {
-													await settlePatientDues(selectedPatient.id);
-													playUiCue("settle", audioChimeEnabled);
+													await settlePatientDues(
+														selectedPatient.id,
+													);
+													playUiCue(
+														"settle",
+														audioChimeEnabled,
+													);
 												} catch (err) {
-													console.error("Failed to settle patient dues:", err);
-												playUiCue("error", audioChimeEnabled);
+													console.error(
+														"Failed to settle patient dues:",
+														err,
+													);
+													playUiCue(
+														"error",
+														audioChimeEnabled,
+													);
 												}
 											}}
 											className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white text-xs font-bold shadow-md transition-all active:scale-98 cursor-pointer animate-in fade-in"
 											title={`Click to settle outstanding dues of ${formatCurrency(totalDue, clinicConfig.currency)}`}
 										>
 											<CheckCircle2 className="w-3.5 h-3.5" />
-											<span>Settle Due: {formatCurrency(totalDue, clinicConfig.currency)}</span>
+											<span>
+												Settle Due:{" "}
+												{formatCurrency(
+													totalDue,
+													clinicConfig.currency,
+												)}
+											</span>
 										</button>
 									)}
 
@@ -428,7 +442,9 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 									<button
 										type="button"
 										onClick={() =>
-											onSelectPatientForOPD(selectedPatient)
+											onSelectPatientForOPD(
+												selectedPatient,
+											)
 										}
 										className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-content-primary hover:bg-brand-surface text-xs font-bold shadow-md transition-all active:scale-98 shrink-0 cursor-pointer"
 									>
@@ -443,9 +459,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 							{selectedPatient.chiefComplaints &&
 								selectedPatient.chiefComplaints.length > 0 && (
 									<div className="flex items-center gap-2 flex-wrap pt-2">
-										<span
-											className="text-[11px] font-bold text-brand-primary-light"
-										>
+										<span className="text-[11px] font-bold text-brand-primary-light">
 											Active Complaints:
 										</span>
 										{selectedPatient.chiefComplaints.map(
@@ -458,9 +472,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 														{cc.name}
 													</span>
 													{cc.duration && (
-														<span
-															className="text-[10px] font-medium text-brand-primary-light"
-														>
+														<span className="text-[10px] font-medium text-brand-primary-light">
 															({cc.duration})
 														</span>
 													)}
@@ -528,11 +540,18 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 								</span>
 								<div className="flex items-center justify-between">
 									<span className="font-mono text-sm font-bold text-content-primary">
-										{formatCurrency(totalPaid, clinicConfig.currency)}
+										{formatCurrency(
+											totalPaid,
+											clinicConfig.currency,
+										)}
 									</span>
 									{totalDue > 0 && (
 										<span className="text-[10px] font-bold text-white bg-reaction-aggravated px-1.5 py-0.5 rounded shadow-2xs">
-											Due: {formatCurrency(totalDue, clinicConfig.currency)}
+											Due:{" "}
+											{formatCurrency(
+												totalDue,
+												clinicConfig.currency,
+											)}
 										</span>
 									)}
 								</div>
@@ -544,8 +563,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 							<div className="flex flex-col gap-2 p-4 rounded-xl bg-brand-surface-subtle">
 								<span className="text-xs font-bold text-content-primary flex items-center gap-1.5">
 									<Pill className="w-3.5 h-3.5 text-brand-primary" />
-									Remedies (
-									{lifetimeRemedies.length})
+									Remedies ({lifetimeRemedies.length})
 								</span>
 								<div className="flex flex-wrap gap-1.5">
 									{lifetimeRemedies.map((rem, idx) => (
@@ -565,8 +583,8 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 							<div className="flex items-center justify-between pt-1">
 								<h3 className="font-display text-sm font-bold text-content-primary flex items-center gap-1.5">
 									<FileText className="w-4 h-4 text-brand-primary" />
-									History (
-									{selectedPatient.pastVisits.length}{" "})
+									History ({selectedPatient.pastVisits.length}{" "}
+									)
 								</h3>
 							</div>
 
@@ -587,13 +605,15 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 												}
 												isLatest={index === 0}
 												currency={clinicConfig.currency}
-												patientName={selectedPatient.fullName}
+												patientName={
+													selectedPatient.fullName
+												}
 												onOpen={
 													onOpenVisit
 														? (visit) =>
 																onOpenVisit(
 																	selectedPatient.id,
-																	visit.id
+																	visit.id,
 																)
 														: undefined
 												}
@@ -613,7 +633,10 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 							height={48}
 							className="w-12 h-12 object-contain opacity-35"
 						/>
-						<p>Select a patient from the left roster to view their complete dossier.</p>
+						<p>
+							Select a patient from the left roster to view their
+							complete dossier.
+						</p>
 					</div>
 				)}
 			</main>
@@ -639,7 +662,11 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 								? { opacity: 0, transition: { duration: 0 } }
 								: { opacity: 0, transition: exitTransition }
 						}
-						transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
+						transition={
+							shouldReduceMotion
+								? { duration: 0 }
+								: enterTransition
+						}
 						onMouseDown={(event) => {
 							if (event.target === event.currentTarget) {
 								setIsDeleteConfirmOpen(false);
@@ -649,14 +676,25 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 						<motion.div
 							key="delete-surface"
 							className="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-border-subtle flex flex-col gap-4"
-							initial={shouldReduceMotion ? fadeInitial : scaleInitial}
-							animate={shouldReduceMotion ? fadeAnimate : scaleAnimate}
+							initial={
+								shouldReduceMotion ? fadeInitial : scaleInitial
+							}
+							animate={
+								shouldReduceMotion ? fadeAnimate : scaleAnimate
+							}
 							exit={
 								shouldReduceMotion
-									? { opacity: 0, transition: { duration: 0 } }
+									? {
+											opacity: 0,
+											transition: { duration: 0 },
+										}
 									: scaleExit
 							}
-							transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
+							transition={
+								shouldReduceMotion
+									? { duration: 0 }
+									: enterTransition
+							}
 							onMouseDown={(event) => event.stopPropagation()}
 						>
 							<div className="flex items-center gap-3">
@@ -665,20 +703,24 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 								</div>
 								<div className="flex flex-col">
 									<h3 className="font-display text-sm font-bold text-content-primary">
-										Delete Patient Record?
+										Are you sure to delete this patient record?
 									</h3>
 									<p className="text-xs text-content-secondary font-medium">
-										{deleteTarget.fullName} ({deleteTarget.mrn})
+										{deleteTarget.fullName} (
+										{deleteTarget.mrn})
 									</p>
 								</div>
 							</div>
 							<p className="text-xs text-content-secondary leading-relaxed">
-								Are you sure you want to remove this patient record? This will permanently delete the patient dossier and consultation history from the current session.
+								This will permanently delete the patient record
+								and consultation history.
 							</p>
 							<div className="flex items-center justify-end gap-2 pt-2 border-t border-border-subtle">
 								<button
 									type="button"
-									onClick={() => setIsDeleteConfirmOpen(false)}
+									onClick={() =>
+										setIsDeleteConfirmOpen(false)
+									}
 									className="px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-brand-surface-subtle text-content-secondary hover:text-content-primary text-xs font-bold transition-all cursor-pointer"
 								>
 									Cancel
@@ -687,10 +729,15 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 									type="button"
 									onClick={async () => {
 										try {
-											await deletePatient(deleteTarget.id);
+											await deletePatient(
+												deleteTarget.id,
+											);
 											setIsDeleteConfirmOpen(false);
 										} catch (err) {
-											console.error("Failed to archive patient:", err);
+											console.error(
+												"Failed to archive patient:",
+												err,
+											);
 										}
 									}}
 									className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs active:scale-98 transition-all cursor-pointer"

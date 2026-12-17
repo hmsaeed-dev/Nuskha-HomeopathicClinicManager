@@ -133,14 +133,14 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
       <div className="flex flex-col gap-3 flex-1 overflow-hidden">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-content-primary">
-            Recent Context
+            History
           </h2>
           <Link
             href="/patients"
             className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors"
             title="Open complete medical record in Patients"
           >
-            <span>Full History ({patient.pastVisits.length})</span>
+            <span>Details</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -150,7 +150,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             <div className="text-center py-12 text-xs text-content-secondary bg-brand-surface-subtle rounded-2xl p-6 shadow-2xs">
               No past visits.
               <div className="mt-1 text-xs text-brand-primary font-bold">
-                First visit today.
+                First Visit.
               </div>
             </div>
           ) : (

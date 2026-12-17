@@ -59,7 +59,16 @@ export const OpdHistoryVisitCard: React.FC<OpdHistoryVisitCardProps> = ({
   return (
     <article
       data-visit-id={visit.id}
-      className={`rounded-2xl border bg-white p-4 shadow-2xs ${
+      data-opd-focusable
+      tabIndex={isLatest ? 0 : -1}
+      role="button"
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onEdit?.(visit);
+        }
+      }}
+      className={`rounded-2xl border bg-white p-4 shadow-2xs cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
         isFocused
           ? 'border-brand-primary ring-2 ring-brand-primary/25 bg-brand-primary-container/30 focus-settle'
           : isLatest

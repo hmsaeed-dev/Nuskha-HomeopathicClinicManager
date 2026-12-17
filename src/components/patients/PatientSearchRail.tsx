@@ -33,6 +33,7 @@ export const PatientSearchRail: React.FC<PatientSearchRailProps> = ({
 						value={searchQuery}
 						onChange={(e) => onSearchChange(e.target.value)}
 						placeholder="Search by Name"
+						data-opd-focusable
 						className="w-full pl-3 pr-14 py-2.5 rounded-xl bg-white text-sm text-content-primary font-medium placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary transition-all shadow-2xs border border-border-subtle"
 					/>
 					<Search className="w-4 h-4 text-content-secondary absolute right-3 pointer-events-none" />
@@ -68,7 +69,9 @@ export const PatientSearchRail: React.FC<PatientSearchRailProps> = ({
 								<div
 									key={patient.id}
 									role="button"
-									tabIndex={0}
+									tabIndex={isSelected ? 0 : -1}
+									data-opd-focusable
+									data-patient-id={patient.id}
 									onClick={() => onSelectPatient(patient)}
 									onKeyDown={(event) => {
 										if (event.key === 'Enter' || event.key === ' ') {

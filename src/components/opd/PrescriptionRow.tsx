@@ -11,6 +11,7 @@ import {
 
 interface PrescriptionRowProps {
   prescription: PrescriptionItem;
+  index: number;
   isSearchActive: boolean;
   onOpenSearch: () => void;
   onCloseSearch: () => void;
@@ -20,6 +21,7 @@ interface PrescriptionRowProps {
 
 export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
   prescription,
+  index,
   isSearchActive,
   onOpenSearch,
   onCloseSearch,
@@ -53,11 +55,18 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setHighlightedIndex((prev) => (prev - 1 + filteredRemedies.length) % filteredRemedies.length);
-    } else if (e.key === 'Enter' || e.key === 'Tab') {
+    } else if (e.key === 'Enter') {
       if (filteredRemedies[highlightedIndex]) {
         e.preventDefault();
         onUpdateField('remedy', filteredRemedies[highlightedIndex]);
         onCloseSearch();
+        requestAnimationFrame(() => {
+          document
+            .querySelector<HTMLElement>(
+              `[data-prescription-index="${index}"][data-prescription-field="potency"]`
+            )
+            ?.focus();
+        });
       }
     } else if (e.key === 'Escape') {
       e.preventDefault();
@@ -80,6 +89,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
             <input
               type="text"
               value={prescription.remedy}
+              data-opd-focusable
+              data-prescription-index={index}
+              data-prescription-field="remedy"
               onFocus={onOpenSearch}
               onKeyDown={handleInputKeyDown}
               onChange={handleInputChange}
@@ -122,6 +134,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
           <select
             value={prescription.potency}
             onChange={(e) => onUpdateField('potency', e.target.value)}
+            data-opd-focusable
+            data-prescription-index={index}
+            data-prescription-field="potency"
             className="w-full px-2 py-2 rounded-lg bg-white shadow-2xs text-xs font-mono font-bold text-brand-primary border border-border-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
           >
             {COMMON_POTENCIES.map((potency) => (
@@ -137,6 +152,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
           <select
             value={prescription.vehicle}
             onChange={(e) => onUpdateField('vehicle', e.target.value as DispensingVehicle)}
+            data-opd-focusable
+            data-prescription-index={index}
+            data-prescription-field="vehicle"
             className="w-full px-2 py-2 rounded-lg bg-white shadow-2xs text-[11px] font-bold text-content-primary border border-border-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
           >
             {DISPENSING_VEHICLES.map((vehicle) => (
@@ -152,6 +170,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
           <button
             type="button"
             onClick={onRemove}
+            data-opd-focusable
+            data-prescription-index={index}
+            data-prescription-field="remove"
             className="p-1 rounded text-content-secondary hover:bg-primary transition-colors cursor-pointer"
             title="Remove medicine"
           >
