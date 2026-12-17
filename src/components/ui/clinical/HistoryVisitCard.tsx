@@ -19,6 +19,7 @@ export interface HistoryVisitCardProps {
   /** Live currency symbol from clinic settings. */
   currency: string;
   patientName?: string;
+  compact?: boolean;
   className?: string;
 }
 
@@ -31,6 +32,7 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
   isFocused = false,
   currency,
   patientName,
+  compact = false,
   className = "",
 }) => {
   const feeStatus = getFeeStatusMeta(visit.feeStatus as FeeStatus);
@@ -51,7 +53,9 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
             }
           : undefined
       }
-      className={`rounded-2xl bg-white border p-4 sm:p-5 shadow-2xs hover:shadow-xs transition-all flex flex-col gap-3.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
+      className={`rounded-2xl bg-white border ${
+        compact ? "p-3.5 gap-2.5" : "p-4 sm:p-5 gap-3.5"
+      } shadow-2xs hover:shadow-xs transition-all flex flex-col group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
         isFocused
           ? "border-brand-primary ring-2 ring-brand-primary/25 bg-brand-primary-container/30 focus-settle"
           : isLatest
@@ -93,44 +97,48 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
       </header>
 
       {/* 2. Clinical Narrative: Symptoms */}
-      <div className="label-caption !text-content-primary">
+      <div className={`label-caption !text-content-primary ${compact ? "line-clamp-2" : ""}`}>
         <span className="font-bold">Symptoms: </span>
         <span>{visit.symptoms}</span>
       </div>
 
       {/* 3. Prescribed Remedies */}
       {visit.prescriptions && visit.prescriptions.length > 0 && (
-        <div className="flex flex-wrap gap-2 pt-0.5">
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
           {visit.prescriptions.map((rx, idx) => (
             <RemedyPill
               key={rx.id || `${rx.remedy}-${idx}`}
               prescription={rx}
-              size="md"
+              size={compact ? "sm" : "md"}
             />
           ))}
         </div>
       )}
 
-      {/* 4. Footer: Doctor Notes (Left) & Fee Accounting (Right) */}
-      <footer className="flex items-center justify-between gap-3 text-xs pt-2.5 border-t border-border-subtle/60">
-        {/* Doctor's Notes / Follow-up */}
-        <div className="flex items-center gap-1.5 truncate max-w-[65%] label-caption">
-          <Clock className="w-3.5 h-3.5 text-content-secondary shrink-0" />
-          <span className="truncate">
-            {visit.doctorNotes || "Follow-up consultation logged."}
-          </span>
-        </div>
+      {/* 4. Footer: Doctor Notes / Follow-up & (in full mode) Fee Accounting */}
+      {(!compact || Boolean(visit.doctorNotes)) && (
+        <footer className={`flex items-center justify-between gap-3 text-xs ${compact ? "pt-2" : "pt-2.5"} border-t border-border-subtle/60`}>
+          {/* Doctor's Notes / Follow-up */}
+          <div className={`flex items-center gap-1.5 truncate ${compact ? "max-w-full" : "max-w-[65%]"} label-caption`}>
+            <Clock className="w-3.5 h-3.5 text-content-secondary shrink-0" />
+            <span className="truncate">
+              {visit.doctorNotes || "Follow-up consultation logged."}
+            </span>
+          </div>
 
-        {/* Fee & Payment Status */}
-        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-          <span className="font-mono font-bold text-content-primary text-xs">
-            {formatCurrency(visit.fee, currency)}
-          </span>
-          <span className={`label-chip ${feeStatus.badgeClass}`}>
-            {feeStatus.label}
-          </span>
-        </div>
-      </footer>
+          {/* Fee & Payment Status (shown in full archive view) */}
+          {!compact && (
+            <div className="flex items-center gap-1.5 shrink-0 ml-auto">
+              <span className="font-mono font-bold text-content-primary text-xs">
+                {formatCurrency(visit.fee, currency)}
+              </span>
+              <span className={`label-chip ${feeStatus.badgeClass}`}>
+                {feeStatus.label}
+              </span>
+            </div>
+          )}
+        </footer>
+      )}
     </article>
   );
 };

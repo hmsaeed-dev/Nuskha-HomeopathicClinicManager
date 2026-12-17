@@ -135,11 +135,11 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 	}, [selectedPatient]);
 
 	return (
-		<div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+		<div className="grid grid-cols-1 lg:grid-cols-[3fr_7fr] gap-5 lg:gap-6 items-start">
 			{/* ============================================================== */}
-			{/* LEFT PANE (40% width / 5 cols): Master Patient Directory Roster */}
+			{/* LEFT PANE (30% width): Master Patient Directory Roster         */}
 			{/* ============================================================== */}
-			<aside className="lg:col-span-5 rounded-2xl p-4 flex flex-col gap-4">
+			<aside className="rounded-2xl p-4 flex flex-col gap-4">
 				{/* Top Search & Filter Bar */}
 				<div className="flex flex-col gap-2.5 shrink-0">
 					<div className="flex items-center justify-between">
@@ -318,9 +318,9 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 			</aside>
 
 			{/* ============================================================== */}
-			{/* RIGHT PANE (60% width / 7 cols): Patient Dossier & Case Archive */}
+			{/* RIGHT PANE (70% width): Patient Dossier & Case Archive         */}
 			{/* ============================================================== */}
-			<main className="lg:col-span-7 rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-5">
+			<main className="rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-5">
 				{selectedPatient ? (
 					<>
 						{/* 1. Header Card (Patient Identity in Brand Hero Dark Green) */}
