@@ -22,6 +22,7 @@ import {
 import { Patient } from "@/types";
 import { usePatientsContext } from "@/context/PatientsContext";
 import { useSettingsContext } from "@/context/SettingsContext";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { EditPatientModal } from "@/components/patients/EditPatientModal";
 import { formatCurrency } from "@/utils/formatters";
 import { parseDisplayDateToClinicDate } from "@/lib/clinicDate";
@@ -61,6 +62,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 	const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 	const [deleteTarget, setDeleteTarget] = useState<Patient | null>(null);
 	const shouldReduceMotion = useReducedMotion() ?? false;
+	useBodyScrollLock(isDeleteConfirmOpen);
 
 	// Compute stats and filtered patient list
 	const filteredPatients = useMemo(() => {

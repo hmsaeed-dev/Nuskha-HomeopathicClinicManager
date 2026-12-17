@@ -13,6 +13,7 @@ import { useSettingsContext } from '@/context/SettingsContext';
 import { playUiCue } from '@/utils/sound';
 import { formatLastVisitLabel, getClinicDateString } from '@/lib/clinicDate';
 import { usePresence } from '@/hooks/usePresence';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 interface NewPatientDrawerProps {
   isOpen: boolean;
@@ -42,6 +43,7 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { isMounted, isVisible } = usePresence(isOpen);
+  useBodyScrollLock(isOpen);
 
   if (!isMounted) return null;
 

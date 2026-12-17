@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X, UserCheck, MapPin, Phone, User, Calendar } from "lucide-react";
 import { Gender, Patient, RelationType } from "@/types";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import {
   enterTransition,
   exitTransition,
@@ -34,6 +35,7 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
 }) => {
 	const [renderedPatient, setRenderedPatient] = useState<Patient | null>(patient);
 	const shouldReduceMotion = useReducedMotion() ?? false;
+	useBodyScrollLock(isOpen && Boolean(renderedPatient));
 
 	// Keep the last patient mounted through the exit transition.
 	if (patient && patient.id !== renderedPatient?.id) {

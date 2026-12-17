@@ -22,6 +22,7 @@ import { usePatientsContext } from '@/context/PatientsContext';
 import { playSuccessChime } from '@/utils/sound';
 import { REACTIONS } from '@/constants/vocab';
 import { usePresence } from '@/hooks/usePresence';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 interface ShortcutItem {
   id: string;
@@ -169,6 +170,7 @@ export const SettingsModal: React.FC = () => {
   const [syncedDurationKey, setSyncedDurationKey] = useState(durationOptionsKey);
   const [durationOptionsInput, setDurationOptionsInput] = useState(durationOptionsKey);
   const { isMounted, isVisible } = usePresence(isSettingsOpen);
+  useBodyScrollLock(isSettingsOpen);
 
   // Render-time state adjustment keeps the draft in step with settings loaded
   // from the database without an extra cascading effect render.
