@@ -43,7 +43,7 @@ export const CourseDurationSelector: React.FC<CourseDurationSelectorProps> = ({
       <div className="relative py-2 px-1">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-7 h-[2px] -translate-y-1/2 rounded-full bg-border-subtle overflow-hidden"
+          className="pointer-events-none absolute top-7 h-0.5 -translate-y-1/2 rounded-full bg-border-subtle overflow-hidden"
           style={{ left: trackInset, right: trackInset }}
         >
           <div
@@ -97,7 +97,7 @@ export const CourseDurationSelector: React.FC<CourseDurationSelectorProps> = ({
                   {option.subLabel && (
                     <span
                       className={`label-micro ${
-                        isSelected ? "!text-brand-primary/80" : ""
+                        isSelected ? "text-brand-primary/80!" : ""
                       }`}
                     >
                       {option.subLabel}

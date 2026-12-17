@@ -13,7 +13,7 @@ import { formatCurrency } from '@/utils/formatters';
 import { playUiCue } from '@/utils/sound';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { useSettingsContext } from '@/context/SettingsContext';
-import { HistoryVisitCard } from '@/components/ui/clinical';
+import { OpdHistoryVisitCard } from './OpdHistoryVisitCard';
 
 interface HistoryTimelineRailProps {
   patient: Patient;
@@ -156,15 +156,13 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           ) : (
             <div className="flex flex-col gap-2.5 my-1">
               {recentVisits.map((visit, index) => (
-                <HistoryVisitCard
+                <OpdHistoryVisitCard
                   key={visit.id}
                   visit={visit}
                   isLatest={index === 0}
                   isFocused={visit.id === focusedVisitId}
                   onEdit={onEditVisit}
-                  currency={clinicConfig.currency}
                   patientName={patient.fullName}
-                  compact
                 />
               ))}
             </div>
