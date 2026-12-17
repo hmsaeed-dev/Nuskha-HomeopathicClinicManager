@@ -1,8 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X, UserCheck, MapPin, Phone, User, Calendar } from "lucide-react";
 import { Gender, Patient, RelationType } from "@/types";
+import {
+  enterTransition,
+  exitTransition,
+  fadeAnimate,
+  fadeInitial,
+  scaleAnimate,
+  scaleExit,
+  scaleInitial,
+} from "@/lib/motion";
 import {
   GenderOptions,
   LocalityOptions,
@@ -22,15 +32,55 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
 	onClose,
 	onSave,
 }) => {
-	if (!isOpen || !patient) return null;
+	const [renderedPatient, setRenderedPatient] = useState<Patient | null>(patient);
+	const shouldReduceMotion = useReducedMotion() ?? false;
+
+	// Keep the last patient mounted through the exit transition.
+	if (patient && patient.id !== renderedPatient?.id) {
+		setRenderedPatient(patient);
+	}
 
 	return (
-		<EditPatientForm
-			key={patient.id}
-			patient={patient}
-			onClose={onClose}
-			onSave={onSave}
-		/>
+		<AnimatePresence>
+			{isOpen && renderedPatient ? (
+				<motion.div
+					key="edit-backdrop"
+					className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+					initial={fadeInitial}
+					animate={fadeAnimate}
+					exit={
+						shouldReduceMotion
+							? { opacity: 0, transition: { duration: 0 } }
+							: { opacity: 0, transition: exitTransition }
+					}
+					transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
+					onMouseDown={(event) => {
+						if (event.target === event.currentTarget) onClose();
+					}}
+				>
+					<motion.div
+						key="edit-surface"
+						className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col overflow-hidden"
+						initial={shouldReduceMotion ? fadeInitial : scaleInitial}
+						animate={shouldReduceMotion ? fadeAnimate : scaleAnimate}
+						exit={
+							shouldReduceMotion
+								? { opacity: 0, transition: { duration: 0 } }
+								: scaleExit
+						}
+						transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
+						onMouseDown={(event) => event.stopPropagation()}
+					>
+						<EditPatientForm
+							key={renderedPatient.id}
+							patient={renderedPatient}
+							onClose={onClose}
+							onSave={onSave}
+						/>
+					</motion.div>
+				</motion.div>
+			) : null}
+		</AnimatePresence>
 	);
 };
 

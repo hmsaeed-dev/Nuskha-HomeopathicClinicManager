@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
 	Search,
@@ -26,6 +27,15 @@ import { formatCurrency } from "@/utils/formatters";
 import { parseDisplayDateToClinicDate } from "@/lib/clinicDate";
 import { playUiCue } from "@/utils/sound";
 import { HistoryVisitCard } from "@/components/ui/clinical";
+import {
+  enterTransition,
+  exitTransition,
+  fadeAnimate,
+  fadeInitial,
+  scaleAnimate,
+  scaleExit,
+  scaleInitial,
+} from "@/lib/motion";
 
 interface PatientsViewProps {
 	patients: Patient[];
@@ -49,6 +59,8 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 	);
 	const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 	const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+	const [deleteTarget, setDeleteTarget] = useState<Patient | null>(null);
+	const shouldReduceMotion = useReducedMotion() ?? false;
 
 	// Compute stats and filtered patient list
 	const filteredPatients = useMemo(() => {
@@ -400,7 +412,10 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 									{/* Delete Button */}
 									<button
 										type="button"
-										onClick={() => setIsDeleteConfirmOpen(true)}
+										onClick={() => {
+											setDeleteTarget(selectedPatient);
+											setIsDeleteConfirmOpen(true);
+										}}
 										className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/20 hover:bg-rose-600 text-white text-xs font-bold transition-all active:scale-98 cursor-pointer"
 										title="Delete Patient Record"
 									>
@@ -610,51 +625,81 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 			/>
 
 			{/* Delete Confirmation Dialog */}
-			{isDeleteConfirmOpen && selectedPatient && (
-				<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-					<div className="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-border-subtle flex flex-col gap-4 animate-in zoom-in-95 duration-150">
-						<div className="flex items-center gap-3">
-							<div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold">
-								<Trash2 className="w-5 h-5" />
+			<AnimatePresence onExitComplete={() => setDeleteTarget(null)}>
+				{isDeleteConfirmOpen && deleteTarget && (
+					<motion.div
+						key="delete-backdrop"
+						className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+						initial={fadeInitial}
+						animate={fadeAnimate}
+						exit={
+							shouldReduceMotion
+								? { opacity: 0, transition: { duration: 0 } }
+								: { opacity: 0, transition: exitTransition }
+						}
+						transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
+						onMouseDown={(event) => {
+							if (event.target === event.currentTarget) {
+								setIsDeleteConfirmOpen(false);
+							}
+						}}
+					>
+						<motion.div
+							key="delete-surface"
+							className="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-border-subtle flex flex-col gap-4"
+							initial={shouldReduceMotion ? fadeInitial : scaleInitial}
+							animate={shouldReduceMotion ? fadeAnimate : scaleAnimate}
+							exit={
+								shouldReduceMotion
+									? { opacity: 0, transition: { duration: 0 } }
+									: scaleExit
+							}
+							transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
+							onMouseDown={(event) => event.stopPropagation()}
+						>
+							<div className="flex items-center gap-3">
+								<div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold">
+									<Trash2 className="w-5 h-5" />
+								</div>
+								<div className="flex flex-col">
+									<h3 className="font-display text-sm font-bold text-content-primary">
+										Delete Patient Record?
+									</h3>
+									<p className="text-xs text-content-secondary font-medium">
+										{deleteTarget.fullName} ({deleteTarget.mrn})
+									</p>
+								</div>
 							</div>
-							<div className="flex flex-col">
-								<h3 className="font-display text-sm font-bold text-content-primary">
-									Delete Patient Record?
-								</h3>
-								<p className="text-xs text-content-secondary font-medium">
-									{selectedPatient.fullName} ({selectedPatient.mrn})
-								</p>
+							<p className="text-xs text-content-secondary leading-relaxed">
+								Are you sure you want to remove this patient record? This will permanently delete the patient dossier and consultation history from the current session.
+							</p>
+							<div className="flex items-center justify-end gap-2 pt-2 border-t border-border-subtle">
+								<button
+									type="button"
+									onClick={() => setIsDeleteConfirmOpen(false)}
+									className="px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-brand-surface-subtle text-content-secondary hover:text-content-primary text-xs font-bold transition-all cursor-pointer"
+								>
+									Cancel
+								</button>
+								<button
+									type="button"
+									onClick={async () => {
+										try {
+											await deletePatient(deleteTarget.id);
+											setIsDeleteConfirmOpen(false);
+										} catch (err) {
+											console.error("Failed to archive patient:", err);
+										}
+									}}
+									className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs active:scale-98 transition-all cursor-pointer"
+								>
+									Confirm Delete
+								</button>
 							</div>
-						</div>
-						<p className="text-xs text-content-secondary leading-relaxed">
-							Are you sure you want to remove this patient record? This will permanently delete the patient dossier and consultation history from the current session.
-						</p>
-						<div className="flex items-center justify-end gap-2 pt-2 border-t border-border-subtle">
-							<button
-								type="button"
-								onClick={() => setIsDeleteConfirmOpen(false)}
-								className="px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-brand-surface-subtle text-content-secondary hover:text-content-primary text-xs font-bold transition-all cursor-pointer"
-							>
-								Cancel
-							</button>
-							<button
-								type="button"
-								onClick={async () => {
-									try {
-										await deletePatient(selectedPatient.id);
-										setIsDeleteConfirmOpen(false);
-									} catch (err) {
-										console.error("Failed to archive patient:", err);
-									}
-								}}
-								className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs active:scale-98 transition-all cursor-pointer"
-							>
-								Confirm Delete
-							</button>
-						</div>
-					</div>
-				</div>
-			)}
+						</motion.div>
+					</motion.div>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 };

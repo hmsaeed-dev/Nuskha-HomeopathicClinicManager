@@ -266,6 +266,9 @@ export const SettingsModal: React.FC = () => {
       className={`modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-5 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) closeSettings();
+      }}
     >
       <div
         className={`modal-surface w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col h-[90vh] overflow-hidden ${
