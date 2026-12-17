@@ -24,6 +24,7 @@ interface SettingsContextValue {
   closeSettings: () => void;
   clinicConfig: ClinicConfig;
   updateClinicConfig: (updates: Partial<ClinicConfig>) => void;
+  saveClinicSettings: () => Promise<boolean>;
   dosageMacros: string[];
   addDosageMacro: (macro: string) => void;
   removeDosageMacro: (macro: string) => void;
@@ -153,7 +154,8 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     setIsSettingsOpen(false);
   }, []);
 
-  const flushClinicUpdates = useCallback(() => {
+  const flushClinicUpdates = useCallback((): Promise<boolean> => {
+    let succeeded = true;
     patchChainRef.current = patchChainRef.current.then(async () => {
       while (Object.keys(pendingClinicUpdatesRef.current).length > 0) {
         const batch = pendingClinicUpdatesRef.current;
@@ -177,6 +179,11 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
             setClinicConfig(data.clinicConfig);
           }
         } catch (err) {
+          succeeded = false;
+          pendingClinicUpdatesRef.current = {
+            ...batch,
+            ...pendingClinicUpdatesRef.current,
+          };
           if (mountedRef.current) {
             setSettingsError(
               err instanceof Error ? err.message : 'Failed to save clinic settings.'
@@ -190,7 +197,16 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         }
       }
     });
+    return patchChainRef.current.then(() => succeeded);
   }, [triggerSavedFeedback]);
+
+  const saveClinicSettings = useCallback(() => {
+    if (patchTimerRef.current) {
+      clearTimeout(patchTimerRef.current);
+      patchTimerRef.current = null;
+    }
+    return flushClinicUpdates();
+  }, [flushClinicUpdates]);
 
   const updateClinicConfig = useCallback(
     (updates: Partial<ClinicConfig>) => {
@@ -335,6 +351,7 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         closeSettings,
         clinicConfig,
         updateClinicConfig,
+        saveClinicSettings,
         dosageMacros,
         addDosageMacro,
         removeDosageMacro,

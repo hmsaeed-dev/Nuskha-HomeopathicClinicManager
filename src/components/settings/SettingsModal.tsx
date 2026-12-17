@@ -16,11 +16,24 @@ import {
   Download,
   CheckCircle2,
   AlertCircle,
+  UserRound,
+  List,
+  FileText,
+  Phone,
+  MapPin,
+  Coins,
+  CircleDollarSign,
+  CalendarDays,
+  Clock3,
+  Info,
+  Check,
+  ChevronDown,
 } from 'lucide-react';
 import { useSettingsContext } from '@/context/SettingsContext';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { playSuccessChime } from '@/utils/sound';
 import { REACTIONS } from '@/constants/vocab';
+import { CLINIC_CONFIG } from '@/config/clinic.config';
 import { usePresence } from '@/hooks/usePresence';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
@@ -148,6 +161,7 @@ export const SettingsModal: React.FC = () => {
     setActiveTab,
     clinicConfig,
     updateClinicConfig,
+    saveClinicSettings,
     dosageMacros,
     addDosageMacro,
     removeDosageMacro,
@@ -167,6 +181,9 @@ export const SettingsModal: React.FC = () => {
   const [shortcutSearch, setShortcutSearch] = useState('');
   const [newMacroText, setNewMacroText] = useState('');
   const durationOptionsKey = clinicConfig.availableCourseDurations.join(', ');
+  const courseDurationValues = Array.from(
+    new Set([...clinicConfig.availableCourseDurations, clinicConfig.defaultCourseDays])
+  ).sort((a, b) => a - b);
   const [syncedDurationKey, setSyncedDurationKey] = useState(durationOptionsKey);
   const [durationOptionsInput, setDurationOptionsInput] = useState(durationOptionsKey);
   const { isMounted, isVisible } = usePresence(isSettingsOpen);
@@ -223,6 +240,16 @@ export const SettingsModal: React.FC = () => {
     playSuccessChime();
   };
 
+  const handleSaveClinicSettings = async () => {
+    if (await saveClinicSettings()) closeSettings();
+  };
+
+  const handleResetClinicSettings = () => {
+    if (confirm('Reset clinic profile and fee settings to defaults?')) {
+      updateClinicConfig(CLINIC_CONFIG);
+    }
+  };
+
   const handleAddMacroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (newMacroText.trim()) {
@@ -265,7 +292,7 @@ export const SettingsModal: React.FC = () => {
 
   return (
     <div
-      className={`modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-5 ${
+      className={`modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}
       onMouseDown={(e) => {
@@ -273,72 +300,76 @@ export const SettingsModal: React.FC = () => {
       }}
     >
       <div
-        className={`modal-surface w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col h-[90vh] overflow-hidden ${
+        className={`modal-surface relative flex h-[min(664px,calc(100vh-32px))] w-full max-w-[1032px] flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-white shadow-2xl ${
           isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
         }`}
       >
-        {/* Modal Top Header */}
-        <header className="px-6 py-4 bg-brand-surface-subtle flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center font-bold shadow-xs">
-              <Sliders className="w-5 h-5" />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-lg font-bold text-content-primary">
+        <button
+          type="button"
+          onClick={closeSettings}
+          className="absolute right-4 top-4 z-30 rounded-lg p-1 text-brand-primary-dark transition-colors hover:bg-brand-surface-subtle md:right-5 md:top-5"
+          title="Close (Esc)"
+          aria-label="Close settings"
+        >
+          <X className="h-6 w-6" strokeWidth={1.8} />
+        </button>
+
+        <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[282px_minmax(0,1fr)] md:grid-rows-1">
+          {/* Left Navigation Sidebar */}
+          <aside className="relative flex min-h-0 shrink-0 flex-col overflow-hidden border-b border-[#d4e3de] bg-[#edf5f1] px-4 py-4 md:border-b-0 md:border-r md:px-8 md:pb-5 md:pt-5">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 282 310"
+              className="pointer-events-none absolute bottom-0 left-0 hidden h-[310px] w-full md:block"
+            >
+              <path d="M0 224C65 187 101 151 133 102C164 56 216 12 282 0V310H0Z" fill="#e7f2ed" />
+              <path d="M0 310C57 280 111 265 159 226C203 190 242 165 282 157V310Z" fill="#e1efe9" />
+              <path d="M0 263C54 243 92 213 121 179C147 150 172 134 202 124C176 171 145 210 105 243C72 270 39 289 0 310Z" fill="#edf6f2" />
+            </svg>
+
+            <div className="relative z-10 flex items-center gap-3 border-b border-[#d3e2dc] pb-4 md:gap-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary md:h-[50px] md:w-[50px]">
+                <Image
+                  src="/logos/nuskha-logomark-mono-white.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-lg font-bold leading-tight text-content-primary md:text-xl">
                   Settings
                 </h2>
+                <p className="mt-1 text-xs font-medium text-content-secondary">
+                  Manage your application
+                </p>
               </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-2">
-
-            <button
-              type="button"
-              onClick={closeSettings}
-              className="p-1.5 rounded-full text-content-secondary hover:bg-brand-primary-container hover:text-content-primary transition-colors cursor-pointer"
-              title="Close (Esc)"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        </header>
-
-        {/* Modal Body: Left Tab Sidebar + Right Content */}
-        <div className="flex-1 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
-          {/* Left Navigation Sidebar */}
-          <aside className="md:col-span-4 bg-brand-surface-subtle border-r border-border-subtle p-3 sm:p-4 flex flex-col justify-between gap-4 overflow-y-auto">
-            <nav className="flex flex-col gap-1.5">
+            <nav className="relative z-10 mt-3 grid grid-cols-2 gap-1 md:-mx-3 md:flex md:flex-col md:gap-1.5">
               <button
                 type="button"
                 onClick={() => setActiveTab('shortcuts')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-11 w-full flex items-center justify-start gap-2.5 rounded-[13px] border-l-4 px-3 py-2 text-sm transition-colors cursor-pointer ${
                   activeTab === 'shortcuts'
-                    ? 'bg-brand-primary text-white shadow-xs'
-                    : 'text-content-secondary hover:bg-white hover:text-content-primary border border-transparent hover:border-border-subtle'
+                    ? 'border-[#a8d7c9] bg-brand-primary text-white font-semibold shadow-xs'
+                    : 'border-transparent text-content-primary font-medium hover:bg-white/70'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
                   <Keyboard className="w-4 h-4" />
                   <span>Shortcuts</span>
                 </span>
-                <kbd
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                    activeTab === 'shortcuts' ? 'bg-white/25 text-white' : 'bg-white text-content-primary border'
-                  }`}
-                >
-                  ?
-                </kbd>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('clinic')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-11 w-full flex items-center justify-start gap-2.5 rounded-[13px] border-l-4 px-3 py-2 text-sm transition-colors cursor-pointer ${
                   activeTab === 'clinic'
-                    ? 'bg-brand-primary text-white shadow-xs'
-                    : 'text-content-secondary hover:bg-white hover:text-content-primary border border-transparent hover:border-border-subtle'
+                    ? 'border-[#a8d7c9] bg-brand-primary text-white font-semibold shadow-xs'
+                    : 'border-transparent text-content-primary font-medium hover:bg-white/70'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -350,10 +381,10 @@ export const SettingsModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('macros')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-11 w-full flex items-center justify-between gap-2.5 rounded-[13px] border-l-4 px-3 py-2 text-sm transition-colors cursor-pointer ${
                   activeTab === 'macros'
-                    ? 'bg-brand-primary text-white shadow-xs'
-                    : 'text-content-secondary hover:bg-white hover:text-content-primary border border-transparent hover:border-border-subtle'
+                    ? 'border-[#a8d7c9] bg-brand-primary text-white font-semibold shadow-xs'
+                    : 'border-transparent text-content-primary font-medium hover:bg-white/70'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -361,7 +392,7 @@ export const SettingsModal: React.FC = () => {
                   <span>Presets &amp; Macros</span>
                 </span>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
+                  className={`min-w-6 rounded-full px-1.5 py-0.5 text-center text-xs font-semibold ${
                     activeTab === 'macros'
                       ? 'bg-white/20 text-white'
                       : 'bg-brand-primary-container text-brand-primary-dark'
@@ -374,10 +405,10 @@ export const SettingsModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('preferences')}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-11 w-full flex items-center justify-start gap-2.5 rounded-[13px] border-l-4 px-3 py-2 text-sm transition-colors cursor-pointer ${
                   activeTab === 'preferences'
-                    ? 'bg-brand-primary text-white shadow-xs'
-                    : 'text-content-secondary hover:bg-white hover:text-content-primary border border-transparent hover:border-border-subtle'
+                    ? 'border-[#a8d7c9] bg-brand-primary text-white font-semibold shadow-xs'
+                    : 'border-transparent text-content-primary font-medium hover:bg-white/70'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -387,7 +418,7 @@ export const SettingsModal: React.FC = () => {
               </button>
             </nav>
 
-            <div className="pt-3 border-t border-border-subtle flex flex-col gap-2">
+            <div className="relative z-10 mt-auto hidden border-t border-[#d3e2dc] pt-4 md:flex md:flex-col md:gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -395,7 +426,7 @@ export const SettingsModal: React.FC = () => {
                     resetToDefaults();
                   }
                 }}
-                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold text-content-secondary hover:text-reaction-aggravated hover:bg-white transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium text-content-primary transition-colors hover:bg-white/70 hover:text-reaction-aggravated cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset All Defaults</span>
@@ -404,9 +435,16 @@ export const SettingsModal: React.FC = () => {
           </aside>
 
           {/* Right Main Content Panel */}
-          <main className="md:col-span-8 p-5 sm:p-6 overflow-y-auto flex flex-col gap-5">
+          <div className="relative flex min-h-0 flex-col overflow-hidden bg-white">
+            <main
+              className={`min-h-0 flex-1 overflow-y-auto ${
+                activeTab === 'clinic'
+                  ? 'px-5 pt-5 pb-3 sm:px-6 sm:pt-[25px] md:pl-[27px] md:pr-6'
+                  : 'p-5 sm:p-6'
+              } flex flex-col gap-5`}
+            >
             {settingsError && (
-              <div className="flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+              <div role="alert" className="flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
                 <div className="flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{settingsError}</span>
@@ -490,156 +528,215 @@ export const SettingsModal: React.FC = () => {
             {/* TAB 2: CLINIC PROFILE & BILLING */}
             {/* ========================================================= */}
             {activeTab === 'clinic' && (
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between p-4 rounded-xl bg-brand-surface-subtle border border-border-subtle">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-white border border-border-subtle flex items-center justify-center p-1.5 shadow-2xs shrink-0">
+              <div className="flex flex-col gap-5">
+                <div className="relative isolate flex h-[90px] shrink-0 items-center gap-4 overflow-hidden rounded-[16px] bg-[#e6f1ed] px-4">
+                  <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-[16px] bg-white">
                       <Image
                         src="/logos/nuskha-logomark-full-color.svg"
                         alt={clinicConfig.name}
-                        width={36}
-                        height={36}
-                        className="w-9 h-9 object-contain"
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 object-contain"
                       />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="font-display text-sm font-bold text-content-primary">
+                  </div>
+                  <div className="relative z-10 flex min-w-0 flex-col">
+                      <span className="font-display text-xl font-bold leading-tight text-content-primary">
                         {clinicConfig.name}
                       </span>
-                      <span className="text-xs text-content-secondary">
+                      <span className="mt-1 text-sm font-medium text-content-primary">
                         {clinicConfig.doctorName} · {clinicConfig.subtitle}
                       </span>
-                    </div>
                   </div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 120 90"
+                    className="pointer-events-none absolute bottom-0 right-0 h-[90px] w-[120px]"
+                  >
+                    <path d="M37 90C45 56 60 33 88 17C92 47 76 72 49 90Z" fill="#d7eee5" />
+                    <path d="M62 90C70 49 88 21 116 5C117 43 99 72 72 90Z" fill="#cfe9df" />
+                    <path d="M0 90C20 66 44 58 67 63C51 82 29 92 0 90Z" fill="#dcefe8" />
+                  </svg>
                   {isSavingSettings ? (
-                    <span className="text-xs font-semibold text-content-secondary px-2 py-0.5">
+                    <span className="relative z-10 ml-auto mr-24 text-xs font-semibold text-content-secondary">
                       Saving...
                     </span>
                   ) : showSavedFeedback && !settingsError ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-reaction-improved bg-reaction-improved-container px-2 py-0.5 rounded">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Saved
+                    <span className="relative z-10 ml-auto mr-24 inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-bold text-reaction-improved bg-reaction-improved-container">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Saved
                     </span>
                   ) : null}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-content-primary">Clinic Title</label>
+                <div className="grid grid-cols-1 gap-x-5 gap-y-5 px-1 sm:grid-cols-2">
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="clinic-title" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                      <Building2 className="h-4 w-4 text-brand-primary" />
+                      Clinic Title
+                    </label>
                     <input
+                      id="clinic-title"
                       type="text"
                       value={clinicConfig.name}
                       onChange={(e) => {
                         updateClinicConfig({ name: e.target.value });
                       }}
-                      className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="h-[42px] rounded-[15px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-content-primary">Doctor Name</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="clinic-doctor" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                      <UserRound className="h-4 w-4 text-brand-primary" />
+                      Doctor Name
+                    </label>
                     <input
+                      id="clinic-doctor"
                       type="text"
                       value={clinicConfig.doctorName}
                       onChange={(e) => {
                         updateClinicConfig({ doctorName: e.target.value });
                       }}
-                      className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="h-[42px] rounded-[15px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-content-primary">Subtitle / Specialties</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="clinic-subtitle" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                      <List className="h-4 w-4 text-brand-primary" />
+                      Subtitle / Specialties
+                    </label>
                     <input
+                      id="clinic-subtitle"
                       type="text"
                       value={clinicConfig.subtitle}
                       onChange={(e) => {
                         updateClinicConfig({ subtitle: e.target.value });
                       }}
-                      className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="h-[42px] rounded-[15px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-content-primary">License / Registration</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="clinic-license" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                      <FileText className="h-4 w-4 text-brand-primary" />
+                      License / Registration
+                    </label>
                     <input
+                      id="clinic-license"
                       type="text"
                       value={clinicConfig.licenseNumber || ''}
                       onChange={(e) => {
                         updateClinicConfig({ licenseNumber: e.target.value });
                       }}
-                      className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="h-[42px] rounded-[15px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-content-primary">Contact Phone</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="clinic-phone" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                      <Phone className="h-4 w-4 text-brand-primary" />
+                      Contact Phone
+                    </label>
                     <input
+                      id="clinic-phone"
                       type="text"
                       value={clinicConfig.phone || ''}
                       onChange={(e) => {
                         updateClinicConfig({ phone: e.target.value });
                       }}
-                      className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-mono font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="h-[42px] rounded-[15px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label className="text-xs font-bold text-content-primary">Clinic Address</label>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="clinic-address" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                      <MapPin className="h-4 w-4 text-brand-primary" />
+                      Clinic Address
+                    </label>
                     <input
+                      id="clinic-address"
                       type="text"
                       value={clinicConfig.address || ''}
                       onChange={(e) => {
                         updateClinicConfig({ address: e.target.value });
                       }}
-                      className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                      className="h-[42px] rounded-[15px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                     />
                   </div>
                 </div>
 
-                <div className="pt-2">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
-                    <div className="flex flex-col gap-1">
-                      <label className="text-xs font-bold text-content-primary">
+                <div className="border-t border-[#d6e0dd] px-1 pt-3.5">
+                  <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-[0.85fr_1fr_1fr]">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="clinic-default-fee" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                        <Coins className="h-4 w-4 text-brand-primary" />
                         Default Fee
                       </label>
                       <input
+                        id="clinic-default-fee"
                         type="number"
                         value={clinicConfig.defaultConsultationFee}
                         onChange={(e) => {
                           updateClinicConfig({ defaultConsultationFee: Number(e.target.value) });
                         }}
-                        className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-mono font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                        className="h-[40px] rounded-[14px] border border-[#c7ddd4] bg-[#dcefe8] px-4 text-base font-semibold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                       />
                     </div>
 
-                    <div className="flex flex-col gap-1">
-                      <label className="text-xs font-bold text-content-primary">Currency Symbol</label>
-                      <input
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="clinic-currency" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                        <CircleDollarSign className="h-4 w-4 text-brand-primary" />
+                        Currency Symbol
+                      </label>
+                      <div className="relative">
+                        <input
+                        id="clinic-currency"
                         type="text"
+                        list="clinic-currency-options"
                         value={clinicConfig.currency}
                         onChange={(e) => {
                           updateClinicConfig({ currency: e.target.value });
                         }}
-                        className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
-                      />
+                        className="h-[40px] w-full rounded-[14px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 pr-10 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                        />
+                        <datalist id="clinic-currency-options">
+                        <option value="Rs." />
+                        <option value="$" />
+                        <option value="€" />
+                        <option value="£" />
+                        <option value="₹" />
+                        </datalist>
+                        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-primary-dark" />
+                      </div>
                     </div>
 
-                    <div className="flex flex-col gap-1">
-                      <label className="text-xs font-bold text-content-primary">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="clinic-course-days" className="flex items-center gap-2 text-sm font-bold text-content-primary">
+                        <CalendarDays className="h-4 w-4 text-brand-primary" />
                         Default Course (Days)
                       </label>
-                      <input
-                        type="number"
+                      <div className="relative">
+                        <select
+                        id="clinic-course-days"
                         value={clinicConfig.defaultCourseDays}
                         onChange={(e) => {
                           updateClinicConfig({ defaultCourseDays: Number(e.target.value) });
                         }}
-                        className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-mono font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
-                      />
+                        className="h-[40px] w-full appearance-none rounded-[14px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 pr-10 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                        >
+                        {courseDurationValues.map((days) => (
+                          <option key={days} value={days}>
+                            {days}
+                          </option>
+                        ))}
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-primary-dark" />
+                      </div>
                     </div>
 
-                    <div className="flex flex-col gap-1 sm:col-span-3">
-                      <label className="label-caption" htmlFor="course-duration-options">
+                    <div className="mt-0.5 flex flex-col gap-1.5 sm:col-span-3">
+                      <label className="flex items-center gap-2 text-sm font-medium text-content-primary" htmlFor="course-duration-options">
+                        <Clock3 className="h-4 w-4 text-brand-primary" />
                         Course Duration Options (comma-separated days)
                       </label>
                       <input
@@ -655,9 +752,10 @@ export const SettingsModal: React.FC = () => {
                           }
                         }}
                         placeholder="3, 7, 15, 21, 30"
-                        className="px-3 py-2 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs font-mono font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                        className="h-[38px] rounded-[14px] border border-[#c7d8d2] bg-[#e8f0ed] px-4 text-base font-medium text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
                       />
-                      <span className="label-micro">
+                      <span className="mt-1 flex items-center gap-1.5 text-xs text-content-secondary">
+                        <Info className="h-3.5 w-3.5 shrink-0" />
                         Changes appear in the consultation course selector immediately.
                       </span>
                     </div>
@@ -818,7 +916,31 @@ export const SettingsModal: React.FC = () => {
                 </div>
               </div>
             )}
-          </main>
+            </main>
+            {activeTab === 'clinic' && (
+              <footer className="shrink-0 border-t border-[#d6e0dd] px-5 pb-5 pt-3.5 sm:px-6 md:pl-[27px] md:pr-6">
+                <div className="flex items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={handleResetClinicSettings}
+                    className="inline-flex h-[43px] min-w-[102px] items-center justify-center gap-2 rounded-[15px] border border-brand-primary/70 bg-white px-4 text-sm font-semibold text-content-primary transition-colors hover:bg-brand-surface-subtle"
+                  >
+                    <RotateCcw className="h-4 w-4 text-brand-primary" />
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isSavingSettings}
+                    onClick={() => void handleSaveClinicSettings()}
+                    className="inline-flex h-[43px] min-w-[172px] items-center justify-center gap-2 rounded-[15px] bg-brand-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <Check className="h-4 w-4" />
+                    {isSavingSettings ? 'Saving...' : 'Save Changes'}
+                  </button>
+                </div>
+              </footer>
+            )}
+          </div>
         </div>
       </div>
     </div>
