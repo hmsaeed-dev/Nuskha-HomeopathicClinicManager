@@ -1,14 +1,24 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, UserPlus, Phone, MapPin } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronDown,
+  PencilLine,
+  Phone,
+  MapPin,
+  PersonStanding,
+  Venus,
+  UserRound,
+  UserRoundSearch,
+  VenusAndMars,
+  UsersRound,
+  X,
+} from 'lucide-react';
 import { Gender, Patient, RelationType } from '@/types';
 import { LOCALITY_PRESETS } from '@/constants/clinical';
-import {
-  GenderOptions,
-  LocalityOptions,
-  RelationOptions,
-} from './PatientFormOptions';
+import { LocalityOptions } from './PatientFormOptions';
 import { useSettingsContext } from '@/context/SettingsContext';
 import { playUiCue } from '@/utils/sound';
 import { formatLastVisitLabel, getClinicDateString } from '@/lib/clinicDate';
@@ -99,22 +109,26 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
       }`}
     >
       <div
-        className={`modal-surface w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col max-h-[90vh] overflow-hidden ${
+        className={`modal-surface w-full max-w-[904px] min-h-[674px] bg-[#fdfcfb] rounded-[20px] shadow-2xl border border-border-subtle flex flex-col max-h-[calc(100vh-32px)] overflow-hidden ${
           isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
         }`}
       >
         {/* Modal Header */}
-        <header className="px-6 sm:px-7 py-4.5 bg-brand-surface-subtle border-b border-border-subtle flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center font-display text-sm font-bold shadow-xs shrink-0">
-              <UserPlus className="w-5 h-5" />
+        <header className="px-7 sm:px-8 py-4 bg-transparent flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 sm:w-[84px] sm:h-[84px] rounded-full bg-[#dcefe9] text-brand-primary-dark flex items-center justify-center shrink-0">
+              <svg aria-hidden="true" viewBox="0 0 40 40" className="w-8 h-8 sm:w-11 sm:h-11 fill-current">
+                <circle cx="17" cy="10" r="8" />
+                <path d="M3.5 34c0-7.45 6.05-13.5 13.5-13.5 5.2 0 9.72 2.95 11.98 7.27A8.5 8.5 0 0 0 27 32v2H3.5Z" />
+                <path d="M34 22v15M26.5 29.5h15" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="4" />
+              </svg>
             </div>
             <div className="flex flex-col">
-              <h2 className="font-display text-lg font-bold text-content-primary leading-snug">
+              <h2 className="font-display text-lg sm:text-[28px] font-bold text-content-primary leading-tight">
                 New Patient Registration
               </h2>
-              <span className="text-xs text-content-secondary font-medium">
-                Create record and initialize today&#39;s OPD consultation session
+              <span className="mt-1 text-xs sm:text-base text-content-primary/75 font-medium">
+                Create record and start today&#39;s OPD consultation
               </span>
             </div>
           </div>
@@ -122,169 +136,223 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
           <button
             onClick={onClose}
             type="button"
-            className="p-2 rounded-full text-content-secondary hover:bg-white hover:text-content-primary transition-colors cursor-pointer border border-transparent hover:border-border-subtle"
+            className="p-2 rounded-lg text-brand-primary-dark hover:bg-brand-surface-subtle transition-colors cursor-pointer"
             title="Close (Esc)"
+            aria-label="Close new patient registration"
           >
-            <X className="w-5 h-5" />
+            <X className="w-6 h-6" strokeWidth={1.8} />
           </button>
         </header>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 sm:p-7 flex flex-col gap-5">
-          {/* Main 2-Column Form Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
-            {/* Full Name (Spans 2 columns) */}
-            <div className="sm:col-span-2 flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary flex items-center justify-between">
-                <span>
-                  Patient Full Name <span className="text-reaction-aggravated">*</span>
-                </span>
-                <span className="text-[11px] font-normal text-content-secondary">
-                  Primary identification
-                </span>
-              </label>
+        <form onSubmit={handleSubmit} className="relative flex-1 overflow-y-auto px-5 sm:px-8 pb-[19px] pt-1 flex flex-col gap-5 lg:pl-[34px] lg:pr-[29px]">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 112"
+            className="pointer-events-none absolute bottom-0 left-0 z-0 h-[104px] w-[112px]"
+          >
+            <path d="M0 112V12C35 26 52 59 44 112Z" fill="#dcefe9" />
+            <path d="M0 112V58C23 61 39 80 43 112Z" fill="#d5ebe4" />
+            <path d="M0 112C26 80 55 74 81 83C59 107 34 119 0 112Z" fill="#e1f1ec" />
+          </svg>
+          <div className="border-t border-border-subtle" />
+
+          {/* Full Name */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="patient-full-name" className="text-base font-semibold leading-5 text-content-primary">
+              <span className="border-l-[3px] border-brand-primary pl-2">
+                Patient Name <span className="text-reaction-aggravated">*</span>
+              </span>
+            </label>
+            <div className="relative">
+              <UserRoundSearch className="w-5 h-5 text-brand-primary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="patient-full-name"
                 type="text"
                 required
+                autoFocus
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g. Muhammad Tariq"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all"
+                placeholder="Enter patient's full name..."
+                className="w-full pl-12 pr-4 py-3.5 rounded-[20px] bg-[#f4f6f5] border-[1.5px] border-brand-primary shadow-2xs text-base text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-0 focus:border-brand-primary focus:bg-white transition-all"
               />
             </div>
+          </div>
 
-            {/* Relation */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary">
-                Relation Type
-              </label>
-              <select
-                value={relationType}
-                onChange={(e) => setRelationType(e.target.value as RelationType)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all cursor-pointer"
-              >
-                <RelationOptions />
-              </select>
-            </div>
-
-            {/* Relative Name */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary">
-                Relative / Guardian Name <span className="text-reaction-aggravated">*</span>
-              </label>
-              <input
-                type="text"
-                required
-                value={relativeName}
-                onChange={(e) => setRelativeName(e.target.value)}
-                placeholder="e.g. Abdul Rehman"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all"
-              />
-            </div>
-
-            {/* Age */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary">
-                Age (Years)
-              </label>
-              <input
-                type="number"
-                min="1"
-                max="120"
-                value={age}
-                onChange={(e) => setAge(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all font-mono"
-              />
-            </div>
-
-            {/* Gender / Demographic Cohort */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary">
-                Demographic Cohort / Gender
-              </label>
-              <select
-                value={gender}
-                onChange={(e) => setGender(e.target.value as Gender)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all cursor-pointer"
-              >
-                <GenderOptions />
-              </select>
-            </div>
-
-            {/* Mobile Phone */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary">
-                Mobile Phone
-              </label>
-              <div className="relative flex items-center">
-                <Phone className="w-4 h-4 text-content-secondary absolute left-3.5 pointer-events-none" />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="0300-1234567"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all font-mono"
-                />
+          {/* Demographics */}
+          <div className="mt-[6px] grid grid-cols-1 lg:grid-cols-[1.05fr_1fr_0.72fr] gap-5">
+            <fieldset className="flex min-w-0 flex-col gap-2">
+              <legend className="text-base font-semibold leading-5 text-content-primary border-l-[3px] border-brand-primary pl-2 mb-2">
+                Relation
+              </legend>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { value: 's/o' as RelationType, label: 'S/o', icon: UserRound },
+                  { value: 'd/o' as RelationType, label: 'D/o', icon: PersonStanding },
+                  { value: 'w/o' as RelationType, label: 'W/o', icon: UsersRound },
+                ].map((option) => {
+                  const Icon = option.icon;
+                  const isSelected = relationType === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setRelationType(option.value)}
+                      className={`h-[66px] rounded-[22px] border flex flex-col items-center justify-center gap-1 text-sm font-medium transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'bg-brand-primary text-white shadow-sm'
+                          : 'bg-[#f0f3f2] text-content-primary border-[#d7dfdc] hover:bg-[#e9efed]'
+                      }`}
+                    >
+                      <Icon className="w-[22px] h-[22px]" strokeWidth={2.2} />
+                      {option.label}
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            </fieldset>
 
-            {/* Locality */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-content-primary">
-                Locality / Area
+            <fieldset className="flex min-w-0 flex-col gap-2 border-l border-border-subtle pl-6">
+              <legend className="text-base font-semibold leading-5 text-content-primary border-l-[3px] border-brand-primary pl-2 mb-2">
+                Gender
+              </legend>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { value: 'Male' as Gender, label: 'Male', icon: UserRound },
+                  { value: 'Female' as Gender, label: 'Female', icon: Venus },
+                  { value: 'Child' as Gender, label: 'Other', icon: VenusAndMars },
+                ].map((option) => {
+                  const Icon = option.icon;
+                  const isSelected =
+                    (option.value === 'Child' ? gender === 'Child' : gender === option.value);
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setGender(option.value)}
+                      className={`h-[66px] rounded-[22px] border flex flex-col items-center justify-center gap-1 text-sm font-medium transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'bg-brand-primary text-white shadow-sm'
+                          : 'bg-[#f0f3f2] text-content-primary border-[#d7dfdc] hover:bg-[#e9efed]'
+                      }`}
+                    >
+                      <Icon className="w-[22px] h-[22px]" strokeWidth={2.2} />
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <div className="flex min-w-0 flex-col gap-2 border-l border-border-subtle pl-6">
+              <label htmlFor="patient-age" className="text-base font-semibold leading-5 text-content-primary border-l-[3px] border-brand-primary pl-2">
+                Age
               </label>
-              <div className="relative flex items-center">
-                <MapPin className="w-4 h-4 text-content-secondary absolute left-3.5 pointer-events-none" />
+              <div className="h-[56px] px-4 rounded-full bg-[#f0f2f1] border border-[#d7dfdc] flex items-center gap-2">
+                <CalendarDays className="w-5 h-5 text-brand-primary shrink-0" />
                 <input
-                  type="text"
-                  list="localities-list"
-                  value={locality}
-                  onChange={(e) => setLocality(e.target.value)}
-                  placeholder="Select or enter area..."
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle shadow-2xs text-sm text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all"
+                  id="patient-age"
+                  type="number"
+                  min="1"
+                  max="120"
+                  value={age}
+                  onChange={(e) => setAge(Number(e.target.value))}
+                  className="w-10 min-w-0 bg-transparent text-center text-lg font-bold text-content-primary focus:outline-none"
                 />
-                <LocalityOptions listId="localities-list" />
+                <span className="text-sm text-content-secondary font-medium">Years</span>
+                <ChevronDown className="w-4 h-4 text-content-primary ml-auto" />
               </div>
             </div>
           </div>
 
-          {/* Session Token & Fee Section (Aligned 50/50) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            {/* Token Card */}
-            <div className="p-4 rounded-xl bg-brand-surface-subtle border border-border-subtle flex items-center justify-between">
-              <div className="flex flex-col">
-                <span className="text-[11px] font-bold text-content-secondary uppercase tracking-wider">
-                  Today&#39;s Token
-                </span>
-                <span className="text-xs text-content-secondary">
-                  OPD Queue sequence
-                </span>
+          {/* Relative and contact */}
+          <div className="mt-[9px] grid grid-cols-1 sm:grid-cols-2 gap-8 lg:grid-cols-[1.03fr_1fr] lg:gap-[46px]">
+            <div className="relative flex flex-col gap-2 lg:after:absolute lg:after:top-[12px] lg:after:right-[-24px] lg:after:h-[68px] lg:after:border-r lg:after:border-border-subtle">
+              <label htmlFor="patient-relative-name" className="text-base font-semibold leading-5 text-content-primary border-l-[3px] border-brand-primary pl-2">
+                Father / Guardian Name <span className="text-reaction-aggravated">*</span>
+              </label>
+              <div className="relative">
+                <UserRound className="w-5 h-5 text-brand-primary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="patient-relative-name"
+                  type="text"
+                  required
+                  value={relativeName}
+                  onChange={(e) => setRelativeName(e.target.value)}
+                  placeholder="Enter guardian's name..."
+                  className="w-full pl-12 pr-4 py-3 rounded-[20px] bg-[#f0f3f2] border border-[#d7dfdc] text-base text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all"
+                />
               </div>
-              <span className="font-mono text-2xl font-bold text-brand-primary">
-                #{nextDailyToken}
-              </span>
             </div>
 
-            {/* Fee Card */}
-            <div className="p-4 rounded-xl bg-brand-surface-subtle border border-border-subtle flex items-center justify-between gap-3">
-              <div className="flex flex-col min-w-0">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="patient-phone" className="text-base font-semibold leading-5 text-content-primary border-l-[3px] border-brand-primary pl-2">
+                Mobile Number
+              </label>
+              <div className="relative">
+                <Phone className="w-5 h-5 text-brand-primary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="patient-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="0300-1234567"
+                  className="w-full pl-12 pr-4 py-3 rounded-[20px] bg-[#f0f3f2] border border-[#d7dfdc] text-base text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Area and session details */}
+          <div className="mt-[6px] grid grid-cols-1 sm:grid-cols-2 gap-8 items-start lg:grid-cols-[1.03fr_1fr] lg:gap-[46px]">
+            <div className="relative flex flex-col gap-1 lg:after:absolute lg:after:top-[8px] lg:after:right-[-24px] lg:after:h-[68px] lg:after:border-r lg:after:border-border-subtle">
+              <label htmlFor="patient-locality" className="text-base font-semibold leading-5 text-content-primary border-l-[3px] border-brand-primary pl-2">
+                Area / Locality
+              </label>
+              <div className="relative">
+                <MapPin className="w-5 h-5 text-brand-primary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="patient-locality"
+                  type="text"
+                  list="localities-list"
+                  value={locality}
+                  onChange={(e) => setLocality(e.target.value)}
+                  placeholder="e.g. Taxila Cantt"
+                  className="w-full pl-12 pr-11 py-3 rounded-[20px] bg-[#f0f3f2] border border-[#d7dfdc] text-base text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary focus:bg-white transition-all"
+                />
+                <ChevronDown className="w-4 h-4 text-content-primary absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <LocalityOptions listId="localities-list" />
+              </div>
+            </div>
+
+            <div className="min-h-[87px] rounded-[20px] bg-[#e7f2e3] px-4 py-3 grid grid-cols-2 gap-3">
+              <div className="border-r border-border-subtle flex flex-col justify-center">
+                <span className="text-sm font-semibold text-content-primary text-center">Today&#39;s Token</span>
+                <span className="mt-1 font-mono text-3xl font-bold leading-none text-brand-primary-dark text-center">
+                  #{String(nextDailyToken).padStart(2, '0')}
+                </span>
+              </div>
+              <div className="flex flex-col justify-center">
                 <label
                   htmlFor="opd-initial-fee"
-                  className="text-[11px] font-bold text-content-secondary uppercase tracking-wider cursor-pointer"
+                  className="text-sm font-semibold text-content-primary cursor-pointer text-center"
                 >
                   Consultation Fee
                 </label>
-                <span className="text-xs text-content-secondary truncate">
-                  Currency ({clinicConfig.currency})
-                </span>
+                <div className="mt-1 flex items-center gap-1">
+                  <span className="text-base font-bold text-content-primary">{clinicConfig.currency}</span>
+                  <input
+                    id="opd-initial-fee"
+                    type="number"
+                    value={fee}
+                    onChange={(e) => setFeeOverride(Number(e.target.value))}
+                    className="w-full min-w-0 bg-transparent text-xl font-bold text-content-primary focus:outline-none"
+                  />
+                  <PencilLine className="w-4 h-4 text-brand-primary-dark shrink-0" />
+                </div>
               </div>
-              <input
-                id="opd-initial-fee"
-                type="number"
-                value={fee}
-                onChange={(e) => setFeeOverride(Number(e.target.value))}
-                className="w-28 px-3 py-1.5 bg-white border border-border-subtle rounded-lg text-sm font-mono font-bold text-content-primary text-right focus:outline-none focus:ring-2 focus:ring-brand-primary"
-              />
             </div>
           </div>
 
@@ -294,21 +362,22 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
               {submitError}
             </div>
           )}
-          <div className="pt-3 flex items-center justify-end gap-3 border-t border-border-subtle mt-2">
+          <div className="pt-[22px] flex items-center justify-end gap-4 border-t border-border-subtle">
             <button
               type="button"
               disabled={isSubmitting}
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl border border-border-strong text-xs font-bold text-content-primary hover:bg-brand-surface-subtle transition-colors cursor-pointer disabled:opacity-50"
+              className="min-w-[128px] px-5 py-3.5 rounded-full border border-[#b8c2be] text-sm font-semibold text-content-primary hover:bg-brand-surface-subtle transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 rounded-xl bg-brand-primary text-white text-xs font-bold shadow-sm hover:bg-brand-primary-hover active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
+              className="min-w-[253px] px-6 py-3.5 rounded-full bg-brand-primary text-white text-sm font-semibold shadow-sm hover:bg-brand-primary-hover active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
             >
               {isSubmitting ? 'Registering...' : 'Register & Open OPD'}
+              {!isSubmitting && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
         </form>
