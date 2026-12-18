@@ -9,7 +9,7 @@ interface BrandedLoaderProps {
 }
 
 export const BrandedLoader: React.FC<BrandedLoaderProps> = ({
-  label = 'Preparing your clinic workspace…',
+  label = 'Preparing your Clinic Workspace…',
   compact = false,
 }) => {
   return (

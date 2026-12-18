@@ -58,7 +58,7 @@ const SHORTCUT_LIST: ShortcutItem[] = [
     id: 'f2',
     category: 'Navigation',
     keys: ['F2'],
-    description: 'Register New Walk-in Patient (Open Drawer)',
+    description: 'Register New Patient',
     context: 'Global',
   },
   {
@@ -72,14 +72,14 @@ const SHORTCUT_LIST: ShortcutItem[] = [
     id: 'f4',
     category: 'Navigation',
     keys: ['F4'],
-    description: 'Switch to Patients Archive (Full Dossier)',
+    description: 'Switch to Patients Records',
     context: 'Global',
   },
   {
     id: 'help',
     category: 'Navigation',
     keys: ['?'],
-    description: 'Open this Shortcuts Guide & Settings',
+    description: 'Open Settings',
     context: 'Global',
   },
   {
@@ -300,7 +300,7 @@ export const SettingsModal: React.FC = () => {
       }}
     >
       <div
-        className={`modal-surface relative flex h-[min(664px,calc(100vh-32px))] w-full max-w-[1032px] flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-white shadow-2xl ${
+        className={`modal-surface relative flex h-[min(664px,calc(100vh-32px))] w-full max-w-258 flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-white shadow-2xl ${
           isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
         }`}
       >
@@ -320,7 +320,7 @@ export const SettingsModal: React.FC = () => {
             <svg
               aria-hidden="true"
               viewBox="0 0 282 310"
-              className="pointer-events-none absolute bottom-0 left-0 hidden h-[310px] w-full md:block"
+              className="pointer-events-none absolute bottom-0 left-0 hidden h-77.5 w-full md:block"
             >
               <path d="M0 224C65 187 101 151 133 102C164 56 216 12 282 0V310H0Z" fill="#e7f2ed" />
               <path d="M0 310C57 280 111 265 159 226C203 190 242 165 282 157V310Z" fill="#e1efe9" />
@@ -328,7 +328,7 @@ export const SettingsModal: React.FC = () => {
             </svg>
 
             <div className="relative z-10 flex items-center gap-3 border-b border-[#d3e2dc] pb-4 md:gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary md:h-[50px] md:w-[50px]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary md:h-12.5 md:w-12.5">
                 <Image
                   src="/logos/nuskha-logomark-mono-white.svg"
                   alt=""
@@ -374,7 +374,7 @@ export const SettingsModal: React.FC = () => {
               >
                 <span className="flex items-center gap-2.5">
                   <Building2 className="w-4 h-4" />
-                  <span>Clinic Profile &amp; Fee</span>
+                  <span>Clinic Profile</span>
                 </span>
               </button>
 
@@ -498,7 +498,7 @@ export const SettingsModal: React.FC = () => {
                                   {item.description}
                                 </span>
                                 <span className="label-micro">
-                                  Scope: {item.context}
+                                  {item.context}
                                 </span>
                               </div>
 
@@ -603,7 +603,7 @@ export const SettingsModal: React.FC = () => {
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="clinic-subtitle" className="flex items-center gap-2 text-sm font-bold text-content-primary">
                       <List className="h-4 w-4 text-brand-primary" />
-                      Subtitle / Specialties
+                      Subtitle
                     </label>
                     <input
                       id="clinic-subtitle"
@@ -635,7 +635,7 @@ export const SettingsModal: React.FC = () => {
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="clinic-phone" className="flex items-center gap-2 text-sm font-bold text-content-primary">
                       <Phone className="h-4 w-4 text-brand-primary" />
-                      Contact Phone
+                      Contact
                     </label>
                     <input
                       id="clinic-phone"
@@ -651,7 +651,7 @@ export const SettingsModal: React.FC = () => {
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="clinic-address" className="flex items-center gap-2 text-sm font-bold text-content-primary">
                       <MapPin className="h-4 w-4 text-brand-primary" />
-                      Clinic Address
+                      Address
                     </label>
                     <input
                       id="clinic-address"
