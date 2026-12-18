@@ -1,6 +1,6 @@
 {
   "name": "nuskha",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Nuskha Homoeopathic Clinic Desktop Workspace",
   "author": "Nuskha Clinic",
@@ -20,7 +20,12 @@
     "desktop:prepare": "node desktop/prepare-standalone.mjs",
     "desktop:build": "npm run build && npm run desktop:prepare && npm run desktop:tsc",
     "desktop:dev": "npm run desktop:build && electron .",
-    "desktop:dist": "npm run desktop:build && electron-builder --win"
+    "desktop:dist": "npm run desktop:build && electron-builder --win",
+    "desktop:install": "node scripts/desktop-update.mjs",
+    "desktop:update": "npm run version:patch && npm run desktop:dist && npm run desktop:install",
+    "version:patch": "npm version patch --no-git-tag-version",
+    "version:minor": "npm version minor --no-git-tag-version",
+    "version:major": "npm version major --no-git-tag-version"
   },
   "dependencies": {
     "lucide-react": "^1.77.0",

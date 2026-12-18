@@ -27,8 +27,30 @@ directly to the local SQL Server — no cloud service is required.
 npm run dev:desktop    # live development: Next.js dev server + Electron, no production build
 npm run desktop:dev    # build, then launch Electron in local mode
 npm run desktop:build  # build Next.js standalone + Electron main process
-npm run desktop:dist   # build and produce Windows installer + portable exe
+npm run desktop:dist   # build and produce Windows installer + portable exe (does not install)
 ```
+
+### One-command update (recommended)
+
+```bash
+npm run desktop:update  # bump patch version, rebuild, and install over the existing installation
+```
+
+`desktop:update` increments the version in `package.json` (without creating a git commit or tag),
+rebuilds the installer, and silently runs it. The installed app is replaced in place; settings and
+backups in `%APPDATA%\nuskha` are preserved. Close Nuskha first — the script refuses to install
+while the app is running.
+
+If you have already built an installer and only need to install it again, use
+`npm run desktop:install`.
+
+Version bumps are available separately:
+
+- `npm run version:patch` — `0.1.0` → `0.1.1` (used by `desktop:update`)
+- `npm run version:minor` — `0.1.0` → `0.2.0`
+- `npm run version:major` — `0.1.0` → `1.0.0`
+
+Installer names follow the version, e.g. `Nuskha-Setup-0.1.1.exe`, so builds are easy to tell apart.
 
 ### Live desktop development
 
