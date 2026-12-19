@@ -1,0 +1,82 @@
+flowchart TB
+  clinician["Clinician"]
+
+  subgraph UI["1. Interface and routes"]
+    rootLayout["src/app/layout.tsx<br/>metadata + global styles + AppShell"]
+    shell["src/components/layout/AppShell.tsx<br/>header + providers + global overlays"]
+    opd["src/app/page.tsx<br/>OPD: search / history / consultation"]
+    archive["src/app/patients/page.tsx<br/>patient archive"]
+    register["src/app/register/page.tsx<br/>daily register"]
+    features["src/components/**<br/>feature views, forms and reusable UI"]
+  end
+
+  subgraph State["2. Client state and behavior"]
+    contexts["src/context/*Context.tsx<br/>shared patient and settings state"]
+    hooks["src/hooks/*<br/>data loading, forms, keyboard and overlay behavior"]
+    clientHelpers["src/lib/migrateLocalClient.ts<br/>one-time legacy browser data import"]
+  end
+
+  subgraph Http["3. Next.js server API"]
+    endpoints["src/app/api/**/route.ts<br/>parse requests, validate, return JSON"]
+    schemas["src/lib/validations/schemas.ts<br/>Zod request validation"]
+    apiErrors["src/lib/api/response.ts<br/>consistent responses and errors"]
+  end
+
+  subgraph Domain["4. Business and persistence services"]
+    patientService["src/services/patient.service.ts<br/>patient, visit, prescription, fee rules"]
+    settingsService["src/services/settings.service.ts<br/>clinic settings and dosage macros"]
+    migrationService["src/services/migrate.service.ts<br/>legacy data import transaction"]
+    pool["src/db/pool.ts<br/>shared mssql connection pool"]
+  end
+
+  subgraph Database["5. Local clinic database"]
+    sqlServer["MS SQL Server: NuskhaDB"]
+    schema["src/db/migrations/*.sql<br/>tables, constraints, sequences, indexes"]
+    dbScripts["src/db/migrate.ts / seed.ts / backup.ts<br/>developer database tasks"]
+  end
+
+  subgraph Desktop["6. Windows desktop runtime and packaging"]
+    electron["desktop/main.ts<br/>Electron window, setup, server, tray, IPC"]
+    preload["desktop/preload.ts<br/>limited setup-screen bridge"]
+    dbTools["desktop/dbTools.ts<br/>connection test, migrations, backups"]
+    nextRuntime["Next.js standalone server<br/>127.0.0.1 on an available port"]
+    appData["%APPDATA%/nuskha<br/>config.json, backups/, server.log"]
+    build["npm scripts + desktop/prepare-standalone.mjs"]
+    installer["electron-builder.yml -> dist-desktop/<br/>NSIS installer and portable .exe"]
+  end
+
+  clinician --> rootLayout
+  rootLayout --> shell
+  shell --> opd
+  shell --> archive
+  shell --> register
+  opd --> features
+  archive --> features
+  register --> features
+  features --> contexts
+  contexts --> hooks
+  hooks --> clientHelpers
+  hooks -->|"fetch /api/*"| endpoints
+  endpoints --> schemas
+  endpoints --> apiErrors
+  endpoints --> patientService
+  endpoints --> settingsService
+  endpoints --> migrationService
+  patientService --> pool
+  settingsService --> pool
+  migrationService --> pool
+  pool --> sqlServer
+  schema -. "schema applied to" .-> sqlServer
+  dbScripts --> schema
+  dbScripts --> pool
+
+  electron --> preload
+  electron -->|"starts and monitors"| nextRuntime
+  nextRuntime --> rootLayout
+  nextRuntime -->|"same server-side data path"| pool
+  electron --> dbTools
+  dbTools --> sqlServer
+  electron --> appData
+  build --> nextRuntime
+  build --> installer
+  installer -. "ships Electron + standalone app + migrations" .-> electron

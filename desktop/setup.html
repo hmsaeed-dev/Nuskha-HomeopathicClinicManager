@@ -1,291 +1,758 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nuskha — Local Database Setup</title>
-    <style>
-      :root {
-        --bg: #f6f8f5;
-        --card: #ffffff;
-        --border: #dfe5dc;
-        --text: #1c241b;
-        --muted: #5c685a;
-        --brand: #2b5e43;
-        --brand-hover: #214a34;
-        --danger-bg: #fff1f2;
-        --danger-border: #fecdd3;
-        --danger-text: #be123c;
-        --ok-bg: #ecfdf5;
-        --ok-border: #a7f3d0;
-        --ok-text: #047857;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 24px;
-      }
-      .card {
-        width: 100%;
-        max-width: 540px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 28px;
-        box-shadow: 0 12px 32px rgba(28, 36, 27, 0.08);
-      }
-      h1 {
-        margin: 0 0 6px;
-        font-size: 20px;
-        font-weight: 700;
-      }
-      .subtitle {
-        margin: 0 0 20px;
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.5;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      .field {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        margin-bottom: 12px;
-      }
-      .field.full { grid-column: 1 / -1; }
-      label {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text);
-      }
-      input[type="text"], input[type="password"] {
-        padding: 9px 11px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        font-size: 13px;
-        background: #fbfcfa;
-        color: var(--text);
-      }
-      input:focus {
-        outline: 2px solid var(--brand);
-        border-color: transparent;
-        background: #fff;
-      }
-      .checks {
-        display: flex;
-        gap: 18px;
-        margin: 6px 0 16px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .checks label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-weight: 500;
-        cursor: pointer;
-      }
-      .banner {
-        padding: 10px 12px;
-        border-radius: 10px;
-        font-size: 12px;
-        font-weight: 600;
-        margin-bottom: 14px;
-        display: none;
-        line-height: 1.4;
-      }
-      .banner.error {
-        display: block;
-        background: var(--danger-bg);
-        border: 1px solid var(--danger-border);
-        color: var(--danger-text);
-      }
-      .banner.ok {
-        display: block;
-        background: var(--ok-bg);
-        border: 1px solid var(--ok-border);
-        color: var(--ok-text);
-      }
-      .actions {
-        display: flex;
-        gap: 10px;
-        justify-content: flex-end;
-        margin-top: 8px;
-      }
-      button {
-        padding: 9px 14px;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        border: 1px solid var(--border);
-        background: #fff;
-        color: var(--text);
-      }
-      button:hover:not(:disabled) { background: #f1f4ef; }
-      button.primary {
-        background: var(--brand);
-        border-color: var(--brand);
-        color: #fff;
-      }
-      button.primary:hover:not(:disabled) { background: var(--brand-hover); }
-      button:disabled { opacity: 0.6; cursor: not-allowed; }
-      .meta {
-        margin-top: 16px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
-        font-size: 11px;
-        color: var(--muted);
-        word-break: break-all;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="card">
-      <h1>Nuskha — Local SQL Server Setup</h1>
-      <p class="subtitle">
-        Connect the desktop app to your local MS SQL Server instance (<code>NuskhaDB</code>).
-      </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#063f35" />
+  <title>Nuskha — Database Setup</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #075747;
+      --forest-deep: #063f35;
+      --forest-dark: #052f29;
+      --sage: #dcece5;
+      --sage-soft: #edf5f0;
+      --page: #f3f7f4;
+      --ink: #172721;
+      --muted: #65756c;
+      --line: #dce6e0;
+      --white: #fff;
+      --danger: #a73546;
+      --danger-bg: #fff1f1;
+      --danger-line: #f2c9cd;
+      --success: #176b50;
+      --success-bg: #edf8f1;
+      --success-line: #c5e6d2;
+      --info-bg: #f0f6f3;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --shadow: 0 24px 70px rgba(15,49,39,.12), 0 3px 12px rgba(15,49,39,.05);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-      <div id="banner" class="banner"></div>
+    * { box-sizing: border-box; }
 
-      <form id="setup-form">
-        <div class="grid">
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(218,237,226,.9), transparent 29rem),
+        radial-gradient(circle at 94% 88%, rgba(231,241,234,.95), transparent 30rem),
+        var(--page);
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .setup-shell {
+      width: min(1120px, 100%);
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(205,221,212,.9);
+      border-radius: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Nuskha brand panel */
+    .brand-panel {
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 28px;
+      overflow: hidden;
+      color: #f5fbf7;
+      background: linear-gradient(150deg, #0b5d4d 0%, #06483c 48%, #052f29 100%);
+    }
+
+    .brand-panel::before,
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(213,240,226,.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .brand-panel::before {
+      width: 420px;
+      height: 420px;
+      right: -285px;
+      top: 8%;
+      box-shadow: 0 0 0 30px rgba(213,240,226,.035), 0 0 0 65px rgba(213,240,226,.025);
+    }
+
+    .brand-panel::after {
+      width: 330px;
+      height: 330px;
+      left: -245px;
+      bottom: -150px;
+      box-shadow: 0 0 0 28px rgba(213,240,226,.035), 0 0 0 62px rgba(213,240,226,.025);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: translateY(-8px);
+    }
+
+    .brand-mark {
+      width: 100px;
+      height: 100px;
+      display: grid;
+      place-items: center;
+      margin-bottom: var(--space-6);
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: 30px;
+      background: rgba(255,255,255,.105);
+      box-shadow: 0 12px 32px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-mark img {
+      width: 74px;
+      height: 74px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      color: #fff;
+      font-size: 40px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -.055em;
+    }
+
+    .brand-subtitle {
+      margin-top: var(--space-3);
+      color: rgba(239,249,243,.82);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .brand-footer {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      color: rgba(236,247,240,.72);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .brand-footer::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #82d1a9;
+      box-shadow: 0 0 0 4px rgba(130,209,169,.12);
+    }
+
+    /* Main setup panel */
+    .form-panel {
+      min-width: 0;
+      padding: var(--space-12) var(--space-12) var(--space-8);
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .form-heading { margin-bottom: var(--space-8); }
+
+    .section-kicker {
+      margin-bottom: var(--space-2);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .form-heading h1 {
+      margin: 0;
+      font-size: clamp(30px, 3vw, 36px);
+      line-height: 1.14;
+      letter-spacing: -.05em;
+      font-weight: 800;
+    }
+
+    .form-heading p {
+      margin: var(--space-2) 0 0;
+      color: #58685f;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    /* Status feedback */
+    .banner {
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin: 0 0 var(--space-6);
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--info-bg);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .banner.is-visible { display: flex; }
+    .banner.error { color: var(--danger); border-color: var(--danger-line); background: var(--danger-bg); }
+    .banner.ok { color: var(--success); border-color: var(--success-line); background: var(--success-bg); }
+    .banner.info { color: #31594c; border-color: #d7e7df; background: #f2f8f4; }
+    .banner-symbol { flex: 0 0 auto; font-weight: 850; }
+
+    /* Form fields */
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      column-gap: var(--space-6);
+      row-gap: var(--space-6);
+    }
+
+    .field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      color: #263d32;
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 750;
+    }
+
+    .input-wrap { position: relative; }
+
+    .field input {
+      width: 100%;
+      height: 54px;
+      padding: 0 var(--space-4);
+      border: 1px solid #d5e1d9;
+      border-radius: 11px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfdfb;
+      font-size: 16px;
+      font-weight: 550;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .field input::placeholder { color: #87968d; font-size: 15px; font-weight: 450; }
+    .field input:hover { border-color: #b9cec3; }
+    .field input:focus { border-color: #39816b; background: #fff; box-shadow: 0 0 0 3px rgba(57,129,107,.12); }
+    .field input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+    .field input[type="number"]::-webkit-inner-spin-button,
+    .field input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .password-input { padding-right: 86px !important; }
+
+    .reveal-button {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--forest);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .reveal-button:hover { background: var(--sage-soft); }
+    .reveal-button svg { width: 17px; height: 17px; }
+
+    /* Visible security settings — no disclosure/advanced control */
+    .security-block {
+      margin-top: var(--space-8);
+      padding-top: var(--space-1);
+    }
+
+    .security-heading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-4);
+      color: #263d32;
+      font-size: 15px;
+      font-weight: 760;
+    }
+
+    .security-heading svg {
+      width: 20px;
+      height: 20px;
+      color: var(--forest);
+      flex: 0 0 auto;
+    }
+
+    .security-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4) var(--space-8);
+    }
+
+    .check-option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: #43564b;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check-option input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex: 0 0 auto;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-top: auto;
+      padding-top: var(--space-10);
+    }
+
+    .secondary-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 0 var(--space-4);
+      border: 1px solid #d2dfd7;
+      border-radius: 11px;
+      color: #294b3c;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .14s ease, background .14s ease, border-color .14s ease, box-shadow .14s ease;
+    }
+
+    .button svg { width: 19px; height: 19px; flex: 0 0 auto; }
+    .button:hover:not(:disabled) { border-color: #a9c5b6; background: #f4f8f5; }
+    .button:active:not(:disabled) { transform: translateY(1px); }
+    .button:focus-visible { outline: 3px solid rgba(57,129,107,.22); outline-offset: 2px; }
+
+    .button.primary {
+      min-width: 225px;
+      border-color: var(--forest);
+      color: #fff;
+      background: var(--forest);
+      box-shadow: 0 5px 12px rgba(7,87,71,.14);
+    }
+
+    .button.primary:hover:not(:disabled) {
+      border-color: var(--forest-deep);
+      background: var(--forest-deep);
+      box-shadow: 0 7px 16px rgba(7,87,71,.2);
+    }
+
+    .button:disabled { opacity: .58; cursor: not-allowed; }
+    .button-spinner { display: none; width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+    .is-busy .button-spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 960px) {
+      body { padding: 18px; }
+      .setup-shell { grid-template-columns: 270px minmax(0,1fr); }
+      .form-panel { padding: var(--space-10) var(--space-8) var(--space-6); }
+      .actions { align-items: stretch; flex-direction: column-reverse; }
+      .button.primary { width: 100%; }
+      .secondary-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      body { display: block; padding: 12px; }
+      .setup-shell { display: flex; flex-direction: column; min-height: 0; border-radius: 19px; }
+      .brand-panel { min-height: 180px; padding: 22px; }
+      .brand-lockup { transform: none; }
+      .brand-mark { width: 66px; height: 66px; margin-bottom: var(--space-3); border-radius: 20px; }
+      .brand-mark img { width: 49px; height: 49px; }
+      .brand-name { font-size: 31px; }
+      .brand-subtitle { margin-top: var(--space-2); font-size: 10px; }
+      .brand-footer { display: none; }
+      .form-panel { padding: var(--space-8) var(--space-6) var(--space-6); }
+      .form-heading { margin-bottom: var(--space-6); }
+      .form-heading h1 { font-size: 29px; }
+      .form-heading p { font-size: 15px; }
+      .actions { margin-top: var(--space-8); padding-top: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .field-grid { grid-template-columns: 1fr; row-gap: var(--space-5); }
+      .field.full { grid-column: auto; }
+      .security-options { display: grid; gap: var(--space-3); }
+      .secondary-actions { grid-template-columns: 1fr; }
+      .actions { gap: var(--space-3); }
+      .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="setup-shell" aria-labelledby="setup-title">
+    <aside class="brand-panel" aria-label="Nuskha">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="../public/logos/nuskha-logomark-full-color.svg" alt="" />
+        </div>
+        <div class="brand-name">Nuskha</div>
+        <div class="brand-subtitle">Homeopathic Clinic</div>
+      </div>
+      <div class="brand-footer">Local desktop setup</div>
+    </aside>
+
+    <section class="form-panel" aria-label="Database connection details">
+      <header class="form-heading">
+        <div class="section-kicker">DATABASE SETUP</div>
+        <h1 id="setup-title">Connect your database</h1>
+        <p>Enter your local Microsoft SQL Server details.</p>
+      </header>
+
+      <div id="banner" class="banner" role="status" aria-live="polite">
+        <span id="banner-symbol" class="banner-symbol" aria-hidden="true">i</span>
+        <span id="banner-text"></span>
+      </div>
+
+      <form id="setup-form" novalidate>
+        <div class="field-grid">
           <div class="field">
-            <label for="DB_HOST">SQL Server Host</label>
-            <input id="DB_HOST" type="text" required />
+            <label for="DB_HOST">SQL Server host</label>
+            <input id="DB_HOST" name="DB_HOST" type="text" placeholder="localhost or .\SQLEXPRESS" autocomplete="off" spellcheck="false" required />
           </div>
+
           <div class="field">
             <label for="DB_PORT">Port</label>
-            <input id="DB_PORT" type="text" required />
+            <input id="DB_PORT" name="DB_PORT" type="number" inputmode="numeric" min="1" max="65535" placeholder="1433" required />
           </div>
+
           <div class="field">
-            <label for="DB_NAME">Database Name</label>
-            <input id="DB_NAME" type="text" required />
+            <label for="DB_NAME">Database name</label>
+            <input id="DB_NAME" name="DB_NAME" type="text" placeholder="NuskhaDB" autocomplete="off" spellcheck="false" required />
           </div>
+
           <div class="field">
-            <label for="DB_USER">SQL Username</label>
-            <input id="DB_USER" type="text" required />
+            <label for="DB_USER">SQL username</label>
+            <input id="DB_USER" name="DB_USER" type="text" placeholder="Enter username" autocomplete="username" required />
           </div>
+
           <div class="field full">
-            <label for="DB_PASSWORD">SQL Password</label>
-            <input id="DB_PASSWORD" type="password" required />
+            <label for="DB_PASSWORD">SQL password</label>
+            <div class="input-wrap">
+              <input class="password-input" id="DB_PASSWORD" name="DB_PASSWORD" type="password" placeholder="Enter password" autocomplete="current-password" required />
+              <button class="reveal-button" type="button" id="btn-show-password" aria-controls="DB_PASSWORD" aria-pressed="false">
+                <svg id="password-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="2.7" />
+                </svg>
+                <span id="password-toggle-label">Show</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="checks">
-          <label><input id="DB_ENCRYPT" type="checkbox" checked /> Encrypt connection</label>
-          <label><input id="DB_TRUST_CERT" type="checkbox" checked /> Trust local certificate</label>
-        </div>
+        <section class="security-block" aria-labelledby="security-title">
+          <h2 class="security-heading" id="security-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3 19 6v5.2c0 4.5-2.8 7.7-7 9.8-4.2-2.1-7-5.3-7-9.8V6l7-3Z" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Connection security
+          </h2>
+
+          <div class="security-options">
+            <label class="check-option" for="DB_ENCRYPT">
+              <input id="DB_ENCRYPT" name="DB_ENCRYPT" type="checkbox" checked />
+              <span>Encrypt connection</span>
+            </label>
+
+            <label class="check-option" for="DB_TRUST_CERT">
+              <input id="DB_TRUST_CERT" name="DB_TRUST_CERT" type="checkbox" checked />
+              <span>Trust local certificate</span>
+            </label>
+          </div>
+        </section>
 
         <div class="actions">
-          <button type="button" id="btn-test">Test Connection</button>
-          <button type="button" id="btn-migrate">Run Schema Migrations</button>
-          <button type="submit" id="btn-launch" class="primary">Save &amp; Launch Nuskha</button>
+          <div class="secondary-actions">
+            <button class="button" type="button" id="btn-test">
+              <span class="button-spinner" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M8 7.5 5.5 10a4.6 4.6 0 0 0 6.5 6.5l2-2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="m16 16.5 2.5-2.5A4.6 4.6 0 0 0 12 7.5l-2 2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Test connection
+            </button>
+
+            <button class="button" type="button" id="btn-migrate">
+              <span class="button-spinner" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="7.5" ry="3" />
+                <path d="M4.5 5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 11v6c0 1.7 3.4 3 7.5 3 1.2 0 2.4-.1 3.4-.4" stroke-linecap="round" />
+                <path d="m16 16 2 2 3-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Run migrations
+            </button>
+          </div>
+
+          <button class="button primary" type="submit" id="btn-launch">
+            <span class="button-spinner" aria-hidden="true"></span>
+            Save &amp; launch Nuskha
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </form>
+    </section>
+  </main>
 
-      <div id="meta" class="meta"></div>
-    </div>
+  <script>
+    const form = document.getElementById("setup-form");
+    const banner = document.getElementById("banner");
+    const bannerText = document.getElementById("banner-text");
+    const bannerSymbol = document.getElementById("banner-symbol");
 
-    <script>
-      const form = document.getElementById('setup-form');
-      const banner = document.getElementById('banner');
-      const meta = document.getElementById('meta');
-      const btnTest = document.getElementById('btn-test');
-      const btnMigrate = document.getElementById('btn-migrate');
-      const btnLaunch = document.getElementById('btn-launch');
+    const btnTest = document.getElementById("btn-test");
+    const btnMigrate = document.getElementById("btn-migrate");
+    const btnLaunch = document.getElementById("btn-launch");
+    const btnShowPassword = document.getElementById("btn-show-password");
+    const passwordToggleLabel = document.getElementById("password-toggle-label");
+    const passwordEyeIcon = document.getElementById("password-eye-icon");
 
-      function showBanner(type, text) {
-        banner.className = 'banner ' + type;
-        banner.textContent = text;
+    const actionButtons = [btnTest, btnMigrate, btnLaunch];
+
+    function showBanner(type, message) {
+      banner.className = `banner is-visible ${type}`;
+      bannerSymbol.textContent = type === "ok" ? "✓" : type === "error" ? "!" : "i";
+      bannerText.textContent = message;
+    }
+
+    function clearBanner() {
+      banner.className = "banner";
+      bannerText.textContent = "";
+    }
+
+    function setBusy(busy, activeButton = null) {
+      actionButtons.forEach((button) => {
+        button.disabled = busy;
+        button.classList.toggle("is-busy", busy && button === activeButton);
+        button.setAttribute("aria-busy", busy && button === activeButton ? "true" : "false");
+      });
+    }
+
+    function readConfig() {
+      return {
+        DB_HOST: document.getElementById("DB_HOST").value.trim(),
+        DB_PORT: document.getElementById("DB_PORT").value.trim(),
+        DB_NAME: document.getElementById("DB_NAME").value.trim(),
+        DB_USER: document.getElementById("DB_USER").value.trim(),
+        DB_PASSWORD: document.getElementById("DB_PASSWORD").value,
+        DB_ENCRYPT: document.getElementById("DB_ENCRYPT").checked ? "true" : "false",
+        DB_TRUST_CERT: document.getElementById("DB_TRUST_CERT").checked ? "true" : "false"
+      };
+    }
+
+    function validateForm() {
+      if (!form.reportValidity()) return false;
+
+      const portInput = document.getElementById("DB_PORT");
+      const port = Number(portInput.value);
+
+      if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        portInput.setCustomValidity("Enter a port between 1 and 65535.");
+        form.reportValidity();
+        portInput.setCustomValidity("");
+        return false;
       }
 
-      function setBusy(busy) {
-        btnTest.disabled = busy;
-        btnMigrate.disabled = busy;
-        btnLaunch.disabled = busy;
+      return true;
+    }
+
+    async function loadSetupState() {
+      try {
+        if (!window.nuskhaDesktop?.getSetupState) {
+          throw new Error("The Nuskha desktop bridge is unavailable. Open this page inside the Electron application.");
+        }
+
+        const state = await window.nuskhaDesktop.getSetupState();
+        const config = state?.config || {};
+
+        document.getElementById("DB_HOST").value = config.DB_HOST ?? "";
+        document.getElementById("DB_PORT").value = config.DB_PORT ?? "";
+        document.getElementById("DB_NAME").value = config.DB_NAME ?? "";
+        document.getElementById("DB_USER").value = config.DB_USER ?? "";
+        document.getElementById("DB_PASSWORD").value = config.DB_PASSWORD ?? "";
+        document.getElementById("DB_ENCRYPT").checked = config.DB_ENCRYPT !== "false";
+        document.getElementById("DB_TRUST_CERT").checked = config.DB_TRUST_CERT === "true";
+
+        if (state?.errorMessage) showBanner("error", state.errorMessage);
+      } catch (error) {
+        showBanner("error", `Could not load saved setup: ${error?.message || "Unknown error."}`);
+      }
+    }
+
+    /* Show / hide password */
+    btnShowPassword.addEventListener("click", () => {
+      const password = document.getElementById("DB_PASSWORD");
+      const revealing = password.type === "password";
+
+      password.type = revealing ? "text" : "password";
+      passwordToggleLabel.textContent = revealing ? "Hide" : "Show";
+      btnShowPassword.setAttribute("aria-pressed", String(revealing));
+
+      passwordEyeIcon.innerHTML = revealing
+        ? '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8" stroke-linecap="round"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.2 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8M6.2 6.3C3.8 8 2.5 12 2.5 12s3.3 7 9.5 7c1 0 1.9-.2 2.7-.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '<path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7"/>';
+
+      password.focus();
+    });
+
+    /* Test SQL connection */
+    btnTest.addEventListener("click", async () => {
+      clearBanner();
+      if (!validateForm()) return;
+
+      if (!window.nuskhaDesktop?.testConnection) {
+        showBanner("error", "The desktop connection service is unavailable.");
+        return;
       }
 
-      function readConfig() {
-        return {
-          DB_HOST: document.getElementById('DB_HOST').value.trim(),
-          DB_PORT: document.getElementById('DB_PORT').value.trim(),
-          DB_NAME: document.getElementById('DB_NAME').value.trim(),
-          DB_USER: document.getElementById('DB_USER').value.trim(),
-          DB_PASSWORD: document.getElementById('DB_PASSWORD').value,
-          DB_ENCRYPT: document.getElementById('DB_ENCRYPT').checked ? 'true' : 'false',
-          DB_TRUST_CERT: document.getElementById('DB_TRUST_CERT').checked ? 'true' : 'false',
-        };
+      setBusy(true, btnTest);
+      showBanner("info", "Testing the connection…");
+
+      try {
+        const result = await window.nuskhaDesktop.testConnection(readConfig());
+        if (result?.ok) {
+          showBanner("ok", `Connection successful. Connected to ${result.database} on ${result.server}.`);
+        } else {
+          showBanner("error", `Connection failed: ${result?.error || "The server did not accept the connection."}`);
+        }
+      } catch (error) {
+        showBanner("error", `Connection test failed: ${error?.message || "Unexpected error."}`);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    /* Run database migrations */
+    btnMigrate.addEventListener("click", async () => {
+      clearBanner();
+      if (!validateForm()) return;
+
+      if (!window.nuskhaDesktop?.runMigrations) {
+        showBanner("error", "The database migration service is unavailable.");
+        return;
       }
 
-      window.nuskhaDesktop.getSetupState().then((state) => {
-        const c = state.config;
-        document.getElementById('DB_HOST').value = c.DB_HOST;
-        document.getElementById('DB_PORT').value = c.DB_PORT;
-        document.getElementById('DB_NAME').value = c.DB_NAME;
-        document.getElementById('DB_USER').value = c.DB_USER;
-        document.getElementById('DB_PASSWORD').value = c.DB_PASSWORD;
-        document.getElementById('DB_ENCRYPT').checked = c.DB_ENCRYPT !== 'false';
-        document.getElementById('DB_TRUST_CERT').checked = c.DB_TRUST_CERT === 'true';
-        meta.textContent = 'Config file: ' + state.configPath + '  |  Backups: ' + state.backupDir;
-        if (state.errorMessage) {
-          showBanner('error', state.errorMessage);
-        }
-      });
+      setBusy(true, btnMigrate);
+      showBanner("info", "Running database migrations…");
 
-      btnTest.addEventListener('click', async () => {
-        setBusy(true);
-        try {
-          const res = await window.nuskhaDesktop.testConnection(readConfig());
-          if (res.ok) {
-            showBanner('ok', 'Connected to ' + res.database + ' on ' + res.server + '.');
-          } else {
-            showBanner('error', 'Connection failed: ' + res.error);
-          }
-        } finally {
-          setBusy(false);
+      try {
+        const result = await window.nuskhaDesktop.runMigrations(readConfig());
+        if (result?.ok) {
+          showBanner("ok", `Migrations completed. ${result.appliedCount ?? 0} applied.`);
+        } else {
+          showBanner("error", `Migration failed: ${result?.error || "The migration could not be completed."}`);
         }
-      });
+      } catch (error) {
+        showBanner("error", `Migration failed: ${error?.message || "Unexpected error."}`);
+      } finally {
+        setBusy(false);
+      }
+    });
 
-      btnMigrate.addEventListener('click', async () => {
-        setBusy(true);
-        try {
-          const res = await window.nuskhaDesktop.runMigrations(readConfig());
-          if (res.ok) {
-            showBanner('ok', 'Migrations complete (' + (res.appliedCount ?? 0) + ' applied).');
-          } else {
-            showBanner('error', 'Migration failed: ' + res.error);
-          }
-        } finally {
-          setBusy(false);
-        }
-      });
+    /* Save configuration and launch Nuskha */
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearBanner();
+      if (!validateForm()) return;
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        setBusy(true);
-        showBanner('ok', 'Testing database connection and starting Nuskha...');
-        try {
-          const res = await window.nuskhaDesktop.saveAndLaunch(readConfig());
-          if (!res.ok) {
-            showBanner('error', res.error || 'Failed to launch Nuskha.');
-          }
-        } finally {
-          setBusy(false);
+      if (!window.nuskhaDesktop?.saveAndLaunch) {
+        showBanner("error", "The Nuskha launch service is unavailable.");
+        return;
+      }
+
+      setBusy(true, btnLaunch);
+      showBanner("info", "Saving configuration and launching Nuskha…");
+
+      try {
+        const result = await window.nuskhaDesktop.saveAndLaunch(readConfig());
+        if (!result?.ok) {
+          showBanner("error", result?.error || "Nuskha could not be launched. Check the connection details and try again.");
         }
-      });
-    </script>
-  </body>
+      } catch (error) {
+        showBanner("error", `Could not launch Nuskha: ${error?.message || "Unexpected error."}`);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    loadSetupState();
+  </script>
+</body>
 </html>

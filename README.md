@@ -12,6 +12,11 @@ run in a browser during development or packaged as a self-contained Windows Elec
 
 Open `http://localhost:3000`.
 
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a layered Mermaid diagram of the project
+folders, responsibilities, request/data flow, and Windows desktop runtime.
+
 Useful database scripts:
 
 - `npm run db:migrate` — apply `src/db/migrations/*.sql`

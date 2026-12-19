@@ -50,3 +50,8 @@ next-env.d.ts
 
 
 docs/
+!docs/
+docs/*
+!docs/ARCHITECTURE.md
+!docs/folder-map.mmd
+!docs/runtime-flow.mmd
