@@ -118,82 +118,103 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
   ];
 
   return (
-    <div ref={containerRef} className="relative shrink-0" onClick={(e) => e.stopPropagation()}>
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-label="Visit actions"
-        aria-haspopup="menu"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((open) => !open)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.stopPropagation();
-          }
-        }}
-        className="p-1 rounded-md text-content-secondary hover:text-brand-primary hover:bg-brand-surface transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-      >
-        <MoreHorizontal className="w-4 h-4" />
-      </button>
+		<div
+			ref={containerRef}
+			className="relative shrink-0"
+			onMouseEnter={() => setIsOpen(true)}
+			onMouseLeave={() => setIsOpen(false)}
+			onClick={(e) => e.stopPropagation()}
+		>
+			<button
+				ref={triggerRef}
+				type="button"
+				aria-label="Visit actions"
+				aria-haspopup="menu"
+				aria-expanded={isOpen}
+				onClick={() => setIsOpen((open) => !open)}
+				onKeyDown={(event) => {
+					if (event.key === "Enter" || event.key === " ") {
+						event.stopPropagation();
+					}
+				}}
+				className="p-1 rounded-md text-content-secondary hover:text-brand-primary hover:bg-brand-surface transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+			>
+				<MoreHorizontal className="w-4 h-4" />
+			</button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            key="visit-actions-menu"
-            role="menu"
-            aria-label="Visit actions"
-            className="absolute right-0 top-full mt-1 z-30 w-48 rounded-xl border border-border-subtle bg-white p-1 shadow-lg"
-            initial={shouldReduceMotion ? fadeInitial : scaleInitial}
-            animate={shouldReduceMotion ? fadeAnimate : scaleAnimate}
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0, transition: { duration: 0 } }
-                : menuExit
-            }
-            transition={shouldReduceMotion ? { duration: 0 } : enterTransition}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(event) => {
-              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-              event.preventDefault();
-              const enabledItems = Array.from(
-                containerRef.current?.querySelectorAll<HTMLButtonElement>(
-                  '[role="menuitem"]:not(:disabled)'
-                ) ?? []
-              );
-              if (enabledItems.length === 0) return;
-              const currentIndex = enabledItems.indexOf(
-                document.activeElement as HTMLButtonElement
-              );
-              const step = event.key === "ArrowDown" ? 1 : -1;
-              const nextIndex =
-                currentIndex === -1
-                  ? 0
-                  : (currentIndex + step + enabledItems.length) % enabledItems.length;
-              enabledItems[nextIndex]?.focus();
-            }}
-          >
-            {actions.map((action) => {
-              const Icon = action.icon;
-              return (
-                <button
-                  key={action.id}
-                  type="button"
-                  role="menuitem"
-                  disabled={action.disabled}
-                  onClick={() => {
-                    action.run();
-                    setIsOpen(false);
-                  }}
-                  className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-content-primary hover:bg-brand-surface hover:text-brand-primary transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  {action.label}
-                </button>
-              );
-            })}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+			<AnimatePresence>
+				{isOpen && (
+					<motion.div
+						key="visit-actions-menu"
+						role="menu"
+						aria-label="Visit actions"
+						className="absolute right-0 top-full mt-1 z-30 w-48 rounded-xl border border-border-subtle bg-white p-1 shadow-lg"
+						initial={
+							shouldReduceMotion ? fadeInitial : scaleInitial
+						}
+						animate={
+							shouldReduceMotion ? fadeAnimate : scaleAnimate
+						}
+						exit={
+							shouldReduceMotion
+								? { opacity: 0, transition: { duration: 0 } }
+								: menuExit
+						}
+						transition={
+							shouldReduceMotion
+								? { duration: 0 }
+								: enterTransition
+						}
+						onClick={(e) => e.stopPropagation()}
+						onKeyDown={(event) => {
+							if (
+								event.key !== "ArrowDown" &&
+								event.key !== "ArrowUp"
+							)
+								return;
+							event.preventDefault();
+							const enabledItems = Array.from(
+								containerRef.current?.querySelectorAll<HTMLButtonElement>(
+									'[role="menuitem"]:not(:disabled)',
+								) ?? [],
+							);
+							if (enabledItems.length === 0) return;
+							const currentIndex = enabledItems.indexOf(
+								document.activeElement as HTMLButtonElement,
+							);
+							const step = event.key === "ArrowDown" ? 1 : -1;
+							const nextIndex =
+								currentIndex === -1
+									? 0
+									: (currentIndex +
+											step +
+											enabledItems.length) %
+										enabledItems.length;
+							enabledItems[nextIndex]?.focus();
+						}}
+					>
+						{actions.map((action) => {
+							const Icon = action.icon;
+							return (
+								<button
+									key={action.id}
+									type="button"
+									role="menuitem"
+									disabled={action.disabled}
+									onClick={() => {
+										action.run();
+										setIsOpen(false);
+									}}
+									className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-content-primary hover:bg-brand-surface hover:text-brand-primary transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+								>
+									<Icon className="w-3.5 h-3.5 shrink-0" />
+									{action.label}
+								</button>
+							);
+						})}
+					</motion.div>
+				)}
+			</AnimatePresence>
+		</div>
   );
 };

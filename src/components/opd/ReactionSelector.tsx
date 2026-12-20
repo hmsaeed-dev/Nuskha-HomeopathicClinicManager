@@ -86,15 +86,6 @@ export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 								>
 									{meta.label}
 								</span>
-								<kbd
-									className={`label-micro rounded ${
-										isSelected
-											? "bg-brand-surface text-content-primary"
-											: "text-content-secondary/70"
-									}`}
-								>
-									{meta.shortcut}
-								</kbd>
 							</span>
 						</button>
 					);

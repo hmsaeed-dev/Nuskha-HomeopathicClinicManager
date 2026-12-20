@@ -307,11 +307,11 @@ export const SettingsModal: React.FC = () => {
         <button
           type="button"
           onClick={closeSettings}
-          className="absolute right-4 top-4 z-30 rounded-lg p-1 text-brand-primary-dark transition-colors hover:bg-brand-surface-subtle md:right-5 md:top-5"
+          className="absolute right-4 top-4 z-30 rounded-lg p-1 text-brand-primary-dark transition-colors hover:cursor-pointer md:right-5 md:top-5"
           title="Close (Esc)"
           aria-label="Close settings"
         >
-          <X className="h-6 w-6" strokeWidth={1.8} />
+          <X className="h-5 w-5" strokeWidth={1.8} />
         </button>
 
         <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:grid-cols-[282px_minmax(0,1fr)] md:grid-rows-1">
@@ -327,16 +327,7 @@ export const SettingsModal: React.FC = () => {
               <path d="M0 263C54 243 92 213 121 179C147 150 172 134 202 124C176 171 145 210 105 243C72 270 39 289 0 310Z" fill="#edf6f2" />
             </svg>
 
-            <div className="relative z-10 flex items-center gap-3 border-b border-[#d3e2dc] pb-4 md:gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary md:h-12.5 md:w-12.5">
-                <Image
-                  src="/logos/nuskha-logomark-mono-white.svg"
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 object-contain"
-                />
-              </div>
+            <div className="relative z-10 flex items-center gap-3 pb-4 md:gap-4">
               <div className="min-w-0">
                 <h2 className="font-display text-lg font-bold leading-tight text-content-primary md:text-xl">
                   Settings
