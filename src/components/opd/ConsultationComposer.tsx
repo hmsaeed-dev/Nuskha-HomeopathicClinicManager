@@ -212,7 +212,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           onClick={handleRepeatLastRx}
           data-opd-focusable
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full hover:shadow-xs text-xs font-bold transition-all active:scale-98 cursor-pointer`}
-          title="Repeat Previous Prescription (Alt+R)"
+          title="Repeat Prescription (Alt+R)"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
