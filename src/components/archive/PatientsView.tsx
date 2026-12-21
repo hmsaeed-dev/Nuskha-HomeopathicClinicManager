@@ -654,7 +654,8 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 				{isDeleteConfirmOpen && deleteTarget && (
 					<motion.div
 						key="delete-backdrop"
-						className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+						role="presentation"
+						className="fixed inset-0 z-50 flex max-h-dvh items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-xs p-4"
 						initial={fadeInitial}
 						animate={fadeAnimate}
 						exit={
@@ -675,7 +676,10 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 					>
 						<motion.div
 							key="delete-surface"
-							className="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-border-subtle flex flex-col gap-4"
+							role="dialog"
+							aria-modal="true"
+							aria-labelledby="delete-patient-title"
+							className="w-full max-w-sm my-auto bg-white rounded-2xl p-5 shadow-2xl border border-border-subtle flex flex-col gap-4"
 							initial={
 								shouldReduceMotion ? fadeInitial : scaleInitial
 							}
@@ -702,7 +706,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 									<Trash2 className="w-5 h-5" />
 								</div>
 								<div className="flex flex-col">
-									<h3 className="font-display text-sm font-bold text-content-primary">
+									<h3 id="delete-patient-title" className="font-display text-sm font-bold text-content-primary">
 										Are you sure to delete this patient record?
 									</h3>
 									<p className="text-xs text-content-secondary font-medium">

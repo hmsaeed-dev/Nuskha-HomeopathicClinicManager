@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X, UserCheck, MapPin, Phone, User, Calendar } from "lucide-react";
 import { Gender, Patient, RelationType } from "@/types";
@@ -33,21 +33,29 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
 	onClose,
 	onSave,
 }) => {
-	const [renderedPatient, setRenderedPatient] = useState<Patient | null>(patient);
 	const shouldReduceMotion = useReducedMotion() ?? false;
-	useBodyScrollLock(isOpen && Boolean(renderedPatient));
+	// Keep the last patient visible through the exit transition without storing
+	// derived state: while open, the parent already holds the patient steady.
+	const renderedPatient = patient;
+	const showModal = isOpen && Boolean(renderedPatient);
+	useBodyScrollLock(showModal);
 
-	// Keep the last patient mounted through the exit transition.
-	if (patient && patient.id !== renderedPatient?.id) {
-		setRenderedPatient(patient);
-	}
+	useEffect(() => {
+		if (!showModal) return;
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") onClose();
+		};
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [showModal, onClose]);
 
 	return (
 		<AnimatePresence>
-			{isOpen && renderedPatient ? (
+			{showModal && renderedPatient ? (
 				<motion.div
 					key="edit-backdrop"
-					className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+					role="presentation"
+					className="fixed inset-0 z-50 flex max-h-dvh items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-xs p-4"
 					initial={fadeInitial}
 					animate={fadeAnimate}
 					exit={
@@ -62,7 +70,10 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
 				>
 					<motion.div
 						key="edit-surface"
-						className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col overflow-hidden"
+						role="dialog"
+						aria-modal="true"
+						aria-labelledby="edit-patient-title"
+						className="w-full max-w-lg my-auto bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col overflow-hidden"
 						initial={shouldReduceMotion ? fadeInitial : scaleInitial}
 						animate={shouldReduceMotion ? fadeAnimate : scaleAnimate}
 						exit={
@@ -139,8 +150,7 @@ const EditPatientForm: React.FC<EditPatientFormProps> = ({
 	};
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-			<div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-border-subtle flex flex-col overflow-hidden animate-in zoom-in-95 duration-150">
+		<div className="flex flex-col">
 				{/* Modal Header */}
 				<header className="px-6 py-4 bg-brand-surface-subtle flex items-center justify-between gap-4 border-b border-border-subtle">
 					<div className="flex items-center gap-3">
@@ -149,7 +159,7 @@ const EditPatientForm: React.FC<EditPatientFormProps> = ({
 						</div>
 						<div className="flex flex-col">
 							<div className="flex items-center gap-2">
-								<h2 className="font-display text-base font-bold text-content-primary">
+								<h2 id="edit-patient-title" className="font-display text-base font-bold text-content-primary">
 									Edit Patient Details
 								</h2>
 								<span className="font-mono text-xs font-bold text-brand-primary bg-brand-primary-container px-2 py-0.5 rounded-md">
@@ -341,7 +351,6 @@ const EditPatientForm: React.FC<EditPatientFormProps> = ({
 						</button>
 					</div>
 				</form>
-			</div>
 		</div>
 	);
 };
