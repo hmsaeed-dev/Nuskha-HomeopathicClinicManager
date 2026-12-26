@@ -1,28 +1,25 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   Phone,
   MapPin,
   CheckCircle2,
-  ArrowUpRight,
 } from 'lucide-react';
-import { Patient, PastVisit } from '@/types';
+import { Patient } from '@/types';
 import { formatCurrency } from '@/utils/formatters';
 import { playUiCue } from '@/utils/sound';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { useSettingsContext } from '@/context/SettingsContext';
-import { OpdHistoryVisitCard } from './OpdHistoryVisitCard';
+import { PatientActions } from '@/components/patients/PatientActions';
+import { VisitCard } from './VisitCard';
 
 interface HistoryTimelineRailProps {
   patient: Patient;
-  onEditVisit?: (visit: PastVisit) => void;
 }
 
 export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   patient,
-  onEditVisit,
 }) => {
   const { settlePatientDues, focusedVisitId, setFocusedVisitId } = usePatientsContext();
   const { audioChimeEnabled, clinicConfig } = useSettingsContext();
@@ -30,7 +27,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   const [settleError, setSettleError] = useState<{ patientId: string; message: string } | null>(null);
   const historyScrollRef = useRef<HTMLDivElement>(null);
 
-  // Bring a visit opened from Analytics or the Patient Archive into view.
+  // Bring a visit opened from Analytics into view.
   useEffect(() => {
     if (!focusedVisitId || !historyScrollRef.current) return;
     const card = Array.from(
@@ -47,15 +44,6 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
       .filter((v) => v.feeStatus === 'Due')
       .reduce((sum, v) => sum + (v.fee || 0), 0);
   }, [patient.pastVisits]);
-
-  const recentVisits = useMemo(() => {
-    const recent = patient.pastVisits.slice(0, 3);
-    if (focusedVisitId && !recent.some((v) => v.id === focusedVisitId)) {
-      const focused = patient.pastVisits.find((v) => v.id === focusedVisitId);
-      if (focused) return [...recent, focused];
-    }
-    return recent;
-  }, [patient.pastVisits, focusedVisitId]);
 
   // 1-Click Settle Dues handler
   const handleSettleDues = async () => {
@@ -102,23 +90,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             </div>
           </div>
 
-          {/* 1-Click Settle Dues Action on Patient Banner */}
-          {totalDue > 0 ? (
-            <button
-              type="button"
-              onClick={() => void handleSettleDues()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer shrink-0 animate-in fade-in"
-              title={`Click to settle outstanding dues of ${formatCurrency(totalDue, clinicConfig.currency)}`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Settle Due: {formatCurrency(totalDue, clinicConfig.currency)}</span>
-            </button>
-          ) : isSettledJustNow ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 text-white font-bold text-xs shadow-xs animate-in fade-in">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Dues Cleared!</span>
-            </span>
-          ) : null}
+          <PatientActions patient={patient} />
         </div>
 
         {/* Secondary Contact Bar */}
@@ -132,6 +104,24 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             {patient.phone}
           </span>
         </div>
+
+        {/* 1-Click Settle Dues Action on Patient Banner */}
+        {totalDue > 0 ? (
+          <button
+            type="button"
+            onClick={() => void handleSettleDues()}
+            className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer animate-in fade-in"
+            title={`Click to settle outstanding dues of ${formatCurrency(totalDue, clinicConfig.currency)}`}
+          >
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Settle Due: {formatCurrency(totalDue, clinicConfig.currency)}</span>
+          </button>
+        ) : isSettledJustNow ? (
+          <span className="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 text-white font-bold text-xs shadow-xs animate-in fade-in">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Dues Cleared!</span>
+          </span>
+        ) : null}
       </div>
 
       {settleError?.patientId === patient.id && (
@@ -146,14 +136,11 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           <h2 className="font-display text-base font-bold text-content-primary">
             History
           </h2>
-          <Link
-            href="/patients"
-            className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors"
-            title="Open complete medical record in Patients"
-          >
-            <span>Details</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          {patient.pastVisits.length > 0 && (
+            <span className="text-xs font-medium tabular-nums text-content-secondary">
+              {patient.pastVisits.length} {patient.pastVisits.length === 1 ? 'visit' : 'visits'}
+            </span>
+          )}
         </div>
 
         <div ref={historyScrollRef}>
@@ -165,15 +152,16 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
               </div>
             </div>
           ) : (
-            <div className="flex flex-col gap-2.5 my-1">
-              {recentVisits.map((visit, index) => (
-                <OpdHistoryVisitCard
+            <div className="flex flex-col gap-3 my-1">
+              {patient.pastVisits.map((visit, index) => (
+                <VisitCard
                   key={visit.id}
                   visit={visit}
-                  isLatest={index === 0}
-                  isFocused={visit.id === focusedVisitId}
-                  onEdit={onEditVisit}
+                  visitNumber={patient.pastVisits.length - index}
+                  currency={clinicConfig.currency}
                   patientName={patient.fullName}
+                  isFocused={visit.id === focusedVisitId}
+                  isLatest={index === 0}
                 />
               ))}
             </div>

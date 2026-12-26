@@ -15,7 +15,6 @@ mindmap
     src/ (application source)
       app/ (Next.js routes and global styles)
         page.tsx (OPD workspace: patient search, history, consultation)
-        patients/page.tsx (patient archive route)
         medicines/page.tsx (medicine and symptom reference route)
         register/page.tsx (daily register and activity route)
         review/history-card/page.tsx (history-card design review page)
@@ -35,15 +34,14 @@ mindmap
           health/route.ts (server and database readiness check)
       components/ (reusable UI, grouped by feature)
         layout/ (AppShell.tsx: providers, header, global drawers/modals; Header.tsx)
-        patients/ (search and registration bar, new-patient and edit popups, shared form fields)
-        history/ (HistoryTimelineRail.tsx and OpdHistoryVisitCard.tsx)
+        patients/ (search and registration bar, new-patient and edit popups, edit/delete actions, shared form fields)
+        history/ (HistoryTimelineRail.tsx and VisitCard.tsx: every past visit in full)
         opd/ (consultation composer, prescription row, reaction and duration selectors)
-        archive/ (PatientsView.tsx: patient archive display and actions)
         medicines/ (read-only Medicines tab; not connected to the open patient)
         register/ (DailyRegisterView.tsx: daily activity/register display)
         settings/ (SettingsModal.tsx)
         ui/ (shared loader and clinical UI primitives)
-          clinical/ (visit card, reaction badge, remedy pill, visit actions menu, exports)
+          clinical/ (outcome icons, visit actions menu, exports)
           modal/ (popup shell, fields, buttons and confirm dialog used by every popup)
       context/ (shared client state and feature operations)
         PatientsContext.tsx (patient selection, list, registration, consultation operations)
@@ -79,7 +77,7 @@ mindmap
         migrateLocalClient.ts (one-time browser-storage migration client)
         motion.ts (shared motion configuration)
       config/clinic.config.ts (default clinic configuration)
-      constants/ (clinical vocabulary, demographics, standard dosages, fixed labels)
+      constants/ (clinical vocabulary, demographics, fixed labels)
       data/ (sample/mock patients and data for development/design)
       types/index.ts (shared TypeScript domain types)
       utils/ (demographic helpers, formatting, printing, sound)
@@ -140,7 +138,6 @@ flowchart TB
     rootLayout["src/app/layout.tsx<br/>metadata + global styles + AppShell"]
     shell["src/components/layout/AppShell.tsx<br/>header + providers + global overlays"]
     opd["src/app/page.tsx<br/>OPD: search / history / consultation"]
-    archive["src/app/patients/page.tsx<br/>patient archive"]
     register["src/app/register/page.tsx<br/>daily register"]
     features["src/components/**<br/>feature views, forms and reusable UI"]
   end
@@ -183,10 +180,8 @@ flowchart TB
   clinician --> rootLayout
   rootLayout --> shell
   shell --> opd
-  shell --> archive
   shell --> register
   opd --> features
-  archive --> features
   register --> features
   features --> contexts
   contexts --> hooks

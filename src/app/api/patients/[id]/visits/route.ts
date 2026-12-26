@@ -16,7 +16,6 @@ export async function POST(request: NextRequest, context: RouteContext) {
       reaction: parsed.reaction,
       symptoms: parsed.symptoms,
       prescriptions: parsed.prescriptions,
-      doctorNotes: parsed.doctorNotes,
       durationDays: parsed.durationDays,
       fee: parsed.fee,
       feeStatus: parsed.feeStatus,

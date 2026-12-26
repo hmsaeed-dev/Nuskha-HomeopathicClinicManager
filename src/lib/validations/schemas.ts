@@ -42,7 +42,7 @@ export const prescriptionItemSchema = z.object({
   remedy: z.string().trim().min(1, 'Remedy name is required').max(150),
   potency: z.string().trim().min(1, 'Potency is required').max(50),
   vehicle: dispensingVehicleSchema,
-  dosage: z.string().trim().min(1, 'Dosage is required').max(250),
+  dosage: z.string().trim().max(250).default(''),
   isRepeat: z.boolean().optional(),
 });
 
@@ -50,7 +50,6 @@ export const createVisitSchema = z.object({
   reaction: reactionTypeSchema,
   symptoms: z.string().trim().max(10000).default(''),
   prescriptions: z.array(prescriptionItemSchema).default([]),
-  doctorNotes: z.string().trim().max(10000).optional(),
   durationDays: z.coerce.number().int().min(1).max(365).optional(),
   fee: z.coerce.number().min(0).max(1000000),
   feeStatus: feeStatusSchema,
@@ -117,7 +116,6 @@ export const migrateLocalSchema = z.object({
               reaction: reactionTypeSchema,
               symptoms: z.string().default(''),
               prescriptions: z.array(prescriptionItemSchema).default([]),
-              doctorNotes: z.string().optional(),
               durationDays: z.coerce.number().int().min(1).max(365).optional(),
               fee: z.coerce.number().min(0),
               feeStatus: feeStatusSchema,

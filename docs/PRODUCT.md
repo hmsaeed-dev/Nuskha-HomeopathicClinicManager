@@ -20,12 +20,12 @@ A focused, keyboard-friendly OPD workspace built around one doctor's homoeopathi
 
 ## Operating Context
 
-Clinic desktop browser. The OPD screen places patient search, recent history, and the consultation composer side by side. The patient archive is a separate route for complete records.
+Clinic desktop browser. The OPD screen places patient search, recent history, and the consultation composer side by side. The history column holds a patient's complete record, and their details are edited or deleted from the same place.
 
 ## Capabilities and Constraints
 
 - Next.js App Router, TypeScript, Tailwind CSS, and `motion/react`.
-- Patient records contain past visits with reaction, symptoms, prescriptions, doctor notes, follow-up duration, fee, and fee status.
+- Patient records contain past visits with reaction, symptoms, prescriptions, follow-up duration, fee, and fee status.
 - Vocabulary values are registry-driven; persisted labels must not be invented in the UI.
 - Focused popups lock background scrolling and keep their content stable while exiting.
 - Motion stays short, state-driven, and respects `prefers-reduced-motion`.

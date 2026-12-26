@@ -14,6 +14,7 @@ import {
   CircleDollarSign,
   Users,
   ArrowUpRight,
+  type LucideIcon,
 } from 'lucide-react';
 import { FeeStatus, Gender, Patient, ReactionType } from '@/types';
 import { getDemographicCohort } from '@/utils/demographics';
@@ -55,8 +56,72 @@ interface EnrichedVisit {
   durationDays?: number;
   fee: number;
   feeStatus: FeeStatus;
-  doctorNotes?: string;
 }
+
+/** Outcome colours for the breakdown bar. First visits are neutral: no outcome yet. */
+const OUTCOME_COLORS: Record<ReactionType, string> = {
+  Decline: 'var(--chart-decline)',
+  'No Change': 'var(--chart-stable)',
+  Improved: 'var(--chart-improved)',
+  'First Visit': 'var(--chart-neutral)',
+};
+
+const COHORTS = [
+  { key: 'male', label: 'Men', color: 'var(--chart-1)' },
+  { key: 'female', label: 'Women', color: 'var(--chart-2)' },
+  { key: 'child', label: 'Children', color: 'var(--chart-3)' },
+  { key: 'senior', label: 'Seniors', color: 'var(--chart-4)' },
+] as const;
+
+const DONUT_RADIUS = 38;
+
+const FOCUS_RING =
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary';
+
+const filterPillClass = (isActive: boolean) =>
+  `px-3 py-1.5 rounded-full text-xs font-semibold tabular-nums transition-colors cursor-pointer ${FOCUS_RING} ${
+    isActive
+      ? 'bg-brand-primary text-white'
+      : 'text-content-secondary hover:bg-brand-surface hover:text-content-primary'
+  }`;
+
+interface KpiCardProps {
+  label: string;
+  value: string;
+  note: string;
+  icon: LucideIcon;
+  /** The one dark card that leads the row, matching the OPD patient banner. */
+  isLead?: boolean;
+}
+
+const KpiCard: React.FC<KpiCardProps> = ({ label, value, note, icon: Icon, isLead = false }) => (
+  <article
+    className={`rounded-2xl p-5 shadow-xs flex flex-col justify-between gap-3 min-w-0 ${
+      isLead ? 'bg-brand-primary-dark text-white' : 'bg-white text-content-primary'
+    }`}
+  >
+    <div className="flex items-center justify-between gap-3">
+      <span className={`text-sm font-semibold ${isLead ? 'text-white/85' : 'text-content-secondary'}`}>
+        {label}
+      </span>
+      <span
+        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+          isLead ? 'bg-white/15 text-white' : 'bg-brand-primary-container text-brand-primary'
+        }`}
+      >
+        <Icon className="w-4.5 h-4.5" />
+      </span>
+    </div>
+    <span
+      className={`font-display font-bold tracking-tight break-words ${
+        value.length > 14 ? 'text-2xl leading-9' : 'text-3xl'
+      }`}
+    >
+      {value}
+    </span>
+    <p className={`text-xs font-medium ${isLead ? 'text-white/85' : 'text-content-secondary'}`}>{note}</p>
+  </article>
+);
 
 export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
   patients,
@@ -261,6 +326,7 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
       declineCount,
       firstVisitCount,
       reactionCounts,
+      followUps,
       improvementRate,
       demographics: {
         male: maleCount,
@@ -274,59 +340,28 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
     };
   }, [horizonVisits]);
 
-  // Dynamic Demographics Donut (Circle) Chart Calculation
-  const demoChart = useMemo(() => {
+  // Donut slices, with a small gap between neighbours
+  const demoSlices = useMemo(() => {
     const total = metrics.totalPatients;
-    const { male, female, child, senior } = metrics.demographics;
-    const radius = 36;
-    const circumference = 2 * Math.PI * radius; // ~226.195
-
-    if (total === 0) {
+    const circumference = 2 * Math.PI * DONUT_RADIUS;
+    const filled = COHORTS.filter(({ key }) => metrics.demographics[key] > 0).length;
+    const gap = filled > 1 ? 2 : 0;
+    return COHORTS.map((cohort, index) => {
+      const count = metrics.demographics[cohort.key];
+      const before = COHORTS.slice(0, index).reduce(
+        (sum, { key }) => sum + metrics.demographics[key],
+        0
+      );
+      const share = total > 0 ? count / total : 0;
+      const length = Math.max(share * circumference - gap, 0.5);
       return {
-        male: { count: 0, pct: 0, dasharray: '0 999', offset: 0 },
-        female: { count: 0, pct: 0, dasharray: '0 999', offset: 0 },
-        child: { count: 0, pct: 0, dasharray: '0 999', offset: 0 },
-        senior: { count: 0, pct: 0, dasharray: '0 999', offset: 0 },
-        radius,
-        circumference,
-        isEmpty: true,
+        ...cohort,
+        count,
+        pct: Math.round(share * 100),
+        dasharray: `${length} ${circumference - length}`,
+        offset: total > 0 ? -(before / total) * circumference : 0,
       };
-    }
-
-    const mLen = (male / total) * circumference;
-    const fLen = (female / total) * circumference;
-    const cLen = (child / total) * circumference;
-    const sLen = (senior / total) * circumference;
-
-    return {
-      male: {
-        count: male,
-        pct: Math.round((male / total) * 100),
-        dasharray: `${mLen} ${circumference - mLen}`,
-        offset: 0,
-      },
-      female: {
-        count: female,
-        pct: Math.round((female / total) * 100),
-        dasharray: `${fLen} ${circumference - fLen}`,
-        offset: -mLen,
-      },
-      child: {
-        count: child,
-        pct: Math.round((child / total) * 100),
-        dasharray: `${cLen} ${circumference - cLen}`,
-        offset: -(mLen + fLen),
-      },
-      senior: {
-        count: senior,
-        pct: Math.round((senior / total) * 100),
-        dasharray: `${sLen} ${circumference - sLen}`,
-        offset: -(mLen + fLen + cLen),
-      },
-      radius,
-      circumference,
-      isEmpty: false,
-    };
+    });
   }, [metrics]);
 
   // Chart Data Generator based on active horizon
@@ -457,35 +492,37 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
       {/* ========================================================= */}
       {/* TOP HEADER: TITLE, TIME HORIZON TABS & DATE CONTROLS       */}
       {/* ========================================================= */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-border-subtle shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-xs">
         {/* Left: Title & Subtitle */}
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-3">
             <h1 className="font-display text-2xl font-bold tracking-tight text-content-primary">
               Practice Analytics
             </h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-brand-primary text-white font-mono font-bold">
+            <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full bg-brand-primary-container text-brand-primary-dark font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
               Live
             </span>
           </div>
-          <p className="text-xs text-content-secondary font-medium">
-            Clinical throughput, outcomes &amp; revenue intelligence for {clinicConfig.name}
+          <p className="text-sm text-content-secondary">
+            Patients, outcomes and fees at {clinicConfig.name}
           </p>
         </div>
 
         {/* Right: Time Horizon Switcher & Period Controls */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Horizon Tabs (Daily · Weekly · Monthly · Yearly) */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs">
+          <div className="inline-flex items-center p-1 rounded-xl bg-brand-surface text-xs">
             {(['daily', 'weekly', 'monthly', 'yearly'] as TimeHorizon[]).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setTimeHorizon(tab)}
-                className={`px-3.5 py-1.5 rounded-lg capitalize font-bold transition-all cursor-pointer ${
+                aria-pressed={timeHorizon === tab}
+                className={`px-3.5 py-2 rounded-lg capitalize font-semibold transition-colors cursor-pointer ${FOCUS_RING} ${
                   timeHorizon === tab
-                    ? 'bg-brand-primary text-white shadow-xs'
-                    : 'text-content-secondary hover:text-content-primary hover:bg-white/70'
+                    ? 'bg-brand-primary text-white'
+                    : 'text-content-secondary hover:text-content-primary hover:bg-white'
                 }`}
               >
                 {tab}
@@ -494,24 +531,24 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
           </div>
 
           {/* Period Navigator */}
-          <div className="flex items-center gap-1 bg-brand-surface-subtle border border-border-subtle rounded-xl p-1">
+          <div className="flex items-center gap-1 bg-brand-surface rounded-xl p-1">
             <button
               type="button"
               onClick={() => handleNavigatePeriod(-1)}
-              className="p-1.5 rounded-lg text-content-secondary hover:text-content-primary hover:bg-white transition-colors cursor-pointer"
+              className={`p-2 rounded-lg text-brand-primary hover:bg-white transition-colors cursor-pointer ${FOCUS_RING}`}
               title="Previous Period"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <span className="px-3 text-xs font-mono font-bold text-content-primary min-w-[130px] text-center">
+            <span className="px-2 text-xs font-semibold tabular-nums text-content-primary min-w-[136px] text-center">
               {periodLabel}
             </span>
 
             <button
               type="button"
               onClick={() => handleNavigatePeriod(1)}
-              className="p-1.5 rounded-lg text-content-secondary hover:text-content-primary hover:bg-white transition-colors cursor-pointer"
+              className={`p-2 rounded-lg text-brand-primary hover:bg-white transition-colors cursor-pointer ${FOCUS_RING}`}
               title="Next Period"
             >
               <ChevronRight className="w-4 h-4" />
@@ -522,7 +559,8 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
           <button
             type="button"
             onClick={handleResetToToday}
-            className="p-2 rounded-xl border border-border-subtle bg-brand-surface-subtle hover:bg-brand-surface text-content-secondary hover:text-content-primary text-xs font-bold transition-all cursor-pointer"
+            aria-label="Reset to today"
+            className={`p-3 rounded-xl bg-brand-surface hover:bg-brand-primary-container text-brand-primary transition-colors cursor-pointer ${FOCUS_RING}`}
             title="Reset to Today"
           >
             <Clock className="w-4 h-4" />
@@ -534,61 +572,39 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
       {/* TIER 1: 4-COLUMN KPI STRIP (DYNAMICALLY COMPUTED)         */}
       {/* ========================================================= */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-        {/* KPI 1: Patients Seen */}
-        <article className="rounded-2xl bg-brand-dark text-white p-5 shadow-xs flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-brand-dark-accent">Patients Seen</span>
-            <Users className="w-4 h-4 text-brand-dark-accent" />
-          </div>
-          <span className="font-display text-3xl font-bold text-white">
-            {metrics.totalPatients}
-          </span>
-          <p className="text-[11px] font-medium text-brand-dark-accent">
-            {metrics.firstVisitCount} new · {metrics.totalPatients - metrics.firstVisitCount} follow-ups
-          </p>
-        </article>
-
-        {/* KPI 2: Total Fees Collected */}
-        <article className="rounded-2xl bg-brand-primary-container text-brand-primary-dark p-5 shadow-xs flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-brand-primary-dark">Revenue &amp; Fees</span>
-            <CircleDollarSign className="w-4 h-4 text-brand-primary" />
-          </div>
-          <span className="font-display text-3xl font-bold text-brand-primary">
-            {formatCurrency(metrics.totalFees, clinicConfig.currency)}
-          </span>
-          <p className="label-caption !text-brand-primary-dark">
-            {getFeeStatusMeta('Paid').label}: {formatCurrency(metrics.totalPaid, clinicConfig.currency)} · {getFeeStatusMeta('Due').label}: {formatCurrency(metrics.totalDue, clinicConfig.currency)}
-          </p>
-        </article>
-
-        {/* KPI 3: Clinical Improvement Rate */}
-        <article className="rounded-2xl bg-reaction-improved-container text-reaction-improved border border-reaction-improved/20 p-5 shadow-xs flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-reaction-improved">Improvement Rate</span>
-            <TrendingUp className="w-4 h-4 text-reaction-improved" />
-          </div>
-          <span className="font-display text-3xl font-bold text-reaction-improved">
-            {metrics.improvementRate}%
-          </span>
-          <p className="label-caption !text-reaction-improved">
-            {metrics.improvedCount} {getReactionMeta('Improved').label.toLowerCase()} · {metrics.declineCount} {getReactionMeta('Decline').label.toLowerCase()}
-          </p>
-        </article>
-
-        {/* KPI 4: Top Prescribed Remedy */}
-        <article className="rounded-2xl bg-demo-child-container text-demo-child-text p-5 shadow-xs flex flex-col justify-between gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-demo-child-text">Top Prescribed Remedy</span>
-            <Award className="w-4 h-4 text-demo-child-text" />
-          </div>
-          <span className="font-display text-2xl font-bold text-demo-child-text truncate">
-            {metrics.topRemedies[0]?.name || 'Bryonia Alba'}
-          </span>
-          <p className="text-[11px] font-semibold text-demo-child-text">
-            {metrics.topRemedies[0]?.count || 0} prescriptions dispensed in this period
-          </p>
-        </article>
+        <KpiCard
+          isLead
+          label="Patients Seen"
+          icon={Users}
+          value={metrics.totalPatients.toLocaleString('en-US')}
+          note={`${metrics.firstVisitCount} new · ${metrics.totalPatients - metrics.firstVisitCount} follow-ups`}
+        />
+        <KpiCard
+          label="Revenue & Fees"
+          icon={CircleDollarSign}
+          value={formatCurrency(metrics.totalFees, clinicConfig.currency)}
+          note={`${getFeeStatusMeta('Paid').label}: ${formatCurrency(metrics.totalPaid, clinicConfig.currency)} · ${getFeeStatusMeta('Due').label}: ${formatCurrency(metrics.totalDue, clinicConfig.currency)}`}
+        />
+        <KpiCard
+          label="Improvement Rate"
+          icon={TrendingUp}
+          value={metrics.followUps > 0 ? `${metrics.improvementRate}%` : '—'}
+          note={
+            metrics.followUps > 0
+              ? `${metrics.improvedCount} ${getReactionMeta('Improved').label.toLowerCase()} · ${metrics.declineCount} ${getReactionMeta('Decline').label.toLowerCase()}`
+              : 'No follow-ups in this period'
+          }
+        />
+        <KpiCard
+          label="Top Prescribed Remedy"
+          icon={Award}
+          value={metrics.topRemedies[0]?.name ?? '—'}
+          note={
+            metrics.topRemedies[0]
+              ? `Prescribed ${metrics.topRemedies[0].count} ${metrics.topRemedies[0].count === 1 ? 'time' : 'times'} in this period`
+              : 'No prescriptions in this period'
+          }
+        />
       </section>
 
       {/* ========================================================= */}
@@ -596,108 +612,78 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
       {/* ========================================================= */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Card: Volume Throughput Trend Chart */}
-        <article className="lg:col-span-7 rounded-2xl bg-white p-6 shadow-xs border border-border-subtle flex flex-col justify-between gap-4">
+        <article className="lg:col-span-7 rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-display text-sm font-bold text-content-primary">
-                Patient Volume Trend ({timeHorizon})
-              </h3>
-              <span className="text-xs text-content-secondary font-medium">
-                Distribution across {periodLabel}
+              <h2 className="font-display text-base font-bold text-content-primary">
+                Patient Volume Trend
+              </h2>
+              <span className="text-xs text-content-secondary">
+                {periodLabel}
               </span>
             </div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="flex items-center gap-1.5 text-brand-primary font-bold">
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-primary" />
+              <span className="flex items-center gap-1.5 text-content-secondary font-semibold">
+                <span className="w-2.5 h-2.5 rounded-sm bg-brand-primary" />
                 Patients
               </span>
             </div>
           </div>
 
-          {/* Responsive SVG Chart */}
-          <div className="w-full pt-2">
-            <svg viewBox="0 0 680 160" className="w-full h-auto">
-              {/* Baseline */}
-              <line
-                x1="20"
-                y1="125"
-                x2="660"
-                y2="125"
-                stroke="var(--color-border-subtle)"
-                strokeWidth="1.5"
-              />
-
-              {chartBars.map((bar, idx) => {
-                const totalBars = chartBars.length;
-                const slotWidth = 640 / totalBars;
-                const barWidth = Math.min(Math.max(slotWidth * 0.55, 20), 44);
-                const x = 20 + idx * slotWidth + (slotWidth - barWidth) / 2;
-
-                const maxBarHeight = 90;
-                const height = bar.value > 0 ? Math.max((bar.value / maxChartValue) * maxBarHeight, 10) : 4;
-                const y = 125 - height;
-                const isPeak = bar.value === maxChartValue && bar.value > 0;
-
-                return (
-                  <g key={idx}>
-                    {/* Bar */}
-                    <rect
-                      x={x}
-                      y={y}
-                      width={barWidth}
-                      height={height}
-                      rx="5"
-                      fill={
-                        isPeak
-                          ? 'var(--color-brand-primary)'
-                          : bar.value > 0
-                          ? 'var(--color-brand-primary-hover)'
-                          : 'var(--color-border-subtle)'
-                      }
-                      className="transition-all duration-200"
-                    />
-
-                    {/* Numeric Value above bar */}
+          {/* Column chart. Keyed by horizon so columns never morph between scales. */}
+          <div
+            key={timeHorizon}
+            role="img"
+            aria-label={`Patients: ${chartBars.map((bar) => `${bar.label} ${bar.value}`).join(', ')}`}
+            className="relative flex"
+          >
+            {metrics.totalPatients === 0 && (
+              <p className="absolute inset-x-0 top-24 text-center text-sm text-content-secondary">
+                No visits in this period
+              </p>
+            )}
+            {chartBars.map((bar) => {
+              const isPeak = bar.value === maxChartValue && bar.value > 0;
+              return (
+                <div
+                  key={bar.label}
+                  title={`${bar.label}: ${bar.value} ${bar.value === 1 ? 'patient' : 'patients'}`}
+                  className="group flex-1 min-w-0 flex flex-col text-center"
+                >
+                  <div className="h-60 flex flex-col items-center justify-end border-b border-border-subtle group-hover:bg-brand-surface transition-colors">
                     {bar.value > 0 && (
-                      <text
-                        x={x + barWidth / 2}
-                        y={y - 6}
-                        textAnchor="middle"
-                        fill={isPeak ? 'var(--color-brand-primary)' : 'var(--color-content-primary)'}
-                        fontSize="11"
-                        fontWeight="bold"
-                        fontFamily="ui-monospace, monospace"
-                      >
-                        {bar.value}
-                      </text>
+                      <>
+                        <span
+                          className={`mb-1 text-xs leading-4 tabular-nums text-content-primary ${isPeak ? 'font-bold' : 'font-medium'}`}
+                        >
+                          {bar.value}
+                        </span>
+                        <div
+                          className={`w-1/2 max-w-6 min-h-1 rounded-t ${isPeak ? 'bg-brand-primary' : 'bg-[var(--chart-soft)]'}`}
+                          style={{ height: `calc((100% - 28px) * ${bar.value / maxChartValue})` }}
+                        />
+                      </>
                     )}
-
-                    {/* Label below baseline */}
-                    <text
-                      x={x + barWidth / 2}
-                      y="145"
-                      textAnchor="middle"
-                      fill={isPeak ? 'var(--color-content-primary)' : 'var(--color-content-secondary)'}
-                      fontSize="10"
-                      fontWeight={isPeak ? 'bold' : '600'}
-                    >
-                      {bar.label.split(' ')[0]}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+                  </div>
+                  <span
+                    className={`pt-2 text-xs leading-4 ${isPeak ? 'font-bold text-content-primary' : 'text-content-secondary'}`}
+                  >
+                    {bar.label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </article>
 
         {/* Right Card: Clinical Outcomes & Demographics Donut Chart */}
-        <article className="lg:col-span-5 rounded-2xl bg-white p-6 shadow-xs border border-border-subtle flex flex-col justify-between gap-5">
-          <div className="flex items-center justify-between">
-            <h3 className="font-display text-sm font-bold text-content-primary">
+        <article className="lg:col-span-5 rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="font-display text-base font-bold text-content-primary">
               Outcomes &amp; Demographics
-            </h3>
-            <span className="text-[11px] font-mono font-bold text-content-secondary">
-              {metrics.totalPatients} Consultations
+            </h2>
+            <span className="shrink-0 text-xs font-medium tabular-nums text-content-secondary">
+              {metrics.totalPatients} consultations
             </span>
           </div>
 
@@ -706,127 +692,102 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="text-content-secondary">Outcome Breakdown</span>
-                <span className="label-chip !text-reaction-improved">
-                  {metrics.improvementRate}% {getReactionMeta('Improved').label}
-                </span>
+                {metrics.followUps > 0 && (
+                  <span className="tabular-nums text-content-primary">
+                    {metrics.improvementRate}% {getReactionMeta('Improved').label.toLowerCase()}
+                  </span>
+                )}
               </div>
 
               {/* Stacked Outcome Bar */}
-              <div className="w-full h-3 rounded-full overflow-hidden flex bg-border-subtle">
-                {REACTIONS.map((reaction) => (
-                  <div
-                    key={reaction.value}
-                    className={`h-full ${reaction.trackClass}`}
-                    style={{
-                      width: `${metrics.totalPatients > 0 ? (metrics.reactionCounts[reaction.value] / metrics.totalPatients) * 100 : 0}%`,
-                    }}
-                    title={`${reaction.label} (${metrics.reactionCounts[reaction.value]})`}
-                  />
-                ))}
+              <div className="w-full h-3 rounded-full overflow-hidden flex gap-0.5 bg-white">
+                {metrics.totalPatients === 0 ? (
+                  <div className="h-full w-full bg-brand-surface-subtle" />
+                ) : (
+                  REACTIONS.filter((reaction) => metrics.reactionCounts[reaction.value] > 0).map(
+                    (reaction) => (
+                      <div
+                        key={reaction.value}
+                        className="h-full min-w-1"
+                        style={{
+                          flexGrow: metrics.reactionCounts[reaction.value],
+                          backgroundColor: OUTCOME_COLORS[reaction.value],
+                        }}
+                        title={`${reaction.label}: ${metrics.reactionCounts[reaction.value]}`}
+                      />
+                    )
+                  )
+                )}
               </div>
 
               {/* Legend */}
-              <div className="grid grid-cols-2 gap-2 label-caption pt-1">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs pt-1">
                 {REACTIONS.map((reaction) => (
                   <span
                     key={reaction.value}
-                    className={`flex items-center gap-1.5 font-bold ${reaction.labelActiveClass}`}
+                    className="flex items-center gap-2 text-content-primary"
                   >
-                    <span className={`w-2.5 h-2.5 rounded-full ${reaction.trackClass}`} />
-                    {reaction.label} ({metrics.reactionCounts[reaction.value]})
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: OUTCOME_COLORS[reaction.value] }}
+                    />
+                    {reaction.label}
+                    <span className="ml-auto font-semibold tabular-nums">
+                      {metrics.reactionCounts[reaction.value]}
+                    </span>
                   </span>
                 ))}
               </div>
             </div>
 
             {/* Demographic Cohorts Circle (Donut) Chart & Breakdown */}
-            <div className="flex flex-col gap-3 pt-3 border-t border-border-subtle">
+            <div className="flex flex-col gap-3 pt-4 border-t border-brand-surface-subtle">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="text-content-secondary">Patient Demographics</span>
-                <span className="font-mono text-content-secondary text-[11px] font-bold">
-                  {metrics.totalPatients} Patients
+                <span className="text-xs font-medium tabular-nums text-content-secondary">
+                  {metrics.totalPatients} patients
                 </span>
               </div>
 
               <div className="flex items-center justify-around gap-6 py-1">
                 {/* Clean SVG Circle Chart */}
                 <div className="relative flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 100 100" className="w-28 h-28">
-                    {/* Background Track */}
+                  <svg viewBox="0 0 100 100" className="w-32 h-32" role="img" aria-label="Patients by group">
                     <circle
                       cx="50"
                       cy="50"
-                      r={demoChart.radius}
+                      r={DONUT_RADIUS}
                       fill="none"
-                      stroke="var(--color-border-subtle)"
-                      strokeWidth="11"
+                      stroke={metrics.totalPatients === 0 ? 'var(--brand-surface-subtle)' : 'none'}
+                      strokeWidth="10"
                     />
-
-                    {/* Donut Slices */}
-                    {!demoChart.isEmpty && (
-                      <g transform="rotate(-90 50 50)">
-                        {demoChart.male.count > 0 && (
+                    <g transform="rotate(-90 50 50)">
+                      {demoSlices
+                        .filter((slice) => slice.count > 0)
+                        .map((slice) => (
                           <circle
+                            key={slice.key}
                             cx="50"
                             cy="50"
-                            r={demoChart.radius}
+                            r={DONUT_RADIUS}
                             fill="none"
-                            stroke="#1b4332"
-                            strokeWidth="11"
-                            strokeDasharray={demoChart.male.dasharray}
-                            strokeDashoffset={demoChart.male.offset}
-                            className="transition-all duration-300"
-                          />
-                        )}
-                        {demoChart.female.count > 0 && (
-                          <circle
-                            cx="50"
-                            cy="50"
-                            r={demoChart.radius}
-                            fill="none"
-                            stroke="#2d6a4f"
-                            strokeWidth="11"
-                            strokeDasharray={demoChart.female.dasharray}
-                            strokeDashoffset={demoChart.female.offset}
-                            className="transition-all duration-300"
-                          />
-                        )}
-                        {demoChart.child.count > 0 && (
-                          <circle
-                            cx="50"
-                            cy="50"
-                            r={demoChart.radius}
-                            fill="none"
-                            stroke="#40916c"
-                            strokeWidth="11"
-                            strokeDasharray={demoChart.child.dasharray}
-                            strokeDashoffset={demoChart.child.offset}
-                            className="transition-all duration-300"
-                          />
-                        )}
-                        {demoChart.senior.count > 0 && (
-                          <circle
-                            cx="50"
-                            cy="50"
-                            r={demoChart.radius}
-                            fill="none"
-                            stroke="#74c69d"
-                            strokeWidth="11"
-                            strokeDasharray={demoChart.senior.dasharray}
-                            strokeDashoffset={demoChart.senior.offset}
-                            className="transition-all duration-300"
-                          />
-                        )}
-                      </g>
-                    )}
+                            stroke={slice.color}
+                            strokeWidth="10"
+                            strokeDasharray={slice.dasharray}
+                            strokeDashoffset={slice.offset}
+                          >
+                            <title>{`${slice.label}: ${slice.count} (${slice.pct}%)`}</title>
+                          </circle>
+                        ))}
+                    </g>
                   </svg>
 
                   {/* Center Text inside Circle */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="font-display font-bold text-lg text-content-primary leading-none">
+                    <span className="font-display font-bold text-xl text-content-primary leading-none">
                       {metrics.totalPatients}
                     </span>
-                    <span className="text-[9px] font-semibold text-content-secondary mt-0.5 uppercase tracking-wider">
+                    <span className="text-xs text-content-secondary mt-1">
                       Total
                     </span>
                   </div>
@@ -834,53 +795,21 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
 
                 {/* Plain Numbers and Labels (No Cards, Zero Clutter) */}
                 <div className="flex flex-col gap-2.5 min-w-[140px]">
-                  {/* Men */}
-                  <div className="flex items-center justify-between gap-4 text-xs">
-                    <span className="flex items-center gap-2 font-medium text-content-primary">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#1b4332] shrink-0" />
-                      Men
-                    </span>
-                    <div className="flex items-center gap-1.5 font-mono">
-                      <span className="font-bold text-content-primary">{demoChart.male.count}</span>
-                      <span className="text-[11px] text-content-secondary">({demoChart.male.pct}%)</span>
+                  {demoSlices.map((slice) => (
+                    <div key={slice.key} className="flex items-center justify-between gap-4 text-xs">
+                      <span className="flex items-center gap-2 text-content-primary">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: slice.color }}
+                        />
+                        {slice.label}
+                      </span>
+                      <span className="flex items-center gap-1.5 tabular-nums">
+                        <span className="font-semibold text-content-primary">{slice.count}</span>
+                        <span className="w-10 text-right text-content-secondary">{slice.pct}%</span>
+                      </span>
                     </div>
-                  </div>
-
-                  {/* Women */}
-                  <div className="flex items-center justify-between gap-4 text-xs">
-                    <span className="flex items-center gap-2 font-medium text-content-primary">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#2d6a4f] shrink-0" />
-                      Women
-                    </span>
-                    <div className="flex items-center gap-1.5 font-mono">
-                      <span className="font-bold text-content-primary">{demoChart.female.count}</span>
-                      <span className="text-[11px] text-content-secondary">({demoChart.female.pct}%)</span>
-                    </div>
-                  </div>
-
-                  {/* Children */}
-                  <div className="flex items-center justify-between gap-4 text-xs">
-                    <span className="flex items-center gap-2 font-medium text-content-primary">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#40916c] shrink-0" />
-                      Children
-                    </span>
-                    <div className="flex items-center gap-1.5 font-mono">
-                      <span className="font-bold text-content-primary">{demoChart.child.count}</span>
-                      <span className="text-[11px] text-content-secondary">({demoChart.child.pct}%)</span>
-                    </div>
-                  </div>
-
-                  {/* Seniors */}
-                  <div className="flex items-center justify-between gap-4 text-xs">
-                    <span className="flex items-center gap-2 font-medium text-content-primary">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#74c69d] shrink-0" />
-                      Seniors
-                    </span>
-                    <div className="flex items-center gap-1.5 font-mono">
-                      <span className="font-bold text-content-primary">{demoChart.senior.count}</span>
-                      <span className="text-[11px] text-content-secondary">({demoChart.senior.pct}%)</span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -891,7 +820,7 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
       {/* ========================================================= */}
       {/* TIER 3: SEARCH, QUICK FILTERS & CONSULTATION LOG LEDGER   */}
       {/* ========================================================= */}
-      <section className="rounded-2xl bg-white p-6 shadow-xs border border-border-subtle flex flex-col gap-4">
+      <section className="rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-4">
         {/* Controls Bar: Search + Quick Outcome Filters + Export Button */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Search Box */}
@@ -901,8 +830,9 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
               type="search"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              placeholder="Filter by patient, relative, locality, or remedy..."
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-brand-surface-subtle border border-border-subtle text-xs text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+              aria-label="Filter consultations"
+              placeholder="Filter by patient, relative, area or remedy"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border border-border-subtle text-sm text-content-primary placeholder:text-content-secondary focus:outline-none focus:ring-2 focus:ring-brand-primary"
             />
           </div>
 
@@ -911,11 +841,8 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
             <button
               type="button"
               onClick={() => setOutcomeFilter('all')}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer ${
-                outcomeFilter === 'all'
-                  ? 'bg-brand-primary text-white shadow-2xs'
-                  : 'bg-brand-surface-subtle text-content-secondary hover:text-content-primary'
-              }`}
+              aria-pressed={outcomeFilter === 'all'}
+              className={filterPillClass(outcomeFilter === 'all')}
             >
               All ({horizonVisits.length})
             </button>
@@ -924,11 +851,8 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
                 key={reaction.value}
                 type="button"
                 onClick={() => setOutcomeFilter(reaction.value as ReactionType)}
-                className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer ${
-                  outcomeFilter === reaction.value
-                    ? `${reaction.activeButtonClass} shadow-2xs`
-                    : 'bg-brand-surface-subtle text-content-secondary hover:text-content-primary'
-                }`}
+                aria-pressed={outcomeFilter === reaction.value}
+              className={filterPillClass(outcomeFilter === reaction.value)}
               >
                 {reaction.label} ({metrics.reactionCounts[reaction.value]})
               </button>
@@ -936,11 +860,8 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
             <button
               type="button"
               onClick={() => setOutcomeFilter('dues')}
-              className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer ${
-                outcomeFilter === 'dues'
-                  ? 'bg-amber-600 text-white shadow-2xs'
-                  : 'bg-brand-surface-subtle text-content-secondary hover:text-content-primary'
-              }`}
+              aria-pressed={outcomeFilter === 'dues'}
+              className={filterPillClass(outcomeFilter === 'dues')}
             >
               {getFeeStatusMeta('Due').label} (
               {horizonVisits.filter((v) => v.feeStatus === 'Due').length})
@@ -950,7 +871,7 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-border-subtle hover:bg-brand-surface text-content-primary text-xs font-bold transition-all shadow-2xs ml-auto cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-border-subtle hover:bg-brand-surface text-content-primary text-xs font-semibold transition-colors ml-auto cursor-pointer ${FOCUS_RING}`}
               title="Download filtered log as CSV"
             >
               <Download className="w-3.5 h-3.5 text-brand-primary" />
@@ -960,30 +881,30 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
         </div>
 
         {/* Ledger Records Table */}
-        <div className="w-full overflow-x-auto rounded-xl border border-border-subtle">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-brand-surface-subtle text-content-primary border-b border-border-subtle">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead className="text-xs text-content-secondary border-b border-border-subtle">
               <tr>
                 <th
-                  className="px-4 py-3 font-bold cursor-pointer select-none hover:text-brand-primary transition-colors"
+                  className="px-4 py-3 font-semibold cursor-pointer select-none hover:text-brand-primary transition-colors"
                   onClick={() => setTokenSortAsc((prev) => !prev)}
                   title="Click to toggle token sorting (ascending / descending)"
                 >
                   <div className="inline-flex items-center gap-1.5">
                     <span>#</span>
-                    <span className="text-[10px] text-content-secondary font-mono">
+                    <span className="text-xs">
                       {tokenSortAsc ? '↑' : '↓'}
                     </span>
                   </div>
                 </th>
-                <th className="px-4 py-3 font-bold">Patient &amp; Guardian</th>
-                <th className="px-4 py-3 font-bold">Date</th>
-                <th className="px-4 py-3 font-bold">Result</th>
-                <th className="px-4 py-3 font-bold">Medicines</th>
-                <th className="px-4 py-3 font-bold text-right">Fee</th>
+                <th className="px-4 py-3 font-semibold">Patient &amp; Guardian</th>
+                <th className="px-4 py-3 font-semibold">Date</th>
+                <th className="px-4 py-3 font-semibold">Result</th>
+                <th className="px-4 py-3 font-semibold">Medicines</th>
+                <th className="px-4 py-3 font-semibold text-right">Fee</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border-subtle">
+            <tbody className="divide-y divide-brand-surface-subtle">
               {filteredVisits.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-content-secondary font-medium">
@@ -1015,16 +936,11 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
                         onOpenVisit ? 'cursor-pointer group' : ''
                       }`}
                     >
-                      {/* Token # with Brand Bar */}
+                      {/* Token */}
                       <td className="px-4 py-3">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className="w-1.5 h-5 rounded-full shrink-0 bg-brand-primary"
-                          />
-                          <span className="font-mono font-bold text-brand-primary">
-                            #{item.tokenNo}
-                          </span>
-                        </div>
+                        <span className="font-semibold tabular-nums text-content-secondary">
+                          #{item.tokenNo}
+                        </span>
                       </td>
 
                       {/* Patient Name, Age Chip, Relative & Locality */}
@@ -1032,28 +948,28 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
                         <div className="font-bold text-content-primary flex items-center gap-1.5">
                           <span>{item.patientName}</span>
                           <span
-                            className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-brand-primary-container text-brand-primary-dark"
+                            className="text-xs font-medium tabular-nums text-content-secondary"
                           >
-                            {item.age}y
+                            {item.age} Y
                           </span>
                           {onOpenVisit && (
-                            <ArrowUpRight className="w-3.5 h-3.5 text-brand-primary" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-brand-primary opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
                           )}
                         </div>
-                        <div className="label-caption">
+                        <div className="text-xs text-content-secondary">
                           {item.relation} · {item.locality}
                         </div>
                       </td>
 
                       {/* Visit Date */}
-                      <td className="px-4 py-3 font-mono text-content-secondary font-medium">
+                      <td className="px-4 py-3 whitespace-nowrap tabular-nums text-content-secondary">
                         {item.date}
                       </td>
 
                       {/* Reaction Tag */}
                       <td className="px-4 py-3">
                         <span
-                          className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${reactionMeta.badgeClass}`}
+                          className={`inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs ${reactionMeta.badgeClass}`}
                         >
                           {reactionMeta.label}
                         </span>
@@ -1065,7 +981,7 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
                           {item.prescriptions.map((rx, rIdx) => (
                             <span
                               key={rIdx}
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-primary-container text-brand-primary-dark font-semibold text-[11px]"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-surface text-content-primary font-medium text-xs"
                             >
                               {rx.vehicle.toLowerCase().includes('drop') ? (
                                 <Droplet className="w-3 h-3 text-brand-primary" />
@@ -1073,25 +989,25 @@ export const DailyRegisterView: React.FC<DailyRegisterViewProps> = ({
                                 <Pill className="w-3 h-3 text-brand-primary" />
                               )}
                               <span>{rx.remedy}</span>
-                              <span className="font-mono text-[10px] text-brand-primary font-bold">
+                              <span className="text-brand-primary font-bold">
                                 {rx.potency}
                               </span>
                             </span>
                           ))}
                           {item.durationDays && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-surface-subtle text-content-primary font-mono font-bold">
-                              {item.durationDays}d
+                            <span className="text-xs tabular-nums text-content-secondary">
+                              {item.durationDays} days
                             </span>
                           )}
                         </div>
                       </td>
 
                       {/* Fee and Payment Status */}
-                      <td className="px-4 py-3 text-right">
-                        <div className="font-mono font-bold text-content-primary">
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        <div className="font-semibold tabular-nums text-content-primary">
                           {formatCurrency(item.fee, clinicConfig.currency)}
                         </div>
-                        <span className={`label-micro ${feeStatusMeta.textClass}`}>
+                        <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-xs ${feeStatusMeta.badgeClass}`}>
                           {feeStatusMeta.label}
                         </span>
                       </td>

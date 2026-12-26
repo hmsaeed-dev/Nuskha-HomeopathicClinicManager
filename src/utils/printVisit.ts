@@ -1,4 +1,9 @@
-import { PastVisit } from '@/types';
+import { PastVisit, PrescriptionItem } from '@/types';
+
+/** Older visits also state a dosage. */
+function describeRemedy({ remedy, potency, dosage, vehicle }: PrescriptionItem): string {
+  return `${remedy} ${potency} — ${dosage ? `${dosage} (${vehicle})` : vehicle}`;
+}
 
 function escapeHtml(value: string): string {
   return value.replace(
@@ -24,9 +29,8 @@ export async function copyVisitPrescription(visit: PastVisit): Promise<boolean> 
     visit.symptoms ? `Symptoms: ${visit.symptoms}` : null,
     ...visit.prescriptions.map(
       (rx, i) =>
-        `${i + 1}. ${rx.remedy} ${rx.potency} — ${rx.dosage} (${rx.vehicle})`
+        `${i + 1}. ${describeRemedy(rx)}`
     ),
-    visit.doctorNotes ? `Notes: ${visit.doctorNotes}` : null,
   ]
     .filter(Boolean)
     .join('\n');
@@ -61,12 +65,7 @@ export function printVisit(
   const root = document.createElement('div');
   root.id = 'nuskha-print-root';
   const remedies = visit.prescriptions
-    .map(
-      (rx) =>
-        `<li>${escapeHtml(rx.remedy)} ${escapeHtml(rx.potency)} — ${escapeHtml(
-          rx.dosage
-        )} (${escapeHtml(rx.vehicle)})</li>`
-    )
+    .map((rx) => `<li>${escapeHtml(describeRemedy(rx))}</li>`)
     .join('');
 
   root.innerHTML = `
@@ -77,7 +76,6 @@ export function printVisit(
     <p>${escapeHtml(visit.symptoms || '—')}</p>
     <h2>Prescription</h2>
     <ol>${remedies || '<li>—</li>'}</ol>
-    ${visit.doctorNotes ? `<h2>Notes</h2><p>${escapeHtml(visit.doctorNotes)}</p>` : ''}
     <p><strong>Fee:</strong> ${currency ? `${escapeHtml(currency)} ` : ''}${visit.fee} (${escapeHtml(visit.feeStatus)})</p>
   `;
   document.body.appendChild(root);

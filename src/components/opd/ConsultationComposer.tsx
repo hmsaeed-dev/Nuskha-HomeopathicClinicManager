@@ -9,7 +9,7 @@ import { isUnusedPrescription } from '@/context/ConsultationDraftsContext';
 import { useConsultationForm } from '@/hooks/useConsultationForm';
 import { useRemedies } from '@/hooks/useRemedies';
 import { ConfirmDialog } from '@/components/ui/modal';
-import { FEE_STATUSES, REACTIONS } from '@/constants/vocab';
+import { FEE_STATUSES, FOLLOW_UP_REACTIONS } from '@/constants/vocab';
 import { isDialogOpen } from '@/utils/dialog';
 import { ReactionSelector } from './ReactionSelector';
 import { PrescriptionRow } from './PrescriptionRow';
@@ -22,17 +22,9 @@ function findProblem(input: {
   prescriptions: PrescriptionItem[];
   fee: number;
 }): string | null {
-  if (!input.reaction) return "Choose the patient's reaction (keys 1–4).";
+  if (!input.reaction) return "Choose the patient's reaction (keys 1–3).";
   if (!input.symptoms.trim() && input.prescriptions.length === 0) {
     return 'Enter observations or at least one medicine.';
-  }
-  const incomplete = input.prescriptions.find(
-    (rx) => !rx.remedy.trim() || !rx.dosage.trim()
-  );
-  if (incomplete) {
-    return incomplete.remedy.trim()
-      ? `Enter a dosage for ${incomplete.remedy.trim()}.`
-      : 'Enter a medicine name, or remove the row.';
   }
   if (!Number.isFinite(input.fee) || input.fee < 0) return 'Enter a valid fee.';
   return null;
@@ -99,7 +91,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   };
 
   // The form mounts when a patient is opened. A first visit starts at
-  // observations; a follow-up starts on the form so keys 1-4 set the reaction.
+  // observations; a follow-up starts on the form so keys 1-3 set the reaction.
   const sectionRef = useRef<HTMLElement>(null);
   const symptomsRef = useRef<HTMLTextAreaElement>(null);
   const focusOnOpenRef = useRef(isFirstVisit);
@@ -237,12 +229,12 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         return;
       }
 
-      // 4. Reactions: Keys [1] to [4] strictly matching the visible UI order
+      // 4. Reactions: Keys [1] to [3] strictly matching the visible UI order
       const reactionKeys: Record<string, ReactionType> = Object.fromEntries(
-        REACTIONS.map((reaction) => [reaction.shortcut, reaction.value])
+        FOLLOW_UP_REACTIONS.map((reaction) => [reaction.shortcut, reaction.value])
       ) as Record<string, ReactionType>;
 
-      if (e.key in reactionKeys) {
+      if (!isFirstVisit && e.key in reactionKeys) {
         const isAllowed = singleKeyShortcutsEnabled ? (!isInputFocused || e.altKey) : e.altKey;
         if (isAllowed) {
           e.preventDefault();
@@ -261,7 +253,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('nuskha:save-consultation', handleCustomSave);
     };
-  }, [handleSave, handleRepeatLastRx, handleAddRemedyWithFocus, setReaction, singleKeyShortcutsEnabled]);
+  }, [handleSave, handleRepeatLastRx, handleAddRemedyWithFocus, setReaction, isFirstVisit, singleKeyShortcutsEnabled]);
 
   return (
     <section
@@ -277,7 +269,9 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
             Consultation
           </h2>
           <span className="text-sm font-bold text-brand-primary">
-            Visit {openVisit ? patient.totalVisits : patient.totalVisits + 1}
+            {isFirstVisit
+              ? 'First visit'
+              : `Visit ${openVisit ? patient.totalVisits : patient.totalVisits + 1}`}
           </span>
         </div>
 
@@ -310,11 +304,13 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         </div>
       )}
 
-      {/* 1. Reaction to Previous Remedy with 1-4 hotkeys */}
-      <ReactionSelector
-        currentReaction={reaction}
-        onSelectReaction={setReaction}
-      />
+      {/* 1. Reaction to the previous remedy (keys 1-3). A first visit has none. */}
+      {!isFirstVisit && (
+        <ReactionSelector
+          currentReaction={reaction}
+          onSelectReaction={setReaction}
+        />
+      )}
 
       {/* 2. Symptoms */}
       <div className="flex flex-col gap-1.5">
@@ -333,7 +329,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         />
       </div>
 
-      {/* 3. Prescription: medicine, potency, form and dosage */}
+      {/* 3. Prescription: medicine, potency and form */}
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
           <span className="font-display text-base font-bold text-content-primary flex items-center gap-1.5">
