@@ -4,9 +4,11 @@ import React, { useRef, useEffect } from 'react';
 import { AlertTriangle, RefreshCw, Stethoscope } from 'lucide-react';
 import { PatientSearchBar } from '@/components/patients/PatientSearchBar';
 import { HistoryTimelineRail } from '@/components/history/HistoryTimelineRail';
+import { UnfinishedConsultations } from '@/components/opd/UnfinishedConsultations';
 import { ConsultationComposer } from '@/components/opd/ConsultationComposer';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { BrandedLoader } from '@/components/ui/BrandedLoader';
+import type { Patient } from '@/types';
 import { isDialogOpen } from '@/utils/dialog';
 import { useOpdKeyboardNavigation } from '@/hooks/useOpdKeyboardNavigation';
 
@@ -49,6 +51,12 @@ export default function OpdPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const openPatient = (patient: Patient) => {
+    setSelectedPatientId(patient.id);
+    setFocusedVisitId(null);
+    setSearchQuery('');
+  };
 
   // With nobody selected, the doctor can start typing straight away
   const isWaitingForPatient = !isLoading && !error && !selectedPatient;
@@ -102,13 +110,15 @@ export default function OpdPage() {
         patients={patients}
         query={searchQuery}
         onQueryChange={setSearchQuery}
-        onSelectPatient={(patient) => {
-          setSelectedPatientId(patient.id);
-          setFocusedVisitId(null);
-          setSearchQuery('');
-        }}
+        onSelectPatient={openPatient}
         onRegisterNew={() => openNewPatient(searchQuery)}
         inputRef={searchInputRef}
+      />
+
+      <UnfinishedConsultations
+        patients={patients}
+        currentPatientId={selectedPatient?.id}
+        onOpen={openPatient}
       />
 
       {selectedPatient ? (

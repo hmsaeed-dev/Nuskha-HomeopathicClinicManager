@@ -1,26 +1,16 @@
 import { useState, useCallback } from 'react';
-import { FeeStatus, Patient, ReactionType, PrescriptionItem, DispensingVehicle } from '@/types';
+import { FeeStatus, Patient, ReactionType, PrescriptionItem } from '@/types';
 import { DEFAULT_DOSAGES } from '@/constants/clinical';
+import {
+  blankPrescription,
+  hasDraftContent,
+  useConsultationDraft,
+} from '@/context/ConsultationDraftsContext';
 import { useSettingsContext } from '@/context/SettingsContext';
 
 interface UseConsultationFormProps {
   patient: Patient;
 }
-
-const DEFAULT_VEHICLE: DispensingVehicle = 'Drops (Water)';
-
-const blankPrescription = (id: string): PrescriptionItem => ({
-  id,
-  remedy: '',
-  potency: '30C',
-  vehicle: DEFAULT_VEHICLE,
-  dosage: DEFAULT_DOSAGES[DEFAULT_VEHICLE],
-});
-
-/** True for a row the doctor added but never used. */
-export const isUnusedPrescription = (rx: PrescriptionItem): boolean =>
-  !rx.remedy.trim() &&
-  (!rx.dosage.trim() || rx.dosage === DEFAULT_DOSAGES[rx.vehicle]);
 
 export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const { clinicConfig } = useSettingsContext();
@@ -29,32 +19,43 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const openVisit = patient.pastVisits.find((v) => v.awaitingConsultation);
   const isFirstVisit = patient.pastVisits.every((v) => v.awaitingConsultation);
 
+  // Everything typed lives in the patient's draft, not in this component, so it
+  // is still there after opening another patient or page.
+  const { draft, update, clear } = useConsultationDraft(patient.id);
+  const { symptoms, prescriptions } = draft;
+
   // Null means "not chosen": a follow-up reaction is never assumed.
-  const [reactionChoice, setReaction] = useState<ReactionType | null>(null);
-  const reaction = reactionChoice ?? (isFirstVisit ? 'First Visit' : null);
-  const [symptoms, setSymptoms] = useState<string>('');
-  const [durationOverride, setDurationOverride] = useState<number | null>(null);
-  const [prescriptions, setPrescriptions] = useState<PrescriptionItem[]>(() => [
-    blankPrescription('rx-first'),
-  ]);
-  const [feeOverride, setFeeOverride] = useState<number | null>(null);
-  const durationDays = durationOverride ?? clinicConfig.defaultCourseDays;
-  const fee = feeOverride ?? openVisit?.fee ?? clinicConfig.defaultConsultationFee;
-  const setDurationDays = useCallback((days: number) => setDurationOverride(days), []);
-  const setFee = useCallback((nextFee: number) => setFeeOverride(nextFee), []);
+  const reaction = draft.reaction ?? (isFirstVisit ? 'First Visit' : null);
+  const durationDays = draft.durationDays ?? clinicConfig.defaultCourseDays;
+  const fee = draft.fee ?? openVisit?.fee ?? clinicConfig.defaultConsultationFee;
   // A zero fee is always Free; Paid/Due is remembered while the amount is edited.
-  const [paymentChoice, setPaymentChoice] = useState<'Paid' | 'Due'>('Paid');
-  const feeStatus: FeeStatus = fee === 0 ? 'Free' : paymentChoice;
+  const feeStatus: FeeStatus = fee === 0 ? 'Free' : draft.payment;
+
+  const setReaction = useCallback(
+    (next: ReactionType) => update(() => ({ reaction: next })),
+    [update]
+  );
+  const setSymptoms = useCallback(
+    (next: string) => update(() => ({ symptoms: next })),
+    [update]
+  );
+  const setDurationDays = useCallback(
+    (days: number) => update(() => ({ durationDays: days })),
+    [update]
+  );
+  const setFee = useCallback((next: number) => update(() => ({ fee: next })), [update]);
   const setFeeStatus = useCallback(
-    (status: FeeStatus) => {
-      if (status === 'Free') {
-        setFeeOverride(0);
-        return;
-      }
-      setPaymentChoice(status);
-      if (fee === 0) setFeeOverride(null);
-    },
-    [fee]
+    (status: FeeStatus) =>
+      update(() => {
+        if (status === 'Free') return { fee: 0 };
+        return fee === 0 ? { payment: status, fee: null } : { payment: status };
+      }),
+    [update, fee]
+  );
+  const setPrescriptions = useCallback(
+    (change: (prev: PrescriptionItem[]) => PrescriptionItem[]) =>
+      update((current) => ({ prescriptions: change(current.prescriptions) })),
+    [update]
   );
   const [activeRemedySearchIndex, setActiveRemedySearchIndex] = useState<number | null>(null);
 
@@ -63,7 +64,7 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     if (patient.pastVisits && patient.pastVisits.length > 0) {
       const lastVisit = patient.pastVisits[0];
       if (lastVisit.prescriptions && lastVisit.prescriptions.length > 0) {
-        setPrescriptions(
+        setPrescriptions(() =>
           lastVisit.prescriptions.map((rx, idx) => ({
             ...rx,
             id: `rx-repeat-${Date.now()}-${idx}`,
@@ -72,17 +73,17 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
         );
       }
     }
-  }, [patient.pastVisits]);
+  }, [patient.pastVisits, setPrescriptions]);
 
   // Add new remedy row
   const handleAddRemedy = useCallback(() => {
     setPrescriptions((prev) => [...prev, blankPrescription(`rx-${Date.now()}`)]);
-  }, []);
+  }, [setPrescriptions]);
 
   // Remove a remedy row
   const handleRemoveRemedy = useCallback((index: number) => {
     setPrescriptions((prev) => prev.filter((_, i) => i !== index));
-  }, []);
+  }, [setPrescriptions]);
 
   // Update a prescription field
   const handleUpdateRemedy = useCallback(
@@ -99,23 +100,30 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
         })
       );
     },
-    []
+    [setPrescriptions]
   );
 
-  // Return to a blank form once a consultation is safely stored
+  // Return to a blank form, once saved or when the doctor discards it
   const resetForm = useCallback(() => {
-    setReaction(null);
-    setSymptoms('');
-    setDurationOverride(null);
-    setPrescriptions([blankPrescription(`rx-${Date.now()}`)]);
-    setFeeOverride(null);
-    setPaymentChoice('Paid');
+    clear();
     setActiveRemedySearchIndex(null);
-  }, []);
+  }, [clear]);
+
+  // Created on the first save attempt and kept with the draft until it succeeds
+  const getIdempotencyKey = useCallback((): string => {
+    if (draft.idempotencyKey) return draft.idempotencyKey;
+    const idempotencyKey =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `idem-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    update(() => ({ idempotencyKey }));
+    return idempotencyKey;
+  }, [draft.idempotencyKey, update]);
 
   return {
     openVisit,
     isFirstVisit,
+    hasContent: hasDraftContent(draft),
     reaction,
     setReaction,
     symptoms,
@@ -123,7 +131,6 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     durationDays,
     setDurationDays,
     prescriptions,
-    setPrescriptions,
     fee,
     setFee,
     feeStatus,
@@ -135,5 +142,6 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     handleRemoveRemedy,
     handleUpdateRemedy,
     resetForm,
+    getIdempotencyKey,
   };
 }

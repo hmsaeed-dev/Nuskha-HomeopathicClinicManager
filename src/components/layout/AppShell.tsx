@@ -3,6 +3,7 @@
 import React from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { PatientsProvider, usePatientsContext } from '@/context/PatientsContext';
+import { ConsultationDraftsProvider } from '@/context/ConsultationDraftsContext';
 import { SettingsProvider, useSettingsContext } from '@/context/SettingsContext';
 import { Header } from '@/components/layout/Header';
 import { NewPatientDrawer } from '@/components/patients/NewPatientDrawer';
@@ -88,7 +89,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <SettingsProvider>
       <PatientsProvider>
-        <AppShellInner>{children}</AppShellInner>
+        <ConsultationDraftsProvider>
+          <AppShellInner>{children}</AppShellInner>
+        </ConsultationDraftsProvider>
       </PatientsProvider>
     </SettingsProvider>
   );
