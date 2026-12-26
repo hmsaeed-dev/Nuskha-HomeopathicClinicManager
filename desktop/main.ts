@@ -18,7 +18,7 @@ import {
   createDatabaseBackup,
   loadConfigFromJson,
   loadDevEnvFile,
-  runSqlMigrations,
+  runDatabaseUpdate,
   saveConfigToJson,
   testDbConnection,
 } from './dbTools';
@@ -412,6 +412,57 @@ async function openDevWorkspace(url: string): Promise<void> {
   }
 }
 
+/**
+ * Updates the database before the workspace opens. Returns false when Nuskha
+ * must not open, after telling the doctor why.
+ */
+async function bringDatabaseUpToDate(config: DbConfig, win: BrowserWindow): Promise<boolean> {
+  const { backupDir } = getAppDataPaths();
+  for (;;) {
+    try {
+      const { appliedCount, backupFile } = await runDatabaseUpdate(config, {
+        migrationsDir: getMigrationsDir(),
+        backupDir,
+        onProgress: (step) => {
+          if (isQuitting || win.isDestroyed()) return;
+          void win
+            .loadURL(
+              loadSplashHtml(
+                step === 'backup'
+                  ? 'Backing up your records before an update...'
+                  : 'Updating the database. Please keep Nuskha open...'
+              )
+            )
+            .catch(() => undefined);
+        },
+      });
+      if (appliedCount > 0) {
+        console.log(
+          `Database updated (${appliedCount} change(s)). Backup: ${backupFile ?? 'not needed'}`
+        );
+      }
+      return !isQuitting;
+    } catch (err) {
+      if (isQuitting) return false;
+      const message = err instanceof Error ? err.message : String(err);
+      const { response } = await dialog.showMessageBox(win, {
+        type: 'error',
+        title: 'Nuskha cannot open yet',
+        message: 'The database could not be prepared for this version of Nuskha.',
+        detail: message,
+        buttons: ['Try Again', 'Database Settings', 'Quit'],
+        defaultId: 0,
+        cancelId: 2,
+        noLink: true,
+      });
+      if (response === 0) continue;
+      if (response === 1) await openDatabaseSetup(message);
+      else app.quit();
+      return false;
+    }
+  }
+}
+
 async function launchAppWithConfig(config: DbConfig): Promise<void> {
   const devUrl = getDevServerUrl();
   if (devUrl) {
@@ -428,6 +479,13 @@ async function launchAppWithConfig(config: DbConfig): Promise<void> {
     win.show();
     win.focus();
   }
+
+  const connection = await testDbConnection(config);
+  if (!connection.ok) {
+    await openDatabaseSetup(connection.error);
+    return;
+  }
+  if (!(await bringDatabaseUpToDate(config, win))) return;
 
   const port = await startNextServer(config);
   const health = await waitForServerHealth(port);
@@ -624,7 +682,10 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('nuskha:run-migrations', async (_event, config: DbConfig) => {
     try {
-      const res = await runSqlMigrations(config, getMigrationsDir());
+      const res = await runDatabaseUpdate(config, {
+        migrationsDir: getMigrationsDir(),
+        backupDir: getAppDataPaths().backupDir,
+      });
       return { ok: true, appliedCount: res.appliedCount };
     } catch (err) {
       return {

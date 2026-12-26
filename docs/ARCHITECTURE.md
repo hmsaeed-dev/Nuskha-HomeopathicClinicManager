@@ -76,7 +76,8 @@ mindmap
     desktop/ (Electron desktop wrapper)
       main.ts (window, setup, server process, tray/menu, IPC, backups)
       preload.ts (restricted nuskhaDesktop API exposed to setup UI)
-      dbTools.ts (DB config, connection test, migrations, backup helpers)
+      dbTools.ts (DB config, connection test, update and backup helpers)
+      databaseUpdate.ts (applies pending migrations safely; shared with db:migrate)
       setup.html (first-run database connection/setup screen)
       prepare-standalone.mjs (stage Next standalone runtime for Electron)
       tsconfig.json (Electron TypeScript build configuration)
@@ -216,7 +217,7 @@ flowchart TB
 - **Legacy migration:** the browser migration helper sends old local data to
   `/api/migrate-local`; the route validates it and `migrate.service.ts` imports it transactionally.
 - **Desktop startup:** Electron reads the first-run DB config from `%APPDATA%\nuskha`, can test the
-  connection and run migrations through its DB tools, then starts the packaged Next standalone
+  connection, then backs up and applies any pending migrations through its DB tools before it starts the packaged Next standalone
   server on loopback. The app UI then uses the same Next API and SQL service path as web mode.
 - **Build versus source:** edit `src/` and `desktop/*.ts`; `desktop/dist/`, `.next/`, and
   `dist-desktop/` are build products. `node_modules/` is installed dependency code.
