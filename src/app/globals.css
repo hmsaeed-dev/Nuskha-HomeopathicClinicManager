@@ -375,11 +375,19 @@ body {
 #nuskha-print-root {
   display: none;
 }
+/* The brand typeface, used only on paper. Latin letters; anything else falls
+   back to Segoe UI. License: fonts/OFL.txt. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: block;
+}
 @page {
-  margin: 14mm 14mm 16mm;
+  margin: 12mm 13mm 14mm;
   @bottom-right {
-    font: 8pt "Segoe UI", sans-serif;
-    color: #444;
+    font: 8pt "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    color: #445850;
   }
 }
 @media print {
@@ -399,106 +407,205 @@ body {
     min-height: 0;
     background: #fff;
   }
+  /* Colors are the brand kit's print values, so the text matches the logo. */
   #nuskha-print-root {
+    --forest: #1a4d3c;
+    --saffron: #d86f2b;
+    --saffron-ink: #b55418;
+    --ink: #14261f;
+    --ink-soft: #445850;
+    --parchment: #fcf8ed;
+    --line: #d9cfb4;
     display: block;
-    color: #000;
-    font-size: 10.5pt;
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-size: 10pt;
     line-height: 1.45;
     overflow-wrap: anywhere;
+    print-color-adjust: exact;
+  }
+  /* Fills the sheet, whatever its size. A little less than the full height, so
+     rounding can't push an empty second page. */
+  #nuskha-print-root .slip {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 1mm);
   }
   #nuskha-print-root .letterhead,
   #nuskha-print-root .patient,
-  #nuskha-print-root .closing {
+  #nuskha-print-root .closing,
+  #nuskha-print-root .credit {
     display: flex;
     justify-content: space-between;
-    gap: 8mm;
+    gap: 6mm;
     break-inside: avoid;
   }
+  /* The two ribbons of the logo, laid flat. */
   #nuskha-print-root .letterhead {
-    padding-bottom: 3mm;
-    border-bottom: 1.5pt solid var(--brand-primary);
-    font-size: 9pt;
+    align-items: center;
+    gap: 4mm;
+    padding-bottom: 5mm;
+    background: linear-gradient(to right, var(--forest) 78%, #fff 78% 79%, var(--saffron) 79%)
+      bottom / 100% 1.2mm no-repeat;
+    color: var(--ink-soft);
+    font-size: 8.5pt;
+  }
+  #nuskha-print-root .letterhead .logomark {
+    flex-shrink: 0;
+    width: 19mm;
+    height: 19mm;
+  }
+  #nuskha-print-root .clinic {
+    flex: 1;
   }
   #nuskha-print-root h1 {
-    font-size: 17pt;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--brand-primary);
+    margin-bottom: 0.5mm;
+    font-size: 18pt;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--forest);
   }
   #nuskha-print-root .doctor,
   #nuskha-print-root .aside {
     flex-shrink: 0;
-    max-width: 45%;
+    max-width: 40%;
     text-align: right;
   }
+  #nuskha-print-root .doctor strong {
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
   #nuskha-print-root .patient {
-    padding: 4mm 0;
-    border-bottom: 0.5pt solid #999;
+    margin-top: 5mm;
+    padding: 3.5mm 4.5mm;
+    border: 0.5pt solid var(--line);
+    border-radius: 3mm;
+    background: var(--parchment);
+    color: var(--ink-soft);
+    font-size: 9pt;
+  }
+  #nuskha-print-root .patient strong {
+    font-weight: 700;
+    color: var(--ink);
   }
   #nuskha-print-root .name {
     font-size: 13pt;
     font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
   }
   #nuskha-print-root h2 {
-    margin: 5mm 0 2mm;
-    font-size: 12pt;
+    margin: 6mm 0 1mm;
+    font-size: 13pt;
     font-weight: 700;
-    color: var(--brand-primary);
+    letter-spacing: -0.01em;
+    color: var(--forest);
     break-after: avoid;
   }
   #nuskha-print-root ol {
-    padding-left: 6mm;
-    list-style: decimal;
+    list-style: none;
+    counter-reset: medicine;
   }
   #nuskha-print-root li {
+    position: relative;
+    padding-left: 8mm;
+    counter-increment: medicine;
     break-inside: avoid;
   }
-  #nuskha-print-root .medicines li {
-    padding: 2mm 0 3mm;
+  #nuskha-print-root li::before {
+    content: counter(medicine);
+    position: absolute;
+    left: 0;
+    font-weight: 800;
+    color: var(--saffron-ink);
   }
-  #nuskha-print-root .medicines li::marker {
+  #nuskha-print-root .medicines li {
+    padding-top: 2.5mm;
+    padding-bottom: 3mm;
+  }
+  #nuskha-print-root .medicines li::before,
+  #nuskha-print-root .medicine {
+    font-size: 12.5pt;
+    line-height: 1.35;
+  }
+  #nuskha-print-root .medicine strong {
     font-weight: 700;
   }
-  #nuskha-print-root .medicine {
-    font-size: 11.5pt;
+  #nuskha-print-root .medicine em {
+    font-style: normal;
+    color: var(--forest);
   }
   #nuskha-print-root .medicine span,
   #nuskha-print-root .visit h3 span {
     margin-left: 2mm;
-    font-size: 9.5pt;
+    font-size: 9pt;
     font-weight: 400;
+    color: var(--ink-soft);
   }
   /* A line to fill in by hand, tall enough to write on. */
   #nuskha-print-root .write-in {
     display: flex;
     align-items: flex-end;
-    gap: 2mm;
+    gap: 2.5mm;
     height: 9mm;
-    font-size: 9pt;
+    font-size: 8.5pt;
+    color: var(--ink-soft);
   }
   #nuskha-print-root .write-in::after {
     content: '';
     flex: 1;
-    border-bottom: 0.5pt solid #777;
+    border-bottom: 0.6pt solid var(--ink-soft);
+  }
+  /* The pale mark in the empty part of the sheet, behind the handwriting. */
+  #nuskha-print-root .watermark {
+    position: absolute;
+    bottom: 42mm;
+    left: 50%;
+    z-index: -1;
+    width: 62%;
+    transform: translateX(-50%);
+    opacity: 0.07;
   }
   #nuskha-print-root .closing {
     align-items: flex-end;
-    margin-top: 4mm;
+    margin-top: auto;
+    padding-top: 14mm;
+  }
+  #nuskha-print-root .course {
+    font-size: 9pt;
+    color: var(--ink-soft);
+  }
+  #nuskha-print-root .course strong {
+    display: block;
+    font-size: 15pt;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--forest);
   }
   #nuskha-print-root .signature {
     width: 50mm;
-    margin-top: 14mm;
+    margin-left: auto;
     padding-top: 1mm;
-    border-top: 0.5pt solid #000;
-    font-size: 9pt;
+    border-top: 0.8pt solid var(--ink);
+    font-size: 8.5pt;
     text-align: center;
+    color: var(--ink-soft);
   }
   #nuskha-print-root .visit {
-    padding: 3mm 0;
-    border-top: 0.5pt solid #bbb;
+    padding: 3.5mm 0;
+    border-top: 0.5pt solid var(--line);
     break-inside: avoid;
   }
+  #nuskha-print-root h2 + .visit {
+    border-top: 0;
+  }
   #nuskha-print-root .visit h3 {
+    font-size: 11pt;
     font-weight: 700;
     break-after: avoid;
   }
@@ -507,8 +614,48 @@ body {
     white-space: pre-line;
   }
   #nuskha-print-root .credit {
-    margin-top: 8mm;
-    font-size: 8pt;
-    color: #444;
+    align-items: center;
+    margin-top: 6mm;
+    padding-top: 3mm;
+    border-top: 0.5pt solid var(--line);
+    font-size: 7.5pt;
+    line-height: 1.4;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+  #nuskha-print-root .credit img {
+    width: 24mm;
+    height: 7mm;
+  }
+}
+/* A5 and other narrow sheets. Five medicines fit on one. */
+@media print and (max-width: 150mm) {
+  #nuskha-print-root .letterhead .logomark {
+    width: 16mm;
+    height: 16mm;
+  }
+  #nuskha-print-root h1 {
+    font-size: 15pt;
+  }
+  #nuskha-print-root .patient {
+    margin-top: 4mm;
+    padding: 2.5mm 4mm;
+  }
+  #nuskha-print-root h2 {
+    margin-top: 4mm;
+  }
+  #nuskha-print-root .medicines li {
+    padding-top: 2mm;
+    padding-bottom: 2mm;
+  }
+  #nuskha-print-root .write-in {
+    height: 8mm;
+  }
+  #nuskha-print-root .closing {
+    padding-top: 9mm;
+  }
+  #nuskha-print-root .credit {
+    margin-top: 4mm;
+    padding-top: 2mm;
   }
 }

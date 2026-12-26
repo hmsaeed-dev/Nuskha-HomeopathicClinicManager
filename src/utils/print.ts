@@ -78,6 +78,8 @@ export async function copyVisitPrescription(visit: PastVisit): Promise<boolean> 
   }
 }
 
+const LOGOMARK = '<img class="logomark" src="/logos/nuskha-logomark-full-color.svg" alt="">';
+
 function renderLetterhead(clinic: ClinicConfig): string {
   const name = getClinicName(clinic);
   // "Doctor" is the placeholder a new clinic starts with.
@@ -85,7 +87,8 @@ function renderLetterhead(clinic: ClinicConfig): string {
   const contact = joinParts([clinic.phone, clinic.address]);
   return `
     <header class="letterhead">
-      <div>
+      ${LOGOMARK}
+      <div class="clinic">
         <h1>${escapeHtml(name)}</h1>
         ${clinic.subtitle.trim() !== name.trim() ? `<p>${escapeHtml(clinic.subtitle)}</p>` : ''}
         ${contact ? `<p>${contact}</p>` : ''}
@@ -118,29 +121,48 @@ function renderPatient(patient: Patient, aside: string, contact = ''): string {
   `;
 }
 
-const CREDIT = `<p class="credit">Made with ${PRODUCT.name} · ${PRODUCT.websiteLabel}</p>`;
+const CREDIT = `
+  <footer class="credit">
+    <img src="/logos/nuskha-wordmark-full-color.svg" alt="${PRODUCT.name}">
+    <p>${PRODUCT.tagline}<br>${PRODUCT.websiteLabel}</p>
+  </footer>`;
 
 /**
  * Prints only the given content. The styles are in globals.css. `pageLabel` is
  * repeated with the page number on every sheet, in case the sheets get separated.
+ * With `labelFrom` 2 the first sheet, which names the patient anyway, goes without.
  */
-function printContent(html: string, pageLabel?: string): void {
+async function printContent(html: string, pageLabel: string, labelFrom: 1 | 2 = 1): Promise<void> {
   if (typeof document === 'undefined') return;
 
   document.getElementById(PRINT_ROOT_ID)?.remove();
   const root = document.createElement('div');
   root.id = PRINT_ROOT_ID;
   root.innerHTML = html;
-  if (pageLabel) {
-    const style = document.createElement('style');
-    style.textContent = `@page { @bottom-right { content: ${toCssString(`${pageLabel} · Page `)} counter(page) " of " counter(pages); } }`;
-    root.appendChild(style);
-  }
+  const style = document.createElement('style');
+  style.textContent = `
+    @page { @bottom-right { content: ${toCssString(`${pageLabel} · Page `)} counter(page) " of " counter(pages); } }
+    ${labelFrom === 2 ? '@page :first { @bottom-right { content: none; } }' : ''}
+  `;
+  root.appendChild(style);
   document.body.appendChild(root);
+
+  // Without this the first print comes out before the logo and typeface arrive.
+  // If one of them can't be loaded, print anyway.
+  await Promise.allSettled([
+    document.fonts.load('12px "Plus Jakarta Sans"'),
+    ...Array.from(root.querySelectorAll('img'), (img) => img.decode()),
+  ]);
+  // Another print was started while this one was loading.
+  if (!root.isConnected) return;
 
   // Only when printing ends: the print dialog may stay open for a long time.
   window.addEventListener('afterprint', () => root.remove(), { once: true });
   window.print();
+}
+
+function getPageLabel(patient: Patient): string {
+  return `${patient.fullName}, ${patient.mrn}`;
 }
 
 /** The slip a patient takes home. */
@@ -153,7 +175,7 @@ export function printPrescription(
     .map(
       ({ remedy, potency, vehicle, dosage }) => `
         <li>
-          <p class="medicine"><strong>${escapeHtml(remedy)} ${escapeHtml(potency)}</strong> <span>${escapeHtml(vehicle)}</span></p>
+          <p class="medicine"><strong>${escapeHtml(remedy)} <em>${escapeHtml(potency)}</em></strong> <span>${escapeHtml(vehicle)}</span></p>
           ${
             dosage
               ? `<p>${escapeHtml(dosage)}</p>`
@@ -163,17 +185,27 @@ export function printPrescription(
     )
     .join('');
 
-  printContent(`
-    ${renderLetterhead(clinic)}
-    ${renderPatient(patient, visit.date)}
-    <h2>Medicines</h2>
-    <ol class="medicines">${medicines}</ol>
-    <section class="closing">
-      <p>${visit.durationDays ? `Course: <strong>${visit.durationDays} ${visit.durationDays === 1 ? 'day' : 'days'}</strong>` : ''}</p>
-      <p class="signature">Signature</p>
-    </section>
-    ${CREDIT}
-  `);
+  const course = visit.durationDays
+    ? `<p class="course">Course <strong>${visit.durationDays} ${visit.durationDays === 1 ? 'day' : 'days'}</strong></p>`
+    : '';
+
+  // More medicines than this fill an A5 sheet.
+  const hasOpenSpace = visit.prescriptions.length <= 4;
+
+  void printContent(`
+    <div class="slip">
+      ${hasOpenSpace ? '<img class="watermark" src="/logos/nuskha-logomark-full-color.svg" alt="">' : ''}
+      ${renderLetterhead(clinic)}
+      ${renderPatient(patient, visit.date)}
+      <h2>Medicines</h2>
+      <ol class="medicines">${medicines}</ol>
+      <section class="closing">
+        ${course}
+        <p class="signature">Signature</p>
+      </section>
+      ${CREDIT}
+    </div>
+  `, getPageLabel(patient), 2);
 }
 
 /** Visits the patient was seen in, oldest first, numbered as on screen. */
@@ -209,7 +241,7 @@ export function printHistory(patient: Patient, clinic: ClinicConfig): void {
     })
     .join('');
 
-  printContent(
+  void printContent(
     `
       ${renderLetterhead(clinic)}
       ${renderPatient(patient, `Printed ${formatDate()}`, joinParts([patient.phone, patient.locality]))}
@@ -217,6 +249,6 @@ export function printHistory(patient: Patient, clinic: ClinicConfig): void {
       ${visits}
       ${CREDIT}
     `,
-    `${patient.fullName}, ${patient.mrn}`
+    getPageLabel(patient)
   );
 }

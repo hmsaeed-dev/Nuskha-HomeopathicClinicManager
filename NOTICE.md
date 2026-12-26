@@ -33,5 +33,6 @@ every work based on it.
 
 ## Other people's work
 
-Libraries used by Nuskha keep their own licenses. The book text for the Medicines tab is not part of
+Libraries used by Nuskha keep their own licenses. Printed pages use the Plus Jakarta Sans typeface,
+under the SIL Open Font License; see [src/app/fonts/OFL.txt](src/app/fonts/OFL.txt). The book text for the Medicines tab is not part of
 this repository or covered by this license; see [docs/BOOKS.md](docs/BOOKS.md).
