@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { UserPlus, FileSpreadsheet, LayoutDashboard, Clock, Users, Keyboard } from 'lucide-react';
+import { BookOpen, UserPlus, FileSpreadsheet, LayoutDashboard, Clock, Users, Keyboard } from 'lucide-react';
 import { useSettingsContext } from '@/context/SettingsContext';
 
 interface HeaderProps {
@@ -23,10 +23,11 @@ export const Header: React.FC<HeaderProps> = ({
   const isOpdActive = pathname === '/';
   const isRegisterActive = pathname === '/register';
   const isPatientsActive = pathname === '/patients';
+  const isMedicinesActive = pathname === '/medicines';
 
   return (
-		<header className="sticky top-0 z-30 mx-4 sm:mx-5 lg:mx-6 mt-3 rounded-2xl bg-white shadow-xs px-6 py-3.5">
-			<div className="flex items-center justify-between gap-4">
+		<header className="sticky top-0 z-30 mx-4 sm:mx-5 lg:mx-6 mt-3 rounded-2xl bg-white shadow-xs px-3 sm:px-6 py-3.5">
+			<div className="flex items-center justify-between gap-2 sm:gap-4">
 				{/* Logo & Clinic Title (SSOT Configured) */}
 				<div className="flex items-center flex-1 justify-start min-w-0">
 					<Link href="/" className="flex items-center gap-3 group">
@@ -56,45 +57,58 @@ export const Header: React.FC<HeaderProps> = ({
 				{/* Page Navigation Links */}
 				<nav
 					aria-label="Primary navigation"
-					className="flex items-center justify-center shrink-0 gap-1.5"
+					className="flex items-center justify-center shrink-0 sm:gap-1.5"
 				>
 					<Link
 						href="/"
 						title="OPD Workspace Page (F1)"
-						className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
+						className={`inline-flex items-center gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
 							isOpdActive
 								? "bg-brand-primary-container text-brand-primary-dark shadow-2xs"
 								: "text-content-secondary hover:bg-brand-surface-subtle hover:text-content-primary"
 						}`}
 					>
 						<LayoutDashboard className="w-4 h-4" />
-						<span className="hidden sm:inline">OPD</span>
+						<span className="hidden lg:inline">OPD</span>
 					</Link>
 
 					<Link
 						href="/register"
 						title="Daily Register Page (F3)"
-						className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
+						className={`inline-flex items-center gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
 							isRegisterActive
 								? "bg-brand-primary-container text-brand-primary-dark shadow-2xs"
 								: "text-content-secondary hover:bg-brand-surface-subtle hover:text-content-primary"
 						}`}
 					>
 						<FileSpreadsheet className="w-4 h-4" />
-						<span className="hidden sm:inline">Analytics</span>
+						<span className="hidden lg:inline">Analytics</span>
 					</Link>
 
 					<Link
 						href="/patients"
 						title="Patients Archive Page (F4)"
-						className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
+						className={`inline-flex items-center gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
 							isPatientsActive
 								? "bg-brand-primary-container text-brand-primary-dark shadow-2xs"
 								: "text-content-secondary hover:bg-brand-surface-subtle hover:text-content-primary"
 						}`}
 					>
 						<Users className="w-4 h-4" />
-						<span className="hidden sm:inline">Patients</span>
+						<span className="hidden lg:inline">Patients</span>
+					</Link>
+
+					<Link
+						href="/medicines"
+						title="Medicine Reference Page (F7)"
+						className={`inline-flex items-center gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
+							isMedicinesActive
+								? "bg-brand-primary-container text-brand-primary-dark shadow-2xs"
+								: "text-content-secondary hover:bg-brand-surface-subtle hover:text-content-primary"
+						}`}
+					>
+						<BookOpen className="w-4 h-4" />
+						<span className="hidden lg:inline">Medicines</span>
 					</Link>
 				</nav>
 

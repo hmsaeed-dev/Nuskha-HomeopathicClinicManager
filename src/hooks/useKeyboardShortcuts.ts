@@ -5,7 +5,7 @@ interface KeyboardShortcutsOptions {
   onOpenNewPatient?: () => void;
   onFocusSearch?: () => void;
   onOpenSettings?: () => void;
-  onSelectTab?: (tab: 'opd' | 'analytics' | 'patients') => void;
+  onSelectTab?: (tab: 'opd' | 'analytics' | 'patients' | 'medicines') => void;
   searchInputRef?: RefObject<HTMLInputElement | null>;
 }
 
@@ -24,7 +24,7 @@ export function useKeyboardShortcuts({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isDialogOpen()) {
         // Popups stay in charge until closed; still block browser F-key actions.
-        if (/^F[1-4]$/.test(e.key)) e.preventDefault();
+        if (/^F[1-47]$/.test(e.key)) e.preventDefault();
         return;
       }
       const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
@@ -63,6 +63,13 @@ export function useKeyboardShortcuts({
       if (e.key === 'F4') {
         e.preventDefault();
         onSelectTab?.('patients');
+        return;
+      }
+
+      // F7: Switch to Medicines Reference
+      if (e.key === 'F7') {
+        e.preventDefault();
+        onSelectTab?.('medicines');
         return;
       }
 
