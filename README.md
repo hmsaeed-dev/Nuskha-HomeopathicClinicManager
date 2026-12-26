@@ -3,6 +3,11 @@
 Nuskha is a local-first Next.js clinic workspace backed by MS SQL Server (`NuskhaDB`). It can be
 run in a browser during development or packaged as a self-contained Windows Electron desktop app.
 
+Made by [HMSaeed](https://hmsaeed.com). Website: [nuskha.hmsaeed.com](https://nuskha.hmsaeed.com).
+
+The software's identity (name, maker, links, copyright) is set in `desktop/product.ts`. A clinic's
+own name and details are separate and are edited in Settings > Clinic Profile.
+
 ## Local development
 
 1. Copy `.env.example` to `.env.local` and set the SQL Server credentials.

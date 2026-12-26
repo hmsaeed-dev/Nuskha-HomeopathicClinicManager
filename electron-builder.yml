@@ -1,6 +1,6 @@
 appId: com.nuskha.clinic
 productName: Nuskha
-copyright: Copyright © 2026 Nuskha Homoeopathic Clinic
+copyright: Copyright © 2026 HMSaeed
 electronDist: node_modules/electron/dist
 directories:
   output: dist-desktop
@@ -13,6 +13,7 @@ files:
   - "!src/**"
   - "!.next/**"
   - "!public/**"
+  - public/logos/nuskha-logomark-full-color.svg
   - "!brand-kit/**"
   - "!backups/**"
 extraResources:

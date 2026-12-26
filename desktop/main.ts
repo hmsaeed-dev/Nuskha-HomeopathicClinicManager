@@ -22,6 +22,7 @@ import {
   saveConfigToJson,
   testDbConnection,
 } from './dbTools';
+import { PRODUCT } from './product';
 
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
@@ -327,6 +328,7 @@ function loadSplashHtml(message?: string): string {
             margin: 10px 0 0; font-size: 12px; color: #d2ebe4;
             animation: rise 500ms 260ms both;
           }
+          .maker { position: absolute; bottom: 20px; margin: 0; font-size: 12px; color: #d2ebe4; }
           @keyframes reveal {
             from { opacity: 0; transform: scale(0.86); }
             60% { opacity: 1; transform: scale(1.03); }
@@ -350,10 +352,11 @@ function loadSplashHtml(message?: string): string {
         <div class="content">
           ${logoMarkup}
           <h1>Nuskha</h1>
-          <p class="brandline">Dr. Aslam Homoeopathic Clinic</p>
+          <p class="brandline">Homoeopathic Clinic</p>
           <div class="track"></div>
           <p class="message">${escapeHtml(subtitle)}</p>
         </div>
+        <p class="maker">Made by ${PRODUCT.maker}</p>
       </body>
     </html>
   `)}`;
@@ -546,6 +549,22 @@ async function handleBackupAction(): Promise<void> {
   }
 }
 
+async function showAbout(): Promise<void> {
+  const options: Electron.MessageBoxOptions = {
+    type: 'info',
+    title: `About ${PRODUCT.name}`,
+    message: `${PRODUCT.name} ${app.getVersion()}`,
+    detail: `${PRODUCT.tagline}\nMade by ${PRODUCT.maker} · ${PRODUCT.websiteLabel}\n\n${PRODUCT.copyright}`,
+    buttons: ['Close', 'Visit Website'],
+    defaultId: 0,
+    cancelId: 0,
+  };
+  const { response } = mainWindow
+    ? await dialog.showMessageBox(mainWindow, options)
+    : await dialog.showMessageBox(options);
+  if (response === 1) void shell.openExternal(PRODUCT.website);
+}
+
 function buildAppMenu(): void {
   const { backupDir } = getAppDataPaths();
   const template: Electron.MenuItemConstructorOptions[] = [
@@ -602,6 +621,14 @@ function buildAppMenu(): void {
         { role: 'resetZoom' },
         { role: 'zoomIn' },
         { role: 'zoomOut' },
+      ],
+    },
+    {
+      label: '&Help',
+      submenu: [
+        { label: `${PRODUCT.name} Website`, click: () => void shell.openExternal(PRODUCT.website) },
+        { type: 'separator' },
+        { label: `About ${PRODUCT.name}`, click: () => void showAbout() },
       ],
     },
   ];
@@ -730,6 +757,12 @@ async function createMainWindow(): Promise<void> {
       contextIsolation: true,
       nodeIntegration: false,
     },
+  });
+
+  // Links leave the app: open them in the user's browser, never in a new window.
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('https://')) void shell.openExternal(url);
+    return { action: 'deny' };
   });
 
   mainWindow.on('closed', () => {

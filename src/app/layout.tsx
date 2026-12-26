@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { PRODUCT } from '../../desktop/product';
 import { AppShell } from '@/components/layout/AppShell';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://nuskha.clinic'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || PRODUCT.website),
   title: 'Nuskha — Homoeopathic Clinic',
+  applicationName: PRODUCT.name,
+  authors: [{ name: PRODUCT.maker, url: PRODUCT.makerUrl }],
+  creator: PRODUCT.maker,
+  publisher: PRODUCT.maker,
   description: 'High-throughput clinical consultation & patient record management system',
   manifest: '/manifest.json',
   icons: {

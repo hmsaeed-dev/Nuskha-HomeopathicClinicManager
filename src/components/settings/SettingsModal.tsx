@@ -20,11 +20,13 @@ import {
   CalendarDays,
   Clock3,
   Settings,
+  Info,
 } from 'lucide-react';
 import { SettingsTab, useSettingsContext } from '@/context/SettingsContext';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { playSuccessChime } from '@/utils/sound';
 import { FOLLOW_UP_REACTIONS } from '@/constants/vocab';
+import { AboutPanel } from './AboutPanel';
 import { CLINIC_CONFIG } from '@/config/clinic.config';
 import {
   ConfirmDialog,
@@ -45,6 +47,7 @@ const TABS: ReadonlyArray<{
   { id: 'shortcuts', label: 'Shortcuts', icon: Keyboard },
   { id: 'clinic', label: 'Clinic Profile', icon: Building2 },
   { id: 'preferences', label: 'Experience & Data', icon: Sliders },
+  { id: 'about', label: 'About', icon: Info },
 ];
 
 const secondaryRowClass =
@@ -386,7 +389,7 @@ export const SettingsModal: React.FC = () => {
 
             {activeTab === 'clinic' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {textField('clinic-title', 'Clinic Title', Building2, clinicConfig.name, (name) =>
+                {textField('clinic-title', 'Clinic Name', Building2, clinicConfig.name, (name) =>
                   updateClinicConfig({ name })
                 )}
                 {textField('clinic-doctor', 'Doctor Name', UserRound, clinicConfig.doctorName, (doctorName) =>
@@ -541,11 +544,13 @@ export const SettingsModal: React.FC = () => {
                 </div>
               </div>
             )}
+
+            {activeTab === 'about' && <AboutPanel />}
           </ModalBody>
         </div>
 
         <ModalFooter>
-          {activeTab !== 'shortcuts' && (
+          {(activeTab === 'clinic' || activeTab === 'preferences') && (
             <button
               type="button"
               onClick={() => askReset(activeTab === 'clinic' ? 'clinic' : 'all')}

@@ -12,7 +12,7 @@ import React, {
 import { CLINIC_CONFIG, ClinicConfig } from '@/config/clinic.config';
 import { ensureLocalStorageMigrated } from '@/lib/migrateLocalClient';
 
-export type SettingsTab = 'shortcuts' | 'clinic' | 'preferences';
+export type SettingsTab = 'shortcuts' | 'clinic' | 'preferences' | 'about';
 
 interface SettingsContextValue {
   isSettingsOpen: boolean;

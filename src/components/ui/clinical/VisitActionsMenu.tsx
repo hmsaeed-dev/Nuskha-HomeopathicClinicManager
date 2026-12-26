@@ -103,7 +103,7 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
       id: "print",
       label: "Print visit",
       icon: Printer,
-      run: () => printVisit(visit, patientName, clinicConfig.currency),
+      run: () => printVisit(visit, clinicConfig, patientName),
     },
   ];
 

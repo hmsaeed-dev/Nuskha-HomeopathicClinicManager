@@ -1,4 +1,6 @@
 import { PastVisit, PrescriptionItem } from '@/types';
+import { ClinicConfig, getClinicName } from '@/config/clinic.config';
+import { PRODUCT } from '../../desktop/product';
 
 /** Older visits also state a dosage. */
 function describeRemedy({ remedy, potency, dosage, vehicle }: PrescriptionItem): string {
@@ -56,8 +58,8 @@ export async function copyVisitPrescription(visit: PastVisit): Promise<boolean> 
 /** Print a single consultation without shipping a separate print route. */
 export function printVisit(
   visit: PastVisit,
-  patientName?: string,
-  currency?: string
+  clinic: ClinicConfig,
+  patientName?: string
 ): void {
   if (typeof document === 'undefined') return;
 
@@ -69,14 +71,15 @@ export function printVisit(
     .join('');
 
   root.innerHTML = `
-    <h1>Nuskha — Consultation Record</h1>
+    <h1>${escapeHtml(getClinicName(clinic))}</h1>
     <p><strong>Patient:</strong> ${escapeHtml(patientName ?? 'Patient')}</p>
     <p><strong>Date:</strong> ${escapeHtml(visit.date)} &nbsp; <strong>Token:</strong> #${visit.tokenNo} &nbsp; <strong>Outcome:</strong> ${escapeHtml(visit.reaction)}</p>
     <h2>Symptoms</h2>
     <p>${escapeHtml(visit.symptoms || '—')}</p>
     <h2>Prescription</h2>
     <ol>${remedies || '<li>—</li>'}</ol>
-    <p><strong>Fee:</strong> ${currency ? `${escapeHtml(currency)} ` : ''}${visit.fee} (${escapeHtml(visit.feeStatus)})</p>
+    <p><strong>Fee:</strong> ${escapeHtml(clinic.currency)} ${visit.fee} (${escapeHtml(visit.feeStatus)})</p>
+    <footer>Made with ${PRODUCT.name} · ${PRODUCT.websiteLabel}</footer>
   `;
   document.body.appendChild(root);
 

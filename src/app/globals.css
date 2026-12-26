@@ -399,4 +399,9 @@ body {
     margin-top: 16px;
     margin-bottom: 4px;
   }
+  #nuskha-print-root footer {
+    margin-top: 32px;
+    font-size: 10px;
+    color: #555;
+  }
 }
