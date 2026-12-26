@@ -21,6 +21,16 @@ import type {
   Trend,
 } from '@/constants/vocab';
 
+/** A remedy from the reference list. */
+export interface Remedy {
+  code: string;
+  name: string;
+  abbreviation: string;
+  /** Other spellings and synonyms that should find this remedy. */
+  aliases: string[];
+  timesPrescribed: number;
+}
+
 export interface PrescriptionItem {
   id: string;
   remedy: string;
