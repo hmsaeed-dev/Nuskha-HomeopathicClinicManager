@@ -86,9 +86,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_5rem_6.5rem_1.75rem] sm:grid-cols-[minmax(0,1.3fr)_5rem_8.5rem_minmax(0,1.2fr)_1.75rem] gap-2 items-center">
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_1.75rem] sm:grid-cols-[minmax(0,1fr)_6rem_10rem_1.75rem] gap-2 items-center">
         {/* Remedy Name Input with Autocomplete */}
-        <div className="relative min-w-0">
+        <div className="relative min-w-0 col-span-full sm:col-span-1">
           <div className="flex items-center gap-1.5 px-2.5 py-2 bg-white rounded-lg shadow-2xs border border-border-subtle focus-within:ring-2 focus-within:ring-brand-primary focus-within:border-brand-primary">
             {prescription.vehicle.includes('Drops') ? (
               <Droplet className="w-4 h-4 text-brand-primary shrink-0" />
@@ -209,20 +209,6 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
             ))}
           </select>
         </div>
-
-        {/* Dosage */}
-        <input
-          type="text"
-          aria-label={`Dosage for medicine ${index + 1}`}
-          maxLength={250}
-          value={prescription.dosage}
-          onChange={(e) => onUpdateField('dosage', e.target.value)}
-          data-opd-focusable
-          data-prescription-index={index}
-          data-prescription-field="dosage"
-          className="order-last col-span-full sm:order-none sm:col-span-1 w-full min-w-0 px-2.5 py-2 rounded-lg bg-white shadow-2xs text-xs font-semibold text-content-primary border border-border-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary placeholder:text-content-secondary placeholder:font-normal"
-          placeholder="Dosage"
-        />
 
         {/* Remove Remedy */}
         <div className="flex justify-end">

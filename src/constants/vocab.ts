@@ -14,7 +14,8 @@ export interface OptionMeta {
 
 export interface ReactionOption extends OptionMeta {
   value: string;
-  shortcut: string;
+  /** Key that picks it in the consultation form, for those a doctor can pick. */
+  shortcut?: string;
   badgeClass: string;
   activeButtonClass: string;
   idleButtonClass: string;
@@ -85,7 +86,6 @@ export const REACTIONS = [
     value: 'First Visit',
     label: 'First Visit',
     shortLabel: 'First Visit',
-    shortcut: '4',
     badgeClass:
       'text-reaction-first font-bold bg-reaction-first-container border border-reaction-first/25',
     activeButtonClass: 'bg-reaction-first text-white shadow-xs font-bold',
@@ -186,6 +186,14 @@ export type DemographicCohort = (typeof DEMOGRAPHIC_COHORTS)[number];
 
 export const REACTION_TYPES: readonly ReactionType[] = REACTIONS.map(
   (r) => r.value
+);
+/**
+ * What a doctor can choose at a follow-up. 'First Visit' is recorded by the app
+ * for a patient's first consultation and is never a choice.
+ */
+export const FOLLOW_UP_REACTIONS = REACTIONS.filter(
+  (r): r is Exclude<(typeof REACTIONS)[number], { value: 'First Visit' }> =>
+    r.value !== 'First Visit'
 );
 export const FEE_STATUS_VALUES: readonly FeeStatus[] = FEE_STATUSES.map(
   (f) => f.value

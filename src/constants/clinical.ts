@@ -43,16 +43,21 @@ export const DISPENSING_VEHICLES: readonly DispensingVehicle[] =
 /** Common Potencies */
 export const COMMON_POTENCIES: readonly string[] = POTENCIES;
 
-/**
- * Starting dosage for a new medicine row, by dispensing form. Always editable;
- * mother tincture has no standard, so the doctor states it.
- */
-export const DEFAULT_DOSAGES: Record<DispensingVehicle, string> = {
-  "Drops (Water)": "3 drops BD in water",
-  "Pills (Globules)": "4 pills TDS",
-  "Powder (Packets)": "1 powder HS",
-  "Mother Tincture": "",
-};
+/** Placeholder text of the visit that registration opens. */
+export const REGISTRATION_SYMPTOMS = "Walk-in registration";
+
+/** True for a visit that holds only a token and fee: the patient was never seen. */
+export function isRegistrationOnly(visit: {
+  symptoms: string;
+  durationDays?: number;
+  prescriptions: readonly unknown[];
+}): boolean {
+  return (
+    visit.symptoms === REGISTRATION_SYMPTOMS &&
+    visit.durationDays === undefined &&
+    visit.prescriptions.length === 0
+  );
+}
 
 /** Dosage phrases written to a new database by `npm run db:seed`. */
 export const DOSAGE_MACROS: readonly string[] = [

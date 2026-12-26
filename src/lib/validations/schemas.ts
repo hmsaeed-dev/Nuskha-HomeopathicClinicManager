@@ -42,7 +42,7 @@ export const prescriptionItemSchema = z.object({
   remedy: z.string().trim().min(1, 'Remedy name is required').max(150),
   potency: z.string().trim().min(1, 'Potency is required').max(50),
   vehicle: dispensingVehicleSchema,
-  dosage: z.string().trim().min(1, 'Dosage is required').max(250),
+  dosage: z.string().trim().max(250).default(''),
   isRepeat: z.boolean().optional(),
 });
 

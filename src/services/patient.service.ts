@@ -1,3 +1,4 @@
+import { REGISTRATION_SYMPTOMS } from '@/constants/clinical';
 import crypto from 'node:crypto';
 import { getPool, sql } from '@/db/pool';
 import {
@@ -80,13 +81,6 @@ interface SeverityHistoryRow {
   label: string;
   score: number;
 }
-
-/**
- * Registration opens a visit holding only a token and fee. Until a consultation
- * completes it, that visit is recognised by this placeholder text, together
- * with having no course duration and no prescriptions.
- */
-const REGISTRATION_SYMPTOMS = 'Walk-in registration';
 
 function toIsoDateOnly(date: Date): string {
   return date.toISOString().slice(0, 10);

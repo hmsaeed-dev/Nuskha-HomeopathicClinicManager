@@ -24,7 +24,7 @@ import {
 import { SettingsTab, useSettingsContext } from '@/context/SettingsContext';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { playSuccessChime } from '@/utils/sound';
-import { REACTIONS } from '@/constants/vocab';
+import { FOLLOW_UP_REACTIONS } from '@/constants/vocab';
 import { CLINIC_CONFIG } from '@/config/clinic.config';
 import {
   ConfirmDialog,
@@ -150,7 +150,7 @@ const SHORTCUT_LIST: ShortcutItem[] = [
     description: 'Add new medicine row to prescription table',
     context: 'OPD Workspace',
   },
-  ...REACTIONS.map((reaction) => ({
+  ...FOLLOW_UP_REACTIONS.map((reaction) => ({
     id: `rx-${reaction.shortcut}`,
     category: 'Consultation' as const,
     keys: [reaction.shortcut],
@@ -509,7 +509,7 @@ export const SettingsModal: React.FC = () => {
                   <label htmlFor="pref-single-key" className="flex-1 cursor-pointer">
                     <span className="block text-base font-semibold">Single-key reactions</span>
                     <span className="block text-sm text-content-secondary">
-                      Use keys 1 to 4 without holding Alt
+                      Use keys 1 to 3 without holding Alt
                     </span>
                   </label>
                   <input

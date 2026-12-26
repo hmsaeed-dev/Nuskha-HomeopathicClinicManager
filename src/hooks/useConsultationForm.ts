@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { FeeStatus, Patient, ReactionType, PrescriptionItem } from '@/types';
-import { DEFAULT_DOSAGES } from '@/constants/clinical';
+import { isRegistrationOnly } from '@/constants/clinical';
 import {
   blankPrescription,
   hasDraftContent,
@@ -15,9 +15,10 @@ interface UseConsultationFormProps {
 export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const { clinicConfig } = useSettingsContext();
   // Registering a patient opens today's visit with a token and fee; this form
-  // completes it. A patient with no other visits is on their first visit.
+  // completes it. Someone registered but never seen, today or on an earlier day,
+  // is still on their first visit.
   const openVisit = patient.pastVisits.find((v) => v.awaitingConsultation);
-  const isFirstVisit = patient.pastVisits.every((v) => v.awaitingConsultation);
+  const isFirstVisit = patient.pastVisits.every(isRegistrationOnly);
 
   // Everything typed lives in the patient's draft, not in this component, so it
   // is still there after opening another patient or page.
@@ -25,7 +26,7 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const { symptoms, prescriptions } = draft;
 
   // Null means "not chosen": a follow-up reaction is never assumed.
-  const reaction = draft.reaction ?? (isFirstVisit ? 'First Visit' : null);
+  const reaction = isFirstVisit ? 'First Visit' : draft.reaction;
   const durationDays = draft.durationDays ?? clinicConfig.defaultCourseDays;
   const fee = draft.fee ?? openVisit?.fee ?? clinicConfig.defaultConsultationFee;
   // A zero fee is always Free; Paid/Due is remembered while the amount is edited.
@@ -68,6 +69,8 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
           lastVisit.prescriptions.map((rx, idx) => ({
             ...rx,
             id: `rx-repeat-${Date.now()}-${idx}`,
+            // Not shown in the form, so never carried over unseen.
+            dosage: '',
             isRepeat: true,
           }))
         );
@@ -89,15 +92,7 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const handleUpdateRemedy = useCallback(
     (index: number, field: keyof PrescriptionItem, value: string | boolean) => {
       setPrescriptions((prev) =>
-        prev.map((item, i) => {
-          if (i !== index) return item;
-          const next = { ...item, [field]: value };
-          // Switching form swaps the standard dosage, never one the doctor wrote.
-          if (field === 'vehicle' && item.dosage === DEFAULT_DOSAGES[item.vehicle]) {
-            next.dosage = DEFAULT_DOSAGES[next.vehicle];
-          }
-          return next;
-        })
+        prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
       );
     },
     [setPrescriptions]

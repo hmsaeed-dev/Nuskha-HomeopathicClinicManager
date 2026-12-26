@@ -9,7 +9,6 @@ import React, {
   useState,
 } from 'react';
 import { DispensingVehicle, PrescriptionItem, ReactionType } from '@/types';
-import { DEFAULT_DOSAGES } from '@/constants/clinical';
 
 /**
  * What the doctor has entered for one patient and not saved yet. Null means
@@ -33,13 +32,12 @@ export const blankPrescription = (id: string): PrescriptionItem => ({
   remedy: '',
   potency: '30C',
   vehicle: DEFAULT_VEHICLE,
-  dosage: DEFAULT_DOSAGES[DEFAULT_VEHICLE],
+  dosage: '',
 });
 
 /** True for a row the doctor added but never used. */
 export const isUnusedPrescription = (rx: PrescriptionItem): boolean =>
-  !rx.remedy.trim() &&
-  (!rx.dosage.trim() || rx.dosage === DEFAULT_DOSAGES[rx.vehicle]);
+  !rx.remedy.trim();
 
 const BLANK_DRAFT: ConsultationDraft = {
   reaction: null,

@@ -5,11 +5,10 @@ import {
 	TrendingUp,
 	Minus,
 	TrendingDown,
-	User,
 	type LucideIcon,
 } from "lucide-react";
 import { ReactionType } from "@/types";
-import { getReactionMeta, REACTIONS } from "@/constants/vocab";
+import { FOLLOW_UP_REACTIONS, getReactionMeta } from "@/constants/vocab";
 
 interface ReactionSelectorProps {
 	/** Null until the doctor chooses one. */
@@ -17,24 +16,23 @@ interface ReactionSelectorProps {
 	onSelectReaction: (reaction: ReactionType) => void;
 }
 
-const REACTION_ICONS: Record<ReactionType, LucideIcon> = {
+const REACTION_ICONS: Record<Exclude<ReactionType, "First Visit">, LucideIcon> = {
 	Decline: TrendingDown,
 	"No Change": Minus,
 	Improved: TrendingUp,
-	"First Visit": User,
 };
 
 export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 	currentReaction,
 	onSelectReaction,
 }) => {
-	const reactionCount = Math.max(REACTIONS.length, 1);
+	const reactionCount = FOLLOW_UP_REACTIONS.length;
 	const activeIndex = Math.max(
 		0,
-		REACTIONS.findIndex((r) => r.value === currentReaction)
+		FOLLOW_UP_REACTIONS.findIndex((r) => r.value === currentReaction)
 	);
 	const progressPercent =
-		REACTIONS.length > 1 ? (activeIndex / (REACTIONS.length - 1)) * 100 : 0;
+		(activeIndex / (reactionCount - 1)) * 100;
 	const trackClass = currentReaction
 		? getReactionMeta(currentReaction).trackClass
 		: "";
@@ -55,9 +53,9 @@ export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 					/>
 				</div>
 
-				{REACTIONS.map((meta) => {
-					const reaction = meta.value as ReactionType;
-					const Icon = REACTION_ICONS[reaction] ?? User;
+				{FOLLOW_UP_REACTIONS.map((meta) => {
+					const reaction = meta.value;
+					const Icon = REACTION_ICONS[reaction];
 					const isSelected = currentReaction === reaction;
 
 					return (
