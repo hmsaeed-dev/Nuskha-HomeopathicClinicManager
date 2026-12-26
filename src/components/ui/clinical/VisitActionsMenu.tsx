@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  ArrowUpRight,
   Copy,
   MoreHorizontal,
   Pencil,
@@ -24,7 +23,6 @@ import {
 
 interface VisitActionsMenuProps {
   visit: PastVisit;
-  onOpen?: (visit: PastVisit) => void;
   onEdit?: (visit: PastVisit) => void;
   patientName?: string;
 }
@@ -43,7 +41,6 @@ interface Action {
  */
 export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
   visit,
-  onOpen,
   onEdit,
   patientName,
 }) => {
@@ -88,13 +85,6 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
   };
 
   const actions: Action[] = [
-    {
-      id: "open",
-      label: "Open in OPD",
-      icon: ArrowUpRight,
-      disabled: !onOpen,
-      run: () => onOpen?.(visit),
-    },
     {
       id: "edit",
       label: "Edit consultation",

@@ -5,7 +5,6 @@ flowchart TB
     rootLayout["src/app/layout.tsx<br/>metadata + global styles + AppShell"]
     shell["src/components/layout/AppShell.tsx<br/>header + providers + global overlays"]
     opd["src/app/page.tsx<br/>OPD: search / history / consultation"]
-    archive["src/app/patients/page.tsx<br/>patient archive"]
     register["src/app/register/page.tsx<br/>daily register"]
     features["src/components/**<br/>feature views, forms and reusable UI"]
   end
@@ -48,10 +47,8 @@ flowchart TB
   clinician --> rootLayout
   rootLayout --> shell
   shell --> opd
-  shell --> archive
   shell --> register
   opd --> features
-  archive --> features
   register --> features
   features --> contexts
   contexts --> hooks

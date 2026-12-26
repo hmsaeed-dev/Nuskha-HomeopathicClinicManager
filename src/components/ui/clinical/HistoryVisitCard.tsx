@@ -13,7 +13,6 @@ export interface HistoryVisitCardProps {
   visit: PastVisit;
   consultationNumber?: number;
   onEdit?: (visit: PastVisit) => void;
-  onOpen?: (visit: PastVisit) => void;
   isLatest?: boolean;
   isFocused?: boolean;
   /** Live currency symbol from clinic settings. */
@@ -27,7 +26,6 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
   visit,
   consultationNumber,
   onEdit,
-  onOpen,
   isLatest = false,
   isFocused = false,
   currency,
@@ -40,19 +38,8 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
   return (
     <article
       data-visit-id={visit.id}
-      role={onOpen ? "button" : undefined}
-      tabIndex={onOpen ? 0 : undefined}
-      onClick={onOpen ? () => onOpen(visit) : undefined}
-      onKeyDown={
-        onOpen
-          ? (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                onOpen(visit);
-              }
-            }
-          : undefined
-      }
+      data-opd-focusable
+      tabIndex={-1}
       className={`rounded-2xl bg-white border ${
         compact ? "p-3.5 gap-2.5" : "p-4 sm:p-5 gap-3.5"
       } shadow-2xs hover:shadow-xs transition-all flex flex-col group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
@@ -61,7 +48,7 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
           : isLatest
           ? "border-brand-primary/40 ring-1 ring-brand-primary/10"
           : "border-border-subtle hover:border-brand-primary/30"
-      } ${onOpen ? "cursor-pointer" : ""} ${className}`}
+      } ${className}`}
     >
       {/* 1. Header: Reaction Badge (Left) vs Duration, Date & Edit (Right) */}
       <header className="flex items-center justify-between gap-3 flex-wrap">
@@ -89,7 +76,6 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
 
           <VisitActionsMenu
             visit={visit}
-            onOpen={onOpen}
             onEdit={onEdit}
             patientName={patientName}
           />
@@ -119,13 +105,13 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
       {(!compact || Boolean(visit.doctorNotes)) && (
         <footer className={`flex items-center justify-between gap-3 text-xs ${compact ? "pt-2" : "pt-2.5"} border-t border-border-subtle/60`}>
           {visit.doctorNotes && (
-            <div className={`flex items-center gap-1.5 truncate ${compact ? "max-w-full" : "max-w-[65%]"} label-caption`}>
+            <div className="flex items-center gap-1.5 min-w-0 label-caption">
               <Clock className="w-3.5 h-3.5 text-content-secondary shrink-0" />
-              <span className="truncate">{visit.doctorNotes}</span>
+              <span className="min-w-0 break-words">{visit.doctorNotes}</span>
             </div>
           )}
 
-          {/* Fee & Payment Status (shown in full archive view) */}
+          {/* Fee & Payment Status (shown in full history) */}
           {!compact && (
             <div className="flex items-center gap-1.5 shrink-0 ml-auto">
               <span className="font-mono font-bold text-content-primary text-xs">

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   serverExternalPackages: ['mssql', 'tedious'],
+  // The Patients tab was folded into OPD.
+  redirects: async () => [
+    { source: '/patients', destination: '/', permanent: false },
+  ],
   turbopack: {
     rules: {
       "*.css": {

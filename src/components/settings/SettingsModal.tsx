@@ -84,13 +84,6 @@ const SHORTCUT_LIST: ShortcutItem[] = [
     context: 'Global',
   },
   {
-    id: 'f4',
-    category: 'Navigation',
-    keys: ['F4'],
-    description: 'Switch to Patients Records',
-    context: 'Global',
-  },
-  {
     id: 'f7',
     category: 'Navigation',
     keys: ['F7'],

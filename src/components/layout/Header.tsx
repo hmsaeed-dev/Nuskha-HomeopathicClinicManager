@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BookOpen, UserPlus, FileSpreadsheet, LayoutDashboard, Clock, Users, Keyboard } from 'lucide-react';
+import { BookOpen, UserPlus, FileSpreadsheet, LayoutDashboard, Clock, Keyboard } from 'lucide-react';
 import { useSettingsContext } from '@/context/SettingsContext';
 
 interface HeaderProps {
@@ -22,7 +22,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const isOpdActive = pathname === '/';
   const isRegisterActive = pathname === '/register';
-  const isPatientsActive = pathname === '/patients';
   const isMedicinesActive = pathname === '/medicines';
 
   return (
@@ -83,19 +82,6 @@ export const Header: React.FC<HeaderProps> = ({
 					>
 						<FileSpreadsheet className="w-4 h-4" />
 						<span className="hidden lg:inline">Analytics</span>
-					</Link>
-
-					<Link
-						href="/patients"
-						title="Patients Archive Page (F4)"
-						className={`inline-flex items-center gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-150 cursor-pointer ${
-							isPatientsActive
-								? "bg-brand-primary-container text-brand-primary-dark shadow-2xs"
-								: "text-content-secondary hover:bg-brand-surface-subtle hover:text-content-primary"
-						}`}
-					>
-						<Users className="w-4 h-4" />
-						<span className="hidden lg:inline">Patients</span>
 					</Link>
 
 					<Link
