@@ -13,7 +13,7 @@ Audience: Homoeopathic clinician reviewing recent visit context while composing 
 
 Job: Recognize the outcome, recall what was prescribed, and see the next plan in seconds.
 
-Proof: Real values from PastVisit — reaction, follow-up duration, date, symptoms, prescriptions, doctor notes, fee state where already present.
+Proof: Real values from PastVisit — reaction, follow-up duration, date, symptoms, prescriptions, fee state where already present.
 
 Constraints: Preserve all existing actions and keyboard behavior. Use existing app and brand tokens. Keep dense, immediate OPD pacing. No invented clinical copy. Respect reduced motion.
 

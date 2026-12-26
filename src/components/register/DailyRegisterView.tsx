@@ -56,7 +56,6 @@ interface EnrichedVisit {
   durationDays?: number;
   fee: number;
   feeStatus: FeeStatus;
-  doctorNotes?: string;
 }
 
 /** Outcome colours for the breakdown bar. First visits are neutral: no outcome yet. */

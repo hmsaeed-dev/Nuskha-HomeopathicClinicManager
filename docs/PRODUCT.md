@@ -25,7 +25,7 @@ Clinic desktop browser. The OPD screen places patient search, recent history, an
 ## Capabilities and Constraints
 
 - Next.js App Router, TypeScript, Tailwind CSS, and `motion/react`.
-- Patient records contain past visits with reaction, symptoms, prescriptions, doctor notes, follow-up duration, fee, and fee status.
+- Patient records contain past visits with reaction, symptoms, prescriptions, follow-up duration, fee, and fee status.
 - Vocabulary values are registry-driven; persisted labels must not be invented in the UI.
 - Focused popups lock background scrolling and keep their content stable while exiting.
 - Motion stays short, state-driven, and respects `prefers-reduced-motion`.

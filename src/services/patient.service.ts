@@ -54,7 +54,6 @@ interface VisitRow {
   token_no: number;
   reaction: ReactionType;
   symptoms: string;
-  doctor_notes: string | null;
   duration_days: number | null;
   fee: number;
   fee_status: FeeStatus;
@@ -161,7 +160,6 @@ function hydratePatients(
       reaction: v.reaction,
       symptoms: v.symptoms,
       prescriptions: rxByVisitId.get(v.id) ?? [],
-      doctorNotes: v.doctor_notes ?? undefined,
       durationDays: v.duration_days ?? undefined,
       fee: Number(v.fee),
       feeStatus: v.fee_status,
@@ -333,7 +331,7 @@ export async function listPatientsWithMeta(searchQuery?: string): Promise<{
       .input('patientIds', sql.NVarChar(sql.MAX), patientIdsJson)
       .query<VisitRow>(`
         SELECT v.id, v.public_id, v.patient_id, v.clinic_date, v.visited_at, v.token_no,
-               v.reaction, v.symptoms, v.doctor_notes, v.duration_days, v.fee, v.fee_status, v.edited_at
+               v.reaction, v.symptoms, v.duration_days, v.fee, v.fee_status, v.edited_at
         FROM dbo.visits v
         INNER JOIN OPENJSON(@patientIds) ids ON v.patient_id = CAST(ids.value AS INT)
       `),
@@ -400,7 +398,7 @@ export async function getPatientByPublicId(publicId: string): Promise<Patient> {
       .input('patientId', sql.Int, patientRow.id)
       .query<VisitRow>(`
         SELECT id, public_id, patient_id, clinic_date, visited_at, token_no,
-               reaction, symptoms, doctor_notes, duration_days, fee, fee_status, edited_at
+               reaction, symptoms, duration_days, fee, fee_status, edited_at
         FROM dbo.visits
         WHERE patient_id = @patientId
       `),
@@ -609,7 +607,6 @@ export async function saveConsultation(
       dosage: string;
       isRepeat?: boolean;
     }>;
-    doctorNotes?: string;
     durationDays?: number;
     fee: number;
     feeStatus: FeeStatus;
@@ -643,7 +640,7 @@ export async function saveConsultation(
         .input('idemKey', sql.NVarChar(64), input.idempotencyKey)
         .query<VisitRow>(`
           SELECT id, public_id, patient_id, clinic_date, visited_at, token_no,
-                 reaction, symptoms, doctor_notes, duration_days, fee, fee_status, edited_at
+                 reaction, symptoms, duration_days, fee, fee_status, edited_at
           FROM dbo.visits
           WHERE idempotency_key = @idemKey
         `);
@@ -679,7 +676,6 @@ export async function saveConsultation(
               dosage: r.dosage,
               isRepeat: Boolean(r.is_repeat),
             })),
-            doctorNotes: existingVisit.doctor_notes ?? undefined,
             durationDays: existingVisit.duration_days ?? undefined,
             fee: Number(existingVisit.fee),
             feeStatus: existingVisit.fee_status,
@@ -718,7 +714,6 @@ export async function saveConsultation(
       .input('visitedAt', sql.DateTimeOffset, now)
       .input('reaction', sql.NVarChar(30), input.reaction)
       .input('symptoms', sql.NVarChar(sql.MAX), input.symptoms)
-      .input('doctorNotes', sql.NVarChar(sql.MAX), input.doctorNotes ?? null)
       .input('durationDays', sql.Int, input.durationDays ?? null)
       .input('fee', sql.Decimal(10, 2), input.fee)
       .input('feeStatus', sql.NVarChar(10), input.feeStatus)
@@ -731,7 +726,6 @@ export async function saveConsultation(
         SET visited_at = @visitedAt,
             reaction = @reaction,
             symptoms = @symptoms,
-            doctor_notes = @doctorNotes,
             duration_days = @durationDays,
             fee = @fee,
             fee_status = @feeStatus,
@@ -748,12 +742,12 @@ export async function saveConsultation(
         .query<{ id: number }>(`
           INSERT INTO dbo.visits (
             public_id, patient_id, clinic_date, visited_at, token_no,
-            reaction, symptoms, doctor_notes, duration_days, fee, fee_status, idempotency_key
+            reaction, symptoms, duration_days, fee, fee_status, idempotency_key
           )
           OUTPUT INSERTED.id
           VALUES (
             @publicId, @patientId, @clinicDate, @visitedAt, @tokenNo,
-            @reaction, @symptoms, @doctorNotes, @durationDays, @fee, @feeStatus, @idemKey
+            @reaction, @symptoms, @durationDays, @fee, @feeStatus, @idemKey
           );
         `);
       dbVisitId = visitInsertRes.recordset[0].id;
@@ -815,7 +809,6 @@ export async function saveConsultation(
         reaction: input.reaction,
         symptoms: input.symptoms,
         prescriptions: insertedRx,
-        doctorNotes: input.doctorNotes,
         durationDays: input.durationDays,
         fee: Number(input.fee),
         feeStatus: input.feeStatus,
@@ -898,7 +891,7 @@ export async function listVisitsByDateRange(from?: string, to?: string) {
     }
   >(`
     SELECT v.id, v.public_id, v.patient_id, v.clinic_date, v.visited_at, v.token_no,
-           v.reaction, v.symptoms, v.doctor_notes, v.duration_days, v.fee, v.fee_status, v.edited_at,
+           v.reaction, v.symptoms, v.duration_days, v.fee, v.fee_status, v.edited_at,
            p.public_id AS patient_public_id, p.full_name, p.relation_type, p.relative_name,
            p.locality, p.phone, p.age, p.gender
     FROM dbo.visits v
@@ -958,6 +951,5 @@ export async function listVisitsByDateRange(from?: string, to?: string) {
     durationDays: v.duration_days ?? undefined,
     fee: Number(v.fee),
     feeStatus: v.fee_status,
-    doctorNotes: v.doctor_notes ?? undefined,
   }));
 }

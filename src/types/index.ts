@@ -51,7 +51,6 @@ export interface PastVisit {
   reaction: ReactionType;
   symptoms: string;
   prescriptions: PrescriptionItem[];
-  doctorNotes?: string;
   durationDays?: number; // Course duration in days: e.g. 3, 7, 15, 30
   fee: number;
   feeStatus: FeeStatus;

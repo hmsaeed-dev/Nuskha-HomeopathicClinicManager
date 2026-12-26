@@ -29,8 +29,6 @@ const visit: PastVisit = {
       dosage: '4 pills HS',
     },
   ],
-  doctorNotes:
-    'Continue Bryonia 200C for 2 weeks; review if acidity persists.',
   durationDays: 15,
   fee: 500,
   feeStatus: 'Paid',

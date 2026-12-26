@@ -31,7 +31,6 @@ export async function copyVisitPrescription(visit: PastVisit): Promise<boolean> 
       (rx, i) =>
         `${i + 1}. ${describeRemedy(rx)}`
     ),
-    visit.doctorNotes ? `Notes: ${visit.doctorNotes}` : null,
   ]
     .filter(Boolean)
     .join('\n');
@@ -77,7 +76,6 @@ export function printVisit(
     <p>${escapeHtml(visit.symptoms || '—')}</p>
     <h2>Prescription</h2>
     <ol>${remedies || '<li>—</li>'}</ol>
-    ${visit.doctorNotes ? `<h2>Notes</h2><p>${escapeHtml(visit.doctorNotes)}</p>` : ''}
     <p><strong>Fee:</strong> ${currency ? `${escapeHtml(currency)} ` : ''}${visit.fee} (${escapeHtml(visit.feeStatus)})</p>
   `;
   document.body.appendChild(root);

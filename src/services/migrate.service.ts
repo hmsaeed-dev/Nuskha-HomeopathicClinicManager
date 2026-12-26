@@ -185,19 +185,18 @@ export async function migrateLocalData(
           .input('tokenNo', sql.Int, tokenNo)
           .input('reaction', sql.NVarChar(30), visit.reaction)
           .input('symptoms', sql.NVarChar(sql.MAX), visit.symptoms)
-          .input('doctorNotes', sql.NVarChar(sql.MAX), visit.doctorNotes ?? null)
           .input('durationDays', sql.Int, visit.durationDays ?? null)
           .input('fee', sql.Decimal(10, 2), visit.fee)
           .input('feeStatus', sql.NVarChar(10), visit.feeStatus)
           .query<{ id: number }>(`
             INSERT INTO dbo.visits (
               public_id, patient_id, clinic_date, visited_at, token_no,
-              reaction, symptoms, doctor_notes, duration_days, fee, fee_status
+              reaction, symptoms, duration_days, fee, fee_status
             )
             OUTPUT INSERTED.id
             VALUES (
               @publicId, @patientId, @clinicDate, @visitedAt, @tokenNo,
-              @reaction, @symptoms, @doctorNotes, @durationDays, @fee, @feeStatus
+              @reaction, @symptoms, @durationDays, @fee, @feeStatus
             );
           `);
 

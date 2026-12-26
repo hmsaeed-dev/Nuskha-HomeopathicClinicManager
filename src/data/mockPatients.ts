@@ -71,7 +71,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -93,7 +92,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -123,7 +121,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -153,7 +150,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -175,7 +171,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -197,7 +192,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -227,7 +221,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -257,7 +250,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -287,7 +279,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -309,7 +300,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -331,7 +321,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -361,7 +350,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -383,7 +371,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -405,7 +392,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -477,7 +463,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -499,7 +484,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -521,7 +505,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -543,7 +526,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -565,7 +547,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -587,7 +568,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -617,7 +597,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -647,7 +626,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -669,7 +647,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -691,7 +668,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -713,7 +689,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -743,7 +718,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -765,7 +739,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -787,7 +760,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -817,7 +789,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -897,7 +868,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -927,7 +897,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -957,7 +926,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -987,7 +955,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1017,7 +984,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1047,7 +1013,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1077,7 +1042,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1099,7 +1063,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1121,7 +1084,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -1143,7 +1105,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1173,7 +1134,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -1195,7 +1155,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -1275,7 +1234,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1305,7 +1263,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1335,7 +1292,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1357,7 +1313,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1387,7 +1342,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -1409,7 +1363,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1431,7 +1384,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1453,7 +1405,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -1475,7 +1426,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 0,
         "feeStatus": "Free"
@@ -1505,7 +1455,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -1535,7 +1484,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1565,7 +1513,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1595,7 +1542,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1625,7 +1571,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1647,7 +1592,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1719,7 +1663,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1741,7 +1684,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1763,7 +1705,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -1785,7 +1726,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1807,7 +1747,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -1829,7 +1768,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1851,7 +1789,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1873,7 +1810,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1895,7 +1831,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -1925,7 +1860,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -1997,7 +1931,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2019,7 +1952,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2041,7 +1973,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2063,7 +1994,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 0,
         "feeStatus": "Free"
@@ -2085,7 +2015,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2107,7 +2036,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -2137,7 +2065,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -2159,7 +2086,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2181,7 +2107,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2211,7 +2136,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2233,7 +2157,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2263,7 +2186,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2293,7 +2215,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2365,7 +2286,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2387,7 +2307,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2417,7 +2336,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2447,7 +2365,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -2469,7 +2386,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2491,7 +2407,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -2513,7 +2428,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2543,7 +2457,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -2573,7 +2486,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -2603,7 +2515,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2625,7 +2536,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -2647,7 +2557,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2677,7 +2586,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2699,7 +2607,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2721,7 +2628,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2743,7 +2649,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2815,7 +2720,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2837,7 +2741,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2859,7 +2762,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2889,7 +2791,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2911,7 +2812,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -2941,7 +2841,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 0,
         "feeStatus": "Free"
@@ -2963,7 +2862,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -2985,7 +2883,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3065,7 +2962,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3087,7 +2983,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3117,7 +3012,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -3139,7 +3033,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3161,7 +3054,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3183,7 +3075,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3205,7 +3096,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3235,7 +3125,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3265,7 +3154,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3287,7 +3175,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3317,7 +3204,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3339,7 +3225,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3369,7 +3254,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3399,7 +3283,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3421,7 +3304,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3443,7 +3325,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -3465,7 +3346,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3487,7 +3367,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3509,7 +3388,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3581,7 +3459,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3603,7 +3480,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3625,7 +3501,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3655,7 +3530,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3685,7 +3559,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3707,7 +3580,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3737,7 +3609,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -3767,7 +3638,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3797,7 +3667,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3819,7 +3688,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3841,7 +3709,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -3863,7 +3730,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3885,7 +3751,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -3957,7 +3822,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -3979,7 +3843,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4009,7 +3872,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4039,7 +3901,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -4061,7 +3922,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4091,7 +3951,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -4113,7 +3972,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4135,7 +3993,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -4165,7 +4022,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -4187,7 +4043,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4209,7 +4064,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4231,7 +4085,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -4306,7 +4159,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4328,7 +4180,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4358,7 +4209,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4430,7 +4280,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -4460,7 +4309,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4482,7 +4330,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4504,7 +4351,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4526,7 +4372,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4548,7 +4393,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -4570,7 +4414,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4592,7 +4435,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4614,7 +4456,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4694,7 +4535,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4716,7 +4556,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4738,7 +4577,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4768,7 +4606,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4798,7 +4635,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4828,7 +4664,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -4850,7 +4685,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4880,7 +4714,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -4910,7 +4743,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4940,7 +4772,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -4962,7 +4793,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -4984,7 +4814,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5056,7 +4885,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5078,7 +4906,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5108,7 +4935,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -5130,7 +4956,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -5152,7 +4977,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5182,7 +5006,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -5204,7 +5027,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5234,7 +5056,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5264,7 +5085,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5286,7 +5106,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 0,
         "feeStatus": "Free"
@@ -5308,7 +5127,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -5330,7 +5148,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5352,7 +5169,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 0,
         "feeStatus": "Free"
@@ -5374,7 +5190,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5396,7 +5211,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -5476,7 +5290,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5498,7 +5311,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5520,7 +5332,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5542,7 +5353,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5572,7 +5382,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5594,7 +5403,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5616,7 +5424,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5638,7 +5445,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5660,7 +5466,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5682,7 +5487,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5704,7 +5508,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5734,7 +5537,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5756,7 +5558,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -5828,7 +5629,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5850,7 +5650,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5872,7 +5671,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5894,7 +5692,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5924,7 +5721,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5954,7 +5750,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -5984,7 +5779,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -6006,7 +5800,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -6028,7 +5821,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 0,
         "feeStatus": "Free"
@@ -6058,7 +5850,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6080,7 +5871,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6102,7 +5892,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6182,7 +5971,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6212,7 +6000,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6242,7 +6029,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -6272,7 +6058,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6294,7 +6079,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -6324,7 +6108,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6354,7 +6137,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6384,7 +6166,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6406,7 +6187,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6428,7 +6208,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6450,7 +6229,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6480,7 +6258,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6552,7 +6329,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 0,
         "feeStatus": "Free"
@@ -6574,7 +6350,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -6596,7 +6371,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6626,7 +6400,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6648,7 +6421,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6678,7 +6450,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6700,7 +6471,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 0,
         "feeStatus": "Free"
@@ -6780,7 +6550,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6802,7 +6571,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6824,7 +6592,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6854,7 +6621,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6876,7 +6642,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6906,7 +6671,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6928,7 +6692,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6958,7 +6721,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -6980,7 +6742,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7002,7 +6763,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7082,7 +6842,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7104,7 +6863,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7126,7 +6884,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -7148,7 +6905,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -7178,7 +6934,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7208,7 +6963,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -7230,7 +6984,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7260,7 +7013,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7282,7 +7034,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7312,7 +7063,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7342,7 +7092,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7414,7 +7163,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7436,7 +7184,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -7458,7 +7205,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7480,7 +7226,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7510,7 +7255,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7540,7 +7284,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7562,7 +7305,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7584,7 +7326,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7614,7 +7355,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7636,7 +7376,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -7666,7 +7405,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7688,7 +7426,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7710,7 +7447,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 0,
         "feeStatus": "Free"
@@ -7732,7 +7468,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -7754,7 +7489,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7784,7 +7518,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7856,7 +7589,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7886,7 +7618,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7908,7 +7639,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7930,7 +7660,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7952,7 +7681,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -7982,7 +7710,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8012,7 +7739,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8034,7 +7760,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8056,7 +7781,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8086,7 +7810,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -8116,7 +7839,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8196,7 +7918,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8226,7 +7947,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8256,7 +7976,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -8278,7 +7997,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8300,7 +8018,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8322,7 +8039,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8352,7 +8068,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8374,7 +8089,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8396,7 +8110,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -8418,7 +8131,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8440,7 +8152,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8470,7 +8181,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8542,7 +8252,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8572,7 +8281,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 0,
         "feeStatus": "Free"
@@ -8594,7 +8302,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8624,7 +8331,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8654,7 +8360,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8676,7 +8381,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8698,7 +8402,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8720,7 +8423,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8750,7 +8452,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -8822,7 +8523,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8844,7 +8544,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8874,7 +8573,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -8896,7 +8594,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8918,7 +8615,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8948,7 +8644,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -8978,7 +8673,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9008,7 +8702,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9038,7 +8731,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9060,7 +8752,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -9090,7 +8781,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9112,7 +8802,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9134,7 +8823,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9156,7 +8844,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -9186,7 +8873,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -9216,7 +8902,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 0,
         "feeStatus": "Free"
@@ -9246,7 +8931,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9276,7 +8960,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9298,7 +8981,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -9370,7 +9052,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9392,7 +9073,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 0,
         "feeStatus": "Free"
@@ -9414,7 +9094,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9436,7 +9115,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9466,7 +9144,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9488,7 +9165,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9518,7 +9194,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9540,7 +9215,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9570,7 +9244,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9592,7 +9265,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9622,7 +9294,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9644,7 +9315,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9666,7 +9336,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9688,7 +9357,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9710,7 +9378,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9790,7 +9457,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -9820,7 +9486,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9842,7 +9507,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9864,7 +9528,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9894,7 +9557,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9924,7 +9586,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9954,7 +9615,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -9984,7 +9644,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10006,7 +9665,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10028,7 +9686,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10050,7 +9707,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10072,7 +9728,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10094,7 +9749,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10116,7 +9770,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10196,7 +9849,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10218,7 +9870,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -10240,7 +9891,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10262,7 +9912,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -10292,7 +9941,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -10314,7 +9962,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10336,7 +9983,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10366,7 +10012,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -10388,7 +10033,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -10468,7 +10112,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10490,7 +10133,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -10512,7 +10154,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10534,7 +10175,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10564,7 +10204,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10586,7 +10225,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10608,7 +10246,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10638,7 +10275,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10660,7 +10296,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 0,
         "feeStatus": "Free"
@@ -10682,7 +10317,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10754,7 +10388,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10784,7 +10417,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10814,7 +10446,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -10836,7 +10467,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10858,7 +10488,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10938,7 +10567,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10960,7 +10588,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -10990,7 +10617,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11012,7 +10638,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11034,7 +10659,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11064,7 +10688,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11144,7 +10767,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11166,7 +10788,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11188,7 +10809,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -11210,7 +10830,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 0,
         "feeStatus": "Free"
@@ -11232,7 +10851,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -11262,7 +10880,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11284,7 +10901,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11306,7 +10922,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11328,7 +10943,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -11400,7 +11014,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11430,7 +11043,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11460,7 +11072,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11490,7 +11101,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11512,7 +11122,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11542,7 +11151,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11572,7 +11180,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11594,7 +11201,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11616,7 +11222,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11638,7 +11243,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11660,7 +11264,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11682,7 +11285,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11712,7 +11314,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11734,7 +11335,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11806,7 +11406,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -11836,7 +11435,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11866,7 +11464,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11896,7 +11493,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11918,7 +11514,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -11948,7 +11543,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11970,7 +11564,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -11992,7 +11585,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12014,7 +11606,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12036,7 +11627,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12066,7 +11656,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 0,
         "feeStatus": "Free"
@@ -12138,7 +11727,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12160,7 +11748,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12182,7 +11769,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12204,7 +11790,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12226,7 +11811,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -12256,7 +11840,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12278,7 +11861,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12308,7 +11890,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -12330,7 +11911,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -12352,7 +11932,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -12424,7 +12003,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -12446,7 +12024,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12468,7 +12045,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12498,7 +12074,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12528,7 +12103,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12558,7 +12132,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12580,7 +12153,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12652,7 +12224,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12674,7 +12245,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12696,7 +12266,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12718,7 +12287,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12748,7 +12316,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12770,7 +12337,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -12792,7 +12358,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12814,7 +12379,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12836,7 +12400,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12866,7 +12429,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -12888,7 +12450,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12960,7 +12521,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -12990,7 +12550,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13012,7 +12571,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13034,7 +12592,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Due"
@@ -13056,7 +12613,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13086,7 +12642,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13108,7 +12663,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13130,7 +12684,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13160,7 +12713,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13190,7 +12742,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13220,7 +12771,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13242,7 +12792,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13264,7 +12813,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Due"
@@ -13344,7 +12892,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Due"
@@ -13366,7 +12913,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 14 days.",
         "durationDays": 14,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13388,7 +12934,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13410,7 +12955,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13432,7 +12976,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13454,7 +12997,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13484,7 +13026,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13514,7 +13055,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -13536,7 +13076,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Due"
@@ -13616,7 +13155,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13646,7 +13184,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -13676,7 +13213,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13698,7 +13234,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13720,7 +13255,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13750,7 +13284,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13772,7 +13305,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13802,7 +13334,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13832,7 +13363,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13854,7 +13384,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13884,7 +13413,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 0,
         "feeStatus": "Free"
@@ -13914,7 +13442,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13936,7 +13463,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13958,7 +13484,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Paid"
@@ -13980,7 +13505,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -14052,7 +13576,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 30 days.",
         "durationDays": 30,
         "fee": 500,
         "feeStatus": "Paid"
@@ -14074,7 +13597,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 0,
         "feeStatus": "Free"
@@ -14096,7 +13618,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"
@@ -14118,7 +13639,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 7 days.",
         "durationDays": 7,
         "fee": 500,
         "feeStatus": "Paid"
@@ -14148,7 +13668,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": false
           }
         ],
-        "doctorNotes": "Follow up scheduled in 15 days.",
         "durationDays": 15,
         "fee": 500,
         "feeStatus": "Due"
@@ -14170,7 +13689,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
             "isRepeat": true
           }
         ],
-        "doctorNotes": "Follow up scheduled in 21 days.",
         "durationDays": 21,
         "fee": 500,
         "feeStatus": "Paid"

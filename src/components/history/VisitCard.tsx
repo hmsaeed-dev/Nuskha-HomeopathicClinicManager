@@ -109,13 +109,6 @@ export const VisitCard: React.FC<VisitCardProps> = ({
           </ul>
         )}
 
-        {visit.doctorNotes && (
-          <p className="text-xs leading-relaxed text-content-secondary break-words whitespace-pre-line">
-            <span className="font-bold">Notes: </span>
-            {visit.doctorNotes}
-          </p>
-        )}
-
         <footer className="flex items-center justify-between gap-3 border-t border-brand-surface-subtle pt-3 text-xs">
           <span className={`font-bold ${feeStatus.textClass}`}>{feeStatus.label}</span>
           <span className="font-bold tabular-nums text-content-primary">
