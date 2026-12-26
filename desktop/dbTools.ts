@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type * as SqlTypes from 'mssql';
+import { copyBackup } from './dailyBackup';
 import { DatabaseUpdateResult, updateDatabase } from './databaseUpdate';
 
 let cachedSql: typeof SqlTypes | null = null;
@@ -203,6 +204,22 @@ function describeBackupError(err: unknown): string {
   return Array.from(new Set(messages)).join(' — ');
 }
 
+/** Clears copies left behind when Windows or Nuskha stopped during a backup. */
+export function removeAbandonedBackups(dbName: string): void {
+  const dir = getBackupStagingDir();
+  if (!fs.existsSync(dir)) return;
+  const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.startsWith(`${dbName}-`) || !file.endsWith('.bak')) continue;
+    const full = path.join(dir, file);
+    try {
+      if (fs.statSync(full).mtimeMs < dayAgo) fs.unlinkSync(full);
+    } catch {
+      // In use, or not ours to remove. Try again another day.
+    }
+  }
+}
+
 export async function createDatabaseBackup(
   config: DbConfig,
   backupDir: string,
@@ -232,10 +249,9 @@ export async function createDatabaseBackup(
     await pool
       .request()
       .input('backupFile', sql.NVarChar(500), stagingFile)
-      .query(`BACKUP DATABASE [${safeDbName}] TO DISK = @backupFile WITH INIT, FORMAT`);
+      .query(`BACKUP DATABASE [${safeDbName}] TO DISK = @backupFile WITH INIT, FORMAT, CHECKSUM`);
     staged = true;
-    fs.copyFileSync(stagingFile, backupFile);
-    return backupFile;
+    return await copyBackup(stagingFile, path.dirname(backupFile));
   } catch (err) {
     throw new Error(describeBackupError(err));
   } finally {

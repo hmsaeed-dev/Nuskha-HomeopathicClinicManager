@@ -88,10 +88,24 @@ The installed app stores writable state under `%APPDATA%\nuskha`:
 
 - `config.json` — SQL Server connection settings entered in the first-run setup screen
 - `backups/` — clinic-visible `.bak` files
+- `backup-settings.json` — the folder for second copies, if one is chosen
 - `server.log` — standalone Next.js server output
 
 Because the SQL Server service cannot write into a user profile, backups are first written to
 `%PUBLIC%\Documents\NuskhaBackupStaging`, then copied into `backups/` by the desktop app.
+
+### Daily backups
+
+The desktop app makes one backup a day, named `<database>-daily-<time>.bak`, soon after it opens. It
+keeps the last 14 of these and never deletes any other backup. *Clinic > Second Backup Folder* also
+copies them to another place, such as a USB drive. If a backup or copy fails, the app shows a Windows
+notification and tries again every hour. Backups are not encrypted.
+
+### SQL Server settings
+
+`scripts/sql-server-setup.sql` limits SQL Server's memory and stops the database log growing without
+end. Run it once on each clinic computer, from the Windows account that installed SQL Server. Clinics should use the free
+Express edition of SQL Server; the Developer edition is not licensed for real clinic work.
 
 ### Database updates
 

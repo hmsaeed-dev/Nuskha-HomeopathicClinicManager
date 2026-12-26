@@ -2,7 +2,7 @@
  * Guards against the vocabulary registry drifting from the database CHECK
  * constraints and from the UI option lists.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   FEE_STATUS_VALUES,
   GENDERS,
@@ -13,10 +13,12 @@ import {
   VEHICLES,
 } from '../src/constants/vocab';
 
-const schema = readFileSync(
-  new URL('../src/db/migrations/001_initial_schema.sql', import.meta.url),
-  'utf8'
-);
+const migrations = new URL('../src/db/migrations/', import.meta.url);
+const schema = readdirSync(migrations)
+  .filter((file) => file.endsWith('.sql'))
+  .sort()
+  .map((file) => readFileSync(new URL(file, migrations), 'utf8'))
+  .join('\n');
 
 const constraints: Array<{
   name: string;
@@ -28,6 +30,7 @@ const constraints: Array<{
   { name: 'CK_patients_relation_type', values: RELATIONS.map((r) => r.value) },
   { name: 'CK_chief_complaints_severity', values: SEVERITIES.map((s) => s.value) },
   { name: 'CK_chief_complaints_trend', values: TRENDS.map((t) => t.value) },
+  { name: 'CK_prescriptions_vehicle', values: VEHICLES.map((v) => v.value) },
 ];
 
 let failed = false;
@@ -38,7 +41,7 @@ for (const { name, values } of constraints) {
     failed = true;
     continue;
   }
-  const inClause = line.split(' IN (')[1]?.split(')')[0] ?? '';
+  const inClause = line.split(' IN (')[1] ?? '';
   const sqlValues = [...inClause.matchAll(/'([^']+)'/g)].map((m) => m[1]).sort();
   const registryValues = [...values].sort();
   const same =
