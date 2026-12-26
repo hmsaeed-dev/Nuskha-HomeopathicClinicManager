@@ -1,8 +1,21 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useState, ReactNode } from 'react';
 import { usePatients } from '@/hooks/usePatients';
 import { FeeStatus, Patient, PastVisit, ReactionType, PrescriptionItem } from '@/types';
+
+/** What the doctor had typed when choosing to register someone. */
+export interface RegistrationRequest {
+  fullName?: string;
+  phone?: string;
+}
+
+/** A search can hold a name, a phone number or a record number. */
+function toRegistrationRequest(query: string): RegistrationRequest {
+  const typed = query.trim();
+  if (!typed || /^nk-?\d*$/i.test(typed)) return {};
+  return /^[\d\s+-]+$/.test(typed) ? { phone: typed } : { fullName: typed };
+}
 
 interface PatientsContextValue {
   patients: Patient[];
@@ -13,7 +26,6 @@ interface PatientsContextValue {
   setFocusedVisitId: (id: string | null) => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
-  filteredPatients: Patient[];
   todayCount: number;
   isLoading: boolean;
   isSaving: boolean;
@@ -26,7 +38,6 @@ interface PatientsContextValue {
     reaction: ReactionType;
     symptoms: string;
     prescriptions: PrescriptionItem[];
-    doctorNotes: string;
     durationDays?: number;
     fee: number;
     feeStatus: FeeStatus;
@@ -36,7 +47,10 @@ interface PatientsContextValue {
   settlePatientDues: (patientId: string) => Promise<void>;
   deletePatient: (patientId: string) => Promise<void>;
   isNewPatientOpen: boolean;
-  setIsNewPatientOpen: (open: boolean) => void;
+  registrationRequest: RegistrationRequest;
+  /** Opens registration, starting from the given search text if there is any. */
+  openNewPatient: (query?: string) => void;
+  closeNewPatient: () => void;
 }
 
 const PatientsContext = createContext<PatientsContextValue | null>(null);
@@ -44,6 +58,12 @@ const PatientsContext = createContext<PatientsContextValue | null>(null);
 export const PatientsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const patientState = usePatients();
   const [isNewPatientOpen, setIsNewPatientOpen] = useState(false);
+  const [registrationRequest, setRegistrationRequest] = useState<RegistrationRequest>({});
+  const openNewPatient = useCallback((query = '') => {
+    setRegistrationRequest(toRegistrationRequest(query));
+    setIsNewPatientOpen(true);
+  }, []);
+  const closeNewPatient = useCallback(() => setIsNewPatientOpen(false), []);
   const [focusedVisitId, setFocusedVisitId] = useState<string | null>(null);
 
   return (
@@ -53,7 +73,9 @@ export const PatientsProvider: React.FC<{ children: ReactNode }> = ({ children }
         focusedVisitId,
         setFocusedVisitId,
         isNewPatientOpen,
-        setIsNewPatientOpen,
+        registrationRequest,
+        openNewPatient,
+        closeNewPatient,
       }}
     >
       {children}

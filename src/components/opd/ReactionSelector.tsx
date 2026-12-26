@@ -12,7 +12,8 @@ import { ReactionType } from "@/types";
 import { getReactionMeta, REACTIONS } from "@/constants/vocab";
 
 interface ReactionSelectorProps {
-	currentReaction: ReactionType;
+	/** Null until the doctor chooses one. */
+	currentReaction: ReactionType | null;
 	onSelectReaction: (reaction: ReactionType) => void;
 }
 
@@ -34,7 +35,9 @@ export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 	);
 	const progressPercent =
 		REACTIONS.length > 1 ? (activeIndex / (REACTIONS.length - 1)) * 100 : 0;
-	const activeMeta = getReactionMeta(currentReaction);
+	const trackClass = currentReaction
+		? getReactionMeta(currentReaction).trackClass
+		: "";
 	const trackInset = `${50 / reactionCount}%`;
 
 	return (
@@ -47,7 +50,7 @@ export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 					style={{ left: trackInset, right: trackInset }}
 				>
 					<div
-						className={`h-full transition-all duration-300 ease-out ${activeMeta.trackClass}`}
+						className={`h-full transition-all duration-300 ease-out ${trackClass}`}
 						style={{ width: `${progressPercent}%` }}
 					/>
 				</div>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { PatientsProvider, usePatientsContext } from '@/context/PatientsContext';
+import { ConsultationDraftsProvider } from '@/context/ConsultationDraftsContext';
 import { SettingsProvider, useSettingsContext } from '@/context/SettingsContext';
 import { Header } from '@/components/layout/Header';
 import { NewPatientDrawer } from '@/components/patients/NewPatientDrawer';
@@ -14,21 +15,35 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const {
     isNewPatientOpen,
-    setIsNewPatientOpen,
+    registrationRequest,
+    openNewPatient,
+    closeNewPatient,
     registerPatient,
+    searchQuery,
+    setSearchQuery,
+    setFocusedVisitId,
     todayCount,
   } = usePatientsContext();
 
-  const { openSettings, closeSettings } = useSettingsContext();
+  const { openSettings } = useSettingsContext();
+
+  const isOpd = pathname === '/';
+  // On OPD, whatever is in the search bar becomes the starting point.
+  const startRegistration = () => openNewPatient(isOpd ? searchQuery : '');
+
+  // Registering leads straight into the consultation, from any page.
+  const handleRegister: typeof registerPatient = async (data) => {
+    const patient = await registerPatient(data);
+    setSearchQuery('');
+    setFocusedVisitId(null);
+    if (!isOpd) router.push('/');
+    return patient;
+  };
 
   // Global Page & Modal Keyboard Navigation
   useKeyboardShortcuts({
-    onOpenNewPatient: () => setIsNewPatientOpen(true),
+    onOpenNewPatient: startRegistration,
     onOpenSettings: () => openSettings('shortcuts'),
-    onCloseModals: () => {
-      setIsNewPatientOpen(false);
-      closeSettings();
-    },
     onSelectTab: (tab) => {
       if (tab === 'opd') {
         router.push('/');
@@ -44,7 +59,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-brand-surface text-content-primary">
       {/* Top Application Shell Header */}
       <Header
-        onOpenNewPatient={() => setIsNewPatientOpen(true)}
+        onOpenNewPatient={isOpd ? undefined : startRegistration}
         todayCount={todayCount}
       />
 
@@ -55,11 +70,12 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* Slide-over Walk-In Registration Drawer (Active on any page via F2) */}
+      {/* Patient registration (F2 on any page) */}
       <NewPatientDrawer
         isOpen={isNewPatientOpen}
-        onClose={() => setIsNewPatientOpen(false)}
-        onRegisterPatient={registerPatient}
+        request={registrationRequest}
+        onClose={closeNewPatient}
+        onRegisterPatient={handleRegister}
         nextDailyToken={todayCount + 1}
       />
 
@@ -73,7 +89,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <SettingsProvider>
       <PatientsProvider>
-        <AppShellInner>{children}</AppShellInner>
+        <ConsultationDraftsProvider>
+          <AppShellInner>{children}</AppShellInner>
+        </ConsultationDraftsProvider>
       </PatientsProvider>
     </SettingsProvider>
   );

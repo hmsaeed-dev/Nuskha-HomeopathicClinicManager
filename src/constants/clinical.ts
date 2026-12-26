@@ -1,4 +1,3 @@
-import { PrescriptionItem } from "@/types";
 import {
   DISPENSING_VEHICLE_VALUES,
   getReactionMeta,
@@ -45,8 +44,17 @@ export const DISPENSING_VEHICLES: readonly DispensingVehicle[] =
 export const COMMON_POTENCIES: readonly string[] = POTENCIES;
 
 /**
- * Quick Dosage Macros for rapid keyboard-driven prescription
+ * Starting dosage for a new medicine row, by dispensing form. Always editable;
+ * mother tincture has no standard, so the doctor states it.
  */
+export const DEFAULT_DOSAGES: Record<DispensingVehicle, string> = {
+  "Drops (Water)": "3 drops BD in water",
+  "Pills (Globules)": "4 pills TDS",
+  "Powder (Packets)": "1 powder HS",
+  "Mother Tincture": "",
+};
+
+/** Dosage phrases written to a new database by `npm run db:seed`. */
 export const DOSAGE_MACROS: readonly string[] = [
   "3 drops BD in water",
   "4 pills TDS",
@@ -104,24 +112,3 @@ export const COMMON_REMEDIES: readonly string[] = [
   "Sulphur",
   "Thuja Occidentalis",
 ] as const;
-
-/**
- * Initial Default Prescription Template
- */
-export const DEFAULT_INITIAL_PRESCRIPTIONS: PrescriptionItem[] = [
-  {
-    id: "rx-default-1",
-    remedy: "Bryonia Alba",
-    potency: "200C",
-    vehicle: "Drops (Water)",
-    dosage: "3 drops BD in water",
-    isRepeat: true,
-  },
-  {
-    id: "rx-default-2",
-    remedy: "Nux Vomica",
-    potency: "30C",
-    vehicle: "Pills (Globules)",
-    dosage: "4 pills HS",
-  },
-];

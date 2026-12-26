@@ -71,10 +71,6 @@ export const updateClinicSettingsSchema = z.object({
   availableCourseDurations: z.array(z.coerce.number().int().min(1).max(365)).min(1).optional(),
 });
 
-export const createMacroSchema = z.object({
-  macro: z.string().trim().min(1, 'Dosage macro cannot be empty').max(200),
-});
-
 export const migrateLocalSchema = z.object({
   patients: z
     .array(

@@ -75,11 +75,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
   };
 
   return (
-    <div className="p-1 rounded-xl flex flex-col gap-1">
-      {/* Row 1: Remedy + Potency + Vehicle + Delete */}
-      <div className="grid grid-cols-12 gap-2 items-center">
+    <div className="grid grid-cols-[minmax(0,1fr)_5rem_6.5rem_1.75rem] sm:grid-cols-[minmax(0,1.3fr)_5rem_8.5rem_minmax(0,1.2fr)_1.75rem] gap-2 items-center">
         {/* Remedy Name Input with Autocomplete */}
-        <div className="col-span-5 relative">
+        <div className="relative min-w-0">
           <div className="flex items-center gap-1.5 px-2.5 py-2 bg-white rounded-lg shadow-2xs border border-border-subtle focus-within:ring-2 focus-within:ring-brand-primary focus-within:border-brand-primary">
             {prescription.vehicle.includes('Drops') ? (
               <Droplet className="w-4 h-4 text-brand-primary shrink-0" />
@@ -96,7 +94,8 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
               onKeyDown={handleInputKeyDown}
               onChange={handleInputChange}
               className="w-full text-xs font-bold text-content-primary bg-transparent border-0 p-0 focus:outline-none placeholder:text-content-secondary placeholder:font-normal"
-              placeholder="Medicine Name (↓ browse)"
+              placeholder="Medicine name"
+              aria-label={`Medicine ${index + 1}`}
             />
           </div>
 
@@ -130,8 +129,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
         </div>
 
         {/* Potency Dropdown */}
-        <div className="col-span-3">
+        <div>
           <select
+            aria-label={`Potency for medicine ${index + 1}`}
             value={prescription.potency}
             onChange={(e) => onUpdateField('potency', e.target.value)}
             data-opd-focusable
@@ -148,8 +148,9 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
         </div>
 
         {/* Vehicle Selector */}
-        <div className="col-span-3">
+        <div>
           <select
+            aria-label={`Form for medicine ${index + 1}`}
             value={prescription.vehicle}
             onChange={(e) => onUpdateField('vehicle', e.target.value as DispensingVehicle)}
             data-opd-focusable
@@ -165,21 +166,34 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
           </select>
         </div>
 
+        {/* Dosage */}
+        <input
+          type="text"
+          aria-label={`Dosage for medicine ${index + 1}`}
+          maxLength={250}
+          value={prescription.dosage}
+          onChange={(e) => onUpdateField('dosage', e.target.value)}
+          data-opd-focusable
+          data-prescription-index={index}
+          data-prescription-field="dosage"
+          className="order-last col-span-full sm:order-none sm:col-span-1 w-full min-w-0 px-2.5 py-2 rounded-lg bg-white shadow-2xs text-xs font-semibold text-content-primary border border-border-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary placeholder:text-content-secondary placeholder:font-normal"
+          placeholder="Dosage"
+        />
+
         {/* Remove Remedy */}
-        <div className="col-span-1 flex justify-end">
+        <div className="flex justify-end">
           <button
             type="button"
             onClick={onRemove}
             data-opd-focusable
             data-prescription-index={index}
             data-prescription-field="remove"
-            className="p-1 rounded text-content-secondary hover:bg-primary transition-colors cursor-pointer"
+            className="p-1 rounded text-content-secondary hover:text-reaction-aggravated transition-colors cursor-pointer"
             title="Remove medicine"
           >
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
-      </div>
     </div>
   );
 };

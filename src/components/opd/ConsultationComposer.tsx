@@ -1,15 +1,41 @@
 'use client';
 
 import React, { useEffect, useCallback, useState, useRef } from 'react';
-import { RotateCcw, Plus, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, Plus, CheckCircle2, Trash2 } from 'lucide-react';
 import { FeeStatus, Patient, ReactionType, PrescriptionItem } from '@/types';
 import { useSettingsContext } from '@/context/SettingsContext';
 import { playUiCue } from '@/utils/sound';
+import { isUnusedPrescription } from '@/context/ConsultationDraftsContext';
 import { useConsultationForm } from '@/hooks/useConsultationForm';
-import { REACTIONS } from '@/constants/vocab';
+import { ConfirmDialog } from '@/components/ui/modal';
+import { FEE_STATUSES, REACTIONS } from '@/constants/vocab';
+import { isDialogOpen } from '@/utils/dialog';
 import { ReactionSelector } from './ReactionSelector';
 import { PrescriptionRow } from './PrescriptionRow';
 import { CourseDurationSelector } from './CourseDurationSelector';
+
+/** Returns what still needs attention before saving, or null when complete. */
+function findProblem(input: {
+  reaction: ReactionType | null;
+  symptoms: string;
+  prescriptions: PrescriptionItem[];
+  fee: number;
+}): string | null {
+  if (!input.reaction) return "Choose the patient's reaction (keys 1–4).";
+  if (!input.symptoms.trim() && input.prescriptions.length === 0) {
+    return 'Enter observations or at least one medicine.';
+  }
+  const incomplete = input.prescriptions.find(
+    (rx) => !rx.remedy.trim() || !rx.dosage.trim()
+  );
+  if (incomplete) {
+    return incomplete.remedy.trim()
+      ? `Enter a dosage for ${incomplete.remedy.trim()}.`
+      : 'Enter a medicine name, or remove the row.';
+  }
+  if (!Number.isFinite(input.fee) || input.fee < 0) return 'Enter a valid fee.';
+  return null;
+}
 
 interface ConsultationComposerProps {
   patient: Patient;
@@ -17,7 +43,6 @@ interface ConsultationComposerProps {
     reaction: ReactionType;
     symptoms: string;
     prescriptions: PrescriptionItem[];
-    doctorNotes: string;
     durationDays: number;
     fee: number;
     feeStatus: FeeStatus;
@@ -32,10 +57,13 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   const { clinicConfig, audioChimeEnabled, singleKeyShortcutsEnabled } = useSettingsContext();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [isJustSaved, setIsJustSaved] = useState(false);
   const inFlightRef = useRef(false);
-  const pendingIdemKeyRef = useRef<string | null>(null);
 
   const {
+    openVisit,
+    isFirstVisit,
+    hasContent,
     reaction,
     setReaction,
     symptoms,
@@ -43,45 +71,83 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     durationDays,
     setDurationDays,
     prescriptions,
-    doctorNotes,
-    setDoctorNotes,
     fee,
     setFee,
     feeStatus,
+    setFeeStatus,
     activeRemedySearchIndex,
     setActiveRemedySearchIndex,
     handleRepeatLastRx,
     handleAddRemedy,
     handleRemoveRemedy,
     handleUpdateRemedy,
+    resetForm,
+    getIdempotencyKey,
   } = useConsultationForm({ patient });
+
+  // Say so when the form opens with earlier unsaved work already in it.
+  const [isRestored, setIsRestored] = useState(hasContent);
+  const [isDiscardOpen, setIsDiscardOpen] = useState(false);
+
+  const handleDiscard = () => {
+    resetForm();
+    setSaveError(null);
+    setIsRestored(false);
+    setIsDiscardOpen(false);
+  };
+
+  // The form mounts when a patient is opened. A first visit starts at
+  // observations; a follow-up starts on the form so keys 1-4 set the reaction.
+  const sectionRef = useRef<HTMLElement>(null);
+  const symptomsRef = useRef<HTMLTextAreaElement>(null);
+  const focusOnOpenRef = useRef(isFirstVisit);
+  useEffect(() => {
+    const target = focusOnOpenRef.current ? symptomsRef.current : sectionRef.current;
+    target?.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
+    if (!isJustSaved) return;
+    const timeout = setTimeout(() => setIsJustSaved(false), 4000);
+    return () => clearTimeout(timeout);
+  }, [isJustSaved]);
 
   const handleSave = useCallback(async () => {
     if (inFlightRef.current) return;
+
+    // Rows the doctor never filled in are not part of the prescription.
+    const filledPrescriptions = prescriptions.filter((rx) => !isUnusedPrescription(rx));
+    const problem = findProblem({
+      reaction,
+      symptoms,
+      prescriptions: filledPrescriptions,
+      fee,
+    });
+    if (problem || !reaction) {
+      setIsJustSaved(false);
+      setSaveError(problem);
+      playUiCue('error', audioChimeEnabled);
+      return;
+    }
+
     inFlightRef.current = true;
     setIsSubmitting(true);
     setSaveError(null);
-
-    if (!pendingIdemKeyRef.current) {
-      pendingIdemKeyRef.current =
-        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-          ? crypto.randomUUID()
-          : `idem-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    }
 
     try {
       await onSaveConsultation({
         reaction,
         symptoms,
-        prescriptions,
-        doctorNotes,
+        prescriptions: filledPrescriptions,
         durationDays,
         fee,
         feeStatus,
-        idempotencyKey: pendingIdemKeyRef.current,
+        idempotencyKey: getIdempotencyKey(),
       });
 
-      pendingIdemKeyRef.current = null;
+      resetForm();
+      setIsRestored(false);
+      setIsJustSaved(true);
       playUiCue('save', audioChimeEnabled);
     } catch (err) {
       setSaveError(
@@ -98,10 +164,11 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     reaction,
     symptoms,
     prescriptions,
-    doctorNotes,
     durationDays,
     fee,
     feeStatus,
+    resetForm,
+    getIdempotencyKey,
   ]);
 
   const handleAddRemedyWithFocus = useCallback(() => {
@@ -142,6 +209,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   // Global & OPD Keyboard Shortcuts Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isDialogOpen()) return;
       const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       const isInputFocused =
         targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select';
@@ -194,7 +262,12 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   }, [handleSave, handleRepeatLastRx, handleAddRemedyWithFocus, setReaction, singleKeyShortcutsEnabled]);
 
   return (
-    <section className="rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-5 sm:gap-6 h-full overflow-y-auto">
+    <section
+      ref={sectionRef}
+      tabIndex={-1}
+      aria-label={`Consultation for ${patient.fullName}`}
+      className="rounded-2xl bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-5 sm:gap-6 focus:outline-none"
+    >
       {/* Top Consultation Header */}
       <div className="flex items-center justify-between gap-2 pb-1">
         <div className="flex flex-col">
@@ -202,7 +275,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
             Consultation
           </h2>
           <span className="text-sm font-bold text-brand-primary">
-            Visit {patient.totalVisits + 1}
+            Visit {openVisit ? patient.totalVisits : patient.totalVisits + 1}
           </span>
         </div>
 
@@ -218,7 +291,24 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         </button>
       </div>
 
-      {/* 1. Reaction to Previous Remedy with 1-5 Hotkeys */}
+      {isRestored && hasContent && (
+        <div
+          role="status"
+          className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold flex items-center justify-between gap-3"
+        >
+          Continuing an unfinished consultation
+          <button
+            type="button"
+            onClick={() => setIsDiscardOpen(true)}
+            data-opd-focusable
+            className="px-2 py-1 rounded-lg underline underline-offset-2 hover:bg-amber-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          >
+            Discard
+          </button>
+        </div>
+      )}
+
+      {/* 1. Reaction to Previous Remedy with 1-4 hotkeys */}
       <ReactionSelector
         currentReaction={reaction}
         onSelectReaction={setReaction}
@@ -226,12 +316,13 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
 
       {/* 2. Symptoms */}
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="complaints" className="text-md font-bold text-content-primary">
+        <label htmlFor="complaints" className="text-base font-bold text-content-primary">
           Observations
         </label>
         <textarea
           id="complaints"
-        data-opd-focusable
+          ref={symptomsRef}
+          data-opd-focusable
           rows={3}
           value={symptoms}
           onChange={(e) => setSymptoms(e.target.value)}
@@ -240,17 +331,17 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         />
       </div>
 
-      {/* 3. Prescription with Potency, Vehicle & Presets */}
+      {/* 3. Prescription: medicine, potency, form and dosage */}
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
-          <span className="font-display text-md font-bold text-content-primary flex items-center gap-1.5">
+          <span className="font-display text-base font-bold text-content-primary flex items-center gap-1.5">
             Prescriptions
           </span>
           <button
             type="button"
             onClick={handleAddRemedyWithFocus}
             data-opd-focusable
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-2xl font-bold text-brand-primary hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-2xl font-bold text-brand-primary hover:bg-brand-surface-subtle transition-colors cursor-pointer"
             title="Add Medicine Row (Alt+A)"
           >
             <Plus className="w-6 h-6" />
@@ -273,55 +364,65 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         </div>
       </div>
 
-      {/* 4. Course Duration Stepper */}
-      <CourseDurationSelector
-        durationDays={durationDays}
-        availableDurations={clinicConfig.availableCourseDurations}
-        onChangeDuration={setDurationDays}
-      />
+      {/* 4. Course duration beside the fee */}
+      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_220px] gap-x-8 gap-y-5">
+        <CourseDurationSelector
+          durationDays={durationDays}
+          availableDurations={clinicConfig.availableCourseDurations}
+          onChangeDuration={setDurationDays}
+        />
 
-      {/* 5. Doctor's Notes & Consultation Fee */}
-      <div className="grid grid-cols-12 gap-3 pt-1">
-        <div className="col-span-8 flex flex-col gap-1.5">
-          <label htmlFor="doctor-notes" className="text-md font-bold text-content-primary">
-            Doctor Notes
+        <div className="flex flex-col gap-2 pt-1">
+          <label htmlFor="fee" className="text-base font-bold text-content-primary">
+            Fee ({clinicConfig.currency})
           </label>
           <input
-            id="doctor-notes"
+            id="fee"
             data-opd-focusable
-            type="text"
-            value={doctorNotes}
-            onChange={(e) => setDoctorNotes(e.target.value)}
-            placeholder="Clinical follow-up notes..."
-            className="w-full px-3 py-2 rounded-xl bg-brand-surface-subtle text-xs font-semibold text-content-primary placeholder:text-content-secondary placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-brand-primary shadow-2xs border border-border-subtle"
+            type="number"
+            min="0"
+            value={fee}
+            onChange={(e) => setFee(Number(e.target.value))}
+            className="w-full px-3 py-2 rounded-xl bg-brand-surface-subtle text-sm font-mono font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary shadow-2xs border border-border-subtle"
           />
-        </div>
-
-        <div className="col-span-4 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <label htmlFor="fee" className="text-xs font-bold text-content-primary">
-              Fee ({clinicConfig.currency})
-            </label>
-            <span className="text-xs text-brand-primary font-bold">{feeStatus}</span>
-          </div>
-          <div className="relative flex items-center">
-            <input
-              id="fee"
-              data-opd-focusable
-              type="number"
-              value={fee}
-              onChange={(e) => setFee(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-xl bg-brand-surface-subtle text-xs font-mono font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary shadow-2xs border border-border-subtle"
-            />
+          <div
+            role="group"
+            aria-label="Fee status"
+            className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-brand-surface-subtle border border-border-subtle"
+          >
+            {FEE_STATUSES.map((status) => {
+              const isSelected = feeStatus === status.value;
+              return (
+                <button
+                  key={status.value}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setFeeStatus(status.value)}
+                  data-opd-focusable
+                  className={`py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
+                    isSelected
+                      ? status.badgeClass
+                      : 'border border-transparent text-content-secondary hover:bg-white'
+                  }`}
+                >
+                  {status.label}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* 6. Primary Action Button */}
+      {/* 5. Save */}
       <div className="pt-2 flex flex-col gap-2">
         {saveError && (
-          <div className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+          <div role="alert" className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
             {saveError}
+          </div>
+        )}
+        {isJustSaved && !saveError && (
+          <div role="status" className="px-3 py-2 rounded-xl bg-reaction-improved-container text-reaction-improved text-xs font-semibold">
+            Consultation saved for {patient.fullName}.
           </div>
         )}
         <button
@@ -329,13 +430,24 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           disabled={isSubmitting}
           onClick={() => void handleSave()}
           data-opd-focusable
-          className="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-white shadow-md flex items-center justify-center gap-2 text-md font-bold transition-all active:scale-98 cursor-pointer"
+          className="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 disabled:cursor-not-allowed text-white shadow-md flex items-center justify-center gap-2 text-base font-bold transition-all active:scale-98 cursor-pointer"
           title="Save & Proceed to Next Patient (Ctrl + Enter)"
         >
           <span>{isSubmitting ? 'Saving...' : 'Save'}</span>
           <CheckCircle2 className="w-5 h-5 text-white" />
         </button>
       </div>
+
+      <ConfirmDialog
+        isOpen={isDiscardOpen}
+        onClose={() => setIsDiscardOpen(false)}
+        onConfirm={handleDiscard}
+        icon={Trash2}
+        title="Discard this consultation?"
+        subtitle={patient.fullName}
+        message="Everything entered here and not saved will be cleared. Saved visits are not affected."
+        confirmLabel="Discard"
+      />
     </section>
   );
 };
