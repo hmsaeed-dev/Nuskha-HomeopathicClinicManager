@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
 	Search,
@@ -22,21 +21,12 @@ import {
 import { Patient } from "@/types";
 import { usePatientsContext } from "@/context/PatientsContext";
 import { useSettingsContext } from "@/context/SettingsContext";
-import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { EditPatientModal } from "@/components/patients/EditPatientModal";
 import { formatCurrency } from "@/utils/formatters";
 import { parseDisplayDateToClinicDate } from "@/lib/clinicDate";
 import { playUiCue } from "@/utils/sound";
 import { HistoryVisitCard } from "@/components/ui/clinical";
-import {
-  enterTransition,
-  exitTransition,
-  fadeAnimate,
-  fadeInitial,
-  scaleAnimate,
-  scaleExit,
-  scaleInitial,
-} from "@/lib/motion";
+import { ConfirmDialog } from "@/components/ui/modal";
 
 interface PatientsViewProps {
 	patients: Patient[];
@@ -66,8 +56,23 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 	} | null>(null);
 	const [deleteError, setDeleteError] = useState<string | null>(null);
 	const [deleteTarget, setDeleteTarget] = useState<Patient | null>(null);
-	const shouldReduceMotion = useReducedMotion() ?? false;
-	useBodyScrollLock(isDeleteConfirmOpen);
+	const [isDeleting, setIsDeleting] = useState(false);
+
+	const handleConfirmDelete = async () => {
+		if (!deleteTarget || isDeleting) return;
+		setDeleteError(null);
+		setIsDeleting(true);
+		try {
+			await deletePatient(deleteTarget.id);
+			setIsDeleteConfirmOpen(false);
+		} catch (err) {
+			setDeleteError(
+				err instanceof Error ? err.message : "Failed to delete patient.",
+			);
+		} finally {
+			setIsDeleting(false);
+		}
+	};
 
 	// Compute stats and filtered patient list
 	const filteredPatients = useMemo(() => {
@@ -665,117 +670,22 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 				onSave={(updated) => updatePatient(updated)}
 			/>
 
-			{/* Delete Confirmation Dialog */}
-			<AnimatePresence onExitComplete={() => setDeleteTarget(null)}>
-				{isDeleteConfirmOpen && deleteTarget && (
-					<motion.div
-						key="delete-backdrop"
-						role="presentation"
-						className="fixed inset-0 z-50 flex max-h-dvh items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-xs p-4"
-						initial={fadeInitial}
-						animate={fadeAnimate}
-						exit={
-							shouldReduceMotion
-								? { opacity: 0, transition: { duration: 0 } }
-								: { opacity: 0, transition: exitTransition }
-						}
-						transition={
-							shouldReduceMotion
-								? { duration: 0 }
-								: enterTransition
-						}
-						onMouseDown={(event) => {
-							if (event.target === event.currentTarget) {
-								setIsDeleteConfirmOpen(false);
-							}
-						}}
-					>
-						<motion.div
-							key="delete-surface"
-							role="dialog"
-							aria-modal="true"
-							aria-labelledby="delete-patient-title"
-							className="w-full max-w-sm my-auto bg-white rounded-2xl p-5 shadow-2xl border border-border-subtle flex flex-col gap-4"
-							initial={
-								shouldReduceMotion ? fadeInitial : scaleInitial
-							}
-							animate={
-								shouldReduceMotion ? fadeAnimate : scaleAnimate
-							}
-							exit={
-								shouldReduceMotion
-									? {
-											opacity: 0,
-											transition: { duration: 0 },
-										}
-									: scaleExit
-							}
-							transition={
-								shouldReduceMotion
-									? { duration: 0 }
-									: enterTransition
-							}
-							onMouseDown={(event) => event.stopPropagation()}
-						>
-							<div className="flex items-center gap-3">
-								<div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-bold">
-									<Trash2 className="w-5 h-5" />
-								</div>
-								<div className="flex flex-col">
-									<h3 id="delete-patient-title" className="font-display text-sm font-bold text-content-primary">
-										Are you sure to delete this patient record?
-									</h3>
-									<p className="text-xs text-content-secondary font-medium">
-										{deleteTarget.fullName} (
-										{deleteTarget.mrn})
-									</p>
-								</div>
-							</div>
-							<p className="text-xs text-content-secondary leading-relaxed">
-								This will permanently delete the patient record
-								and consultation history.
-							</p>
-							{deleteError && (
-								<div role="alert" className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-									{deleteError}
-								</div>
-							)}
-							<div className="flex items-center justify-end gap-2 pt-2 border-t border-border-subtle">
-								<button
-									type="button"
-									onClick={() =>
-										setIsDeleteConfirmOpen(false)
-									}
-									className="px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-brand-surface-subtle text-content-secondary hover:text-content-primary text-xs font-bold transition-all cursor-pointer"
-								>
-									Cancel
-								</button>
-								<button
-									type="button"
-									onClick={async () => {
-										setDeleteError(null);
-										try {
-											await deletePatient(
-												deleteTarget.id,
-											);
-											setIsDeleteConfirmOpen(false);
-										} catch (err) {
-											setDeleteError(
-												err instanceof Error
-													? err.message
-													: "Failed to delete patient.",
-											);
-										}
-									}}
-									className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs active:scale-98 transition-all cursor-pointer"
-								>
-									Confirm Delete
-								</button>
-							</div>
-						</motion.div>
-					</motion.div>
-				)}
-			</AnimatePresence>
+			<ConfirmDialog
+				isOpen={isDeleteConfirmOpen}
+				onClose={() => setIsDeleteConfirmOpen(false)}
+				onConfirm={() => void handleConfirmDelete()}
+				icon={Trash2}
+				title="Delete this patient?"
+				subtitle={
+					deleteTarget
+						? `${deleteTarget.fullName} · ${deleteTarget.mrn}`
+						: undefined
+				}
+				message="The patient and their consultation history will no longer appear anywhere in Nuskha."
+				confirmLabel={isDeleting ? "Deleting..." : "Delete Patient"}
+				isBusy={isDeleting}
+				error={deleteError}
+			/>
 		</div>
 	);
 };

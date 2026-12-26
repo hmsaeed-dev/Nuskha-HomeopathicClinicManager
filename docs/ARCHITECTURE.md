@@ -27,12 +27,11 @@ mindmap
           patients/[id]/settle-dues/route.ts (settle patient balance)
           visits/route.ts (list visits by date range)
           settings/route.ts (read, update, reset clinic settings)
-          settings/macros/route.ts (manage dosage macros)
           migrate-local/route.ts (import browser-stored legacy data)
           health/route.ts (server and database readiness check)
       components/ (reusable UI, grouped by feature)
         layout/ (AppShell.tsx: providers, header, global drawers/modals; Header.tsx)
-        patients/ (search rail, new-patient drawer, edit modal, form options)
+        patients/ (search and registration bar, new-patient and edit popups, shared form fields)
         history/ (HistoryTimelineRail.tsx and OpdHistoryVisitCard.tsx)
         opd/ (consultation composer, prescription row, reaction and duration selectors)
         archive/ (PatientsView.tsx: patient archive display and actions)
@@ -40,9 +39,10 @@ mindmap
         settings/ (SettingsModal.tsx)
         ui/ (shared loader and clinical UI primitives)
           clinical/ (visit card, reaction badge, remedy pill, visit actions menu, exports)
+          modal/ (popup shell, fields, buttons and confirm dialog used by every popup)
       context/ (shared client state and feature operations)
         PatientsContext.tsx (patient selection, list, registration, consultation operations)
-        SettingsContext.tsx (clinic settings, dosage macros, device preferences)
+        SettingsContext.tsx (clinic settings, device preferences)
       hooks/ (stateful reusable client behavior)
         usePatients.ts (fetching, saving, optimistic state, search and refresh)
         useConsultationForm.ts (consultation/prescription form state)
@@ -52,7 +52,7 @@ mindmap
         usePresence.ts (mounted/exiting state for transitions)
       services/ (server-side business/data operations)
         patient.service.ts (patient, visit, prescription, fee SQL operations)
-        settings.service.ts (clinic settings and dosage macro SQL operations)
+        settings.service.ts (clinic settings SQL operations)
         migrate.service.ts (transactional local-data import)
       db/ (MS SQL Server access and schema lifecycle)
         pool.ts (shared SQL Server connection pool)
@@ -68,7 +68,7 @@ mindmap
         migrateLocalClient.ts (one-time browser-storage migration client)
         motion.ts (shared motion configuration)
       config/clinic.config.ts (default clinic configuration)
-      constants/ (clinical vocabulary, demographics, fixed labels/macros)
+      constants/ (clinical vocabulary, demographics, standard dosages, fixed labels)
       data/ (sample/mock patients and data for development/design)
       types/index.ts (shared TypeScript domain types)
       utils/ (demographic helpers, formatting, printing, sound)
@@ -147,7 +147,7 @@ flowchart TB
 
   subgraph Domain["4. Business and persistence services"]
     patientService["src/services/patient.service.ts<br/>patient, visit, prescription, fee rules"]
-    settingsService["src/services/settings.service.ts<br/>clinic settings and dosage macros"]
+    settingsService["src/services/settings.service.ts<br/>clinic settings"]
     migrationService["src/services/migrate.service.ts<br/>legacy data import transaction"]
     pool["src/db/pool.ts<br/>shared mssql connection pool"]
   end
