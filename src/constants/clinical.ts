@@ -44,8 +44,17 @@ export const DISPENSING_VEHICLES: readonly DispensingVehicle[] =
 export const COMMON_POTENCIES: readonly string[] = POTENCIES;
 
 /**
- * Quick Dosage Macros for rapid keyboard-driven prescription
+ * Starting dosage for a new medicine row, by dispensing form. Always editable;
+ * mother tincture has no standard, so the doctor states it.
  */
+export const DEFAULT_DOSAGES: Record<DispensingVehicle, string> = {
+  "Drops (Water)": "3 drops BD in water",
+  "Pills (Globules)": "4 pills TDS",
+  "Powder (Packets)": "1 powder HS",
+  "Mother Tincture": "",
+};
+
+/** Dosage phrases written to a new database by `npm run db:seed`. */
 export const DOSAGE_MACROS: readonly string[] = [
   "3 drops BD in water",
   "4 pills TDS",

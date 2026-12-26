@@ -115,16 +115,15 @@ export const HistoryVisitCard: React.FC<HistoryVisitCardProps> = ({
         </div>
       )}
 
-      {/* 4. Footer: Doctor Notes / Follow-up & (in full mode) Fee Accounting */}
+      {/* 4. Footer: notes on older visits & (in full mode) Fee Accounting */}
       {(!compact || Boolean(visit.doctorNotes)) && (
         <footer className={`flex items-center justify-between gap-3 text-xs ${compact ? "pt-2" : "pt-2.5"} border-t border-border-subtle/60`}>
-          {/* Doctor's Notes / Follow-up */}
-          <div className={`flex items-center gap-1.5 truncate ${compact ? "max-w-full" : "max-w-[65%]"} label-caption`}>
-            <Clock className="w-3.5 h-3.5 text-content-secondary shrink-0" />
-            <span className="truncate">
-              {visit.doctorNotes || "Follow-up consultation logged."}
-            </span>
-          </div>
+          {visit.doctorNotes && (
+            <div className={`flex items-center gap-1.5 truncate ${compact ? "max-w-full" : "max-w-[65%]"} label-caption`}>
+              <Clock className="w-3.5 h-3.5 text-content-secondary shrink-0" />
+              <span className="truncate">{visit.doctorNotes}</span>
+            </div>
+          )}
 
           {/* Fee & Payment Status (shown in full archive view) */}
           {!compact && (

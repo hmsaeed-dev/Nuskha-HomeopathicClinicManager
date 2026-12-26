@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
-import { AlertTriangle, RefreshCw, UserPlus } from 'lucide-react';
-import { PatientSearchRail } from '@/components/patients/PatientSearchRail';
+import { AlertTriangle, RefreshCw, Stethoscope } from 'lucide-react';
+import { PatientSearchBar } from '@/components/patients/PatientSearchBar';
 import { HistoryTimelineRail } from '@/components/history/HistoryTimelineRail';
 import { ConsultationComposer } from '@/components/opd/ConsultationComposer';
 import { usePatientsContext } from '@/context/PatientsContext';
@@ -15,17 +15,17 @@ export default function OpdPage() {
   useOpdKeyboardNavigation({ searchInputRef });
 
   const {
+    patients,
     selectedPatient,
-    selectedPatientId,
     setSelectedPatientId,
     searchQuery,
     setSearchQuery,
-    filteredPatients,
     saveConsultation,
     isLoading,
     error,
     refreshPatients,
-    setIsNewPatientOpen,
+    openNewPatient,
+    setFocusedVisitId,
   } = usePatientsContext();
 
   // Focus search input on Alt+S or '/' when on OPD page
@@ -49,6 +49,12 @@ export default function OpdPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // With nobody selected, the doctor can start typing straight away
+  const isWaitingForPatient = !isLoading && !error && !selectedPatient;
+  useEffect(() => {
+    if (isWaitingForPatient && !isDialogOpen()) searchInputRef.current?.focus();
+  }, [isWaitingForPatient]);
 
   // Wrap save consultation to refocus search only after successful database save
   const handleSaveConsultation = async (
@@ -90,65 +96,47 @@ export default function OpdPage() {
     );
   }
 
-  if (!selectedPatient) {
-    return (
-      <main className="flex-1 p-6 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-2xl p-6 shadow-sm border border-border-subtle flex flex-col gap-3 text-center">
-          <h2 className="font-display text-lg font-bold text-content-primary">
-            No Patient Records Found
-          </h2>
-          <p className="text-xs text-content-secondary">
-            Register a walk-in patient to begin today&#39;s OPD session.
-          </p>
-          <button
-            type="button"
-            onClick={() => setIsNewPatientOpen(true)}
-            className="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold cursor-pointer transition-colors"
-          >
-            <UserPlus className="w-4 h-4" />
-            Register First Patient (F2)
-          </button>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="content-reveal flex-1 p-4 sm:p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-      {/* Pane 1 (Left 3 cols): Find Patient */}
-      <div
-        className="lg:col-span-3 h-full"
-        data-opd-column="patients"
-      >
-        <PatientSearchRail
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          filteredPatients={filteredPatients}
-          selectedPatientId={selectedPatientId}
-          onSelectPatient={(patient) => setSelectedPatientId(patient.id)}
-          searchInputRef={searchInputRef}
-        />
-      </div>
+    <main className="content-reveal flex-1 p-4 sm:p-5 lg:p-6 flex flex-col gap-5">
+      <PatientSearchBar
+        patients={patients}
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        onSelectPatient={(patient) => {
+          setSelectedPatientId(patient.id);
+          setFocusedVisitId(null);
+          setSearchQuery('');
+        }}
+        onRegisterNew={() => openNewPatient(searchQuery)}
+        inputRef={searchInputRef}
+      />
 
-      {/* Pane 2 (Center 4 cols): Patient Banner, Sparkline & Historical Timeline */}
-      <div
-        className="lg:col-span-4 h-full"
-        data-opd-column="history"
-      >
-        <HistoryTimelineRail patient={selectedPatient} />
-      </div>
-
-      {/* Pane 3 (Right 5 cols): Consultation Composer & Prescription Builder */}
-      <div
-        className="lg:col-span-5 h-full"
-        data-opd-column="editor"
-      >
-        <ConsultationComposer
-          key={selectedPatient.id}
-          patient={selectedPatient}
-          onSaveConsultation={handleSaveConsultation}
-        />
-      </div>
+      {selectedPatient ? (
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(290px,1fr)_minmax(0,2fr)] gap-5 lg:gap-6 items-start">
+          <div data-opd-column="history" className="min-w-0">
+            <HistoryTimelineRail patient={selectedPatient} />
+          </div>
+          <div data-opd-column="editor" className="min-w-0">
+            <ConsultationComposer
+              key={selectedPatient.id}
+              patient={selectedPatient}
+              onSaveConsultation={handleSaveConsultation}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="flex-1 min-h-72 flex flex-col items-center justify-center gap-3 text-center">
+          <span className="w-14 h-14 rounded-full bg-brand-primary-container text-brand-primary-dark flex items-center justify-center">
+            <Stethoscope className="w-7 h-7" />
+          </span>
+          <h1 className="font-display text-xl font-bold text-content-primary">
+            Who are you seeing?
+          </h1>
+          <p className="text-sm text-content-secondary">
+            Type a name above to open their record or register them.
+          </p>
+        </div>
+      )}
     </main>
   );
 }

@@ -8,7 +8,8 @@ import { UserPlus, FileSpreadsheet, LayoutDashboard, Clock, Users, Keyboard } fr
 import { useSettingsContext } from '@/context/SettingsContext';
 
 interface HeaderProps {
-  onOpenNewPatient: () => void;
+  /** Left out on OPD, where the search bar has its own New Patient button. */
+  onOpenNewPatient?: () => void;
   todayCount: number;
 }
 
@@ -39,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
 								priority
 							/>
 						</div>
-						<div className="flex flex-col">
+						<div className="hidden sm:flex flex-col">
 							<div className="flex items-center gap-2">
 								<span className="font-display text-xl font-bold text-content-primary leading-none tracking-tight">
 									{clinicConfig.name}
@@ -67,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
 						}`}
 					>
 						<LayoutDashboard className="w-4 h-4" />
-						<span>OPD</span>
+						<span className="hidden sm:inline">OPD</span>
 					</Link>
 
 					<Link
@@ -80,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
 						}`}
 					>
 						<FileSpreadsheet className="w-4 h-4" />
-						<span>Analytics</span>
+						<span className="hidden sm:inline">Analytics</span>
 					</Link>
 
 					<Link
@@ -93,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({
 						}`}
 					>
 						<Users className="w-4 h-4" />
-						<span>Patients</span>
+						<span className="hidden sm:inline">Patients</span>
 					</Link>
 				</nav>
 
@@ -116,6 +117,7 @@ export const Header: React.FC<HeaderProps> = ({
 					</div>
 
 					{/* New Patient Registration Trigger (F2) */}
+					{onOpenNewPatient && (
 					<button
 						onClick={onOpenNewPatient}
 						className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold shadow-sm hover:bg-brand-primary-hover active:scale-[0.98] transition-all duration-150 cursor-pointer"
@@ -123,6 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
 					>
 						<UserPlus className="w-4 h-4" />
 					</button>
+					)}
 				</div>
 			</div>
 		</header>

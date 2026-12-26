@@ -1,18 +1,26 @@
 import { useState, useCallback } from 'react';
 import { FeeStatus, Patient, ReactionType, PrescriptionItem, DispensingVehicle } from '@/types';
+import { DEFAULT_DOSAGES } from '@/constants/clinical';
 import { useSettingsContext } from '@/context/SettingsContext';
 
 interface UseConsultationFormProps {
   patient: Patient;
 }
 
+const DEFAULT_VEHICLE: DispensingVehicle = 'Drops (Water)';
+
 const blankPrescription = (id: string): PrescriptionItem => ({
   id,
   remedy: '',
   potency: '30C',
-  vehicle: 'Drops (Water)' as DispensingVehicle,
-  dosage: '',
+  vehicle: DEFAULT_VEHICLE,
+  dosage: DEFAULT_DOSAGES[DEFAULT_VEHICLE],
 });
+
+/** True for a row the doctor added but never used. */
+export const isUnusedPrescription = (rx: PrescriptionItem): boolean =>
+  !rx.remedy.trim() &&
+  (!rx.dosage.trim() || rx.dosage === DEFAULT_DOSAGES[rx.vehicle]);
 
 export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const { clinicConfig } = useSettingsContext();
@@ -29,7 +37,6 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const [prescriptions, setPrescriptions] = useState<PrescriptionItem[]>(() => [
     blankPrescription('rx-first'),
   ]);
-  const [doctorNotes, setDoctorNotes] = useState<string>('');
   const [feeOverride, setFeeOverride] = useState<number | null>(null);
   const durationDays = durationOverride ?? clinicConfig.defaultCourseDays;
   const fee = feeOverride ?? openVisit?.fee ?? clinicConfig.defaultConsultationFee;
@@ -81,7 +88,15 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const handleUpdateRemedy = useCallback(
     (index: number, field: keyof PrescriptionItem, value: string | boolean) => {
       setPrescriptions((prev) =>
-        prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+        prev.map((item, i) => {
+          if (i !== index) return item;
+          const next = { ...item, [field]: value };
+          // Switching form swaps the standard dosage, never one the doctor wrote.
+          if (field === 'vehicle' && item.dosage === DEFAULT_DOSAGES[item.vehicle]) {
+            next.dosage = DEFAULT_DOSAGES[next.vehicle];
+          }
+          return next;
+        })
       );
     },
     []
@@ -93,7 +108,6 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     setSymptoms('');
     setDurationOverride(null);
     setPrescriptions([blankPrescription(`rx-${Date.now()}`)]);
-    setDoctorNotes('');
     setFeeOverride(null);
     setPaymentChoice('Paid');
     setActiveRemedySearchIndex(null);
@@ -101,6 +115,7 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
 
   return {
     openVisit,
+    isFirstVisit,
     reaction,
     setReaction,
     symptoms,
@@ -109,8 +124,6 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     setDurationDays,
     prescriptions,
     setPrescriptions,
-    doctorNotes,
-    setDoctorNotes,
     fee,
     setFee,
     feeStatus,

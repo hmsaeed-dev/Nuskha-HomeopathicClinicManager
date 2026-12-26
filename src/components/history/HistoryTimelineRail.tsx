@@ -76,7 +76,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   };
 
   return (
-    <section className="rounded-2x p-5 shadow-xs flex flex-col gap-5 h-full overflow-hidden">
+    <section className="flex flex-col gap-5">
       {/* Patient Identity Banner (Unified Brand Hero Dark Green) */}
       <div
         className="rounded-2xl bg-brand-primary-dark text-white p-5 shadow-sm flex flex-col gap-4 shrink-0 transition-colors duration-200"
@@ -141,7 +141,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
       )}
 
       {/* History Feed */}
-      <div className="flex flex-col gap-3 flex-1 overflow-hidden">
+      <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-content-primary">
             History
@@ -156,7 +156,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           </Link>
         </div>
 
-        <div ref={historyScrollRef} className="flex-1 overflow-y-auto pr-1">
+        <div ref={historyScrollRef}>
           {patient.pastVisits.length === 0 ? (
             <div className="text-center py-12 text-xs text-content-secondary bg-brand-surface-subtle rounded-2xl p-6 shadow-2xs">
               No past visits.
