@@ -45,7 +45,7 @@ export function usePatients() {
       setTodayCount(data.todayCount);
       setSelectedPatientId((prev) => {
         if (prev && data.patients.some((p) => p.id === prev)) return prev;
-        return data.patients[0]?.id || '';
+        return '';
       });
     },
     []
@@ -55,7 +55,7 @@ export function usePatients() {
     setPatients(snapshot);
     patientsRef.current = snapshot;
     setSelectedPatientId((prev) =>
-      snapshot.some((p) => p.id === prev) ? prev : snapshot[0]?.id || ''
+      snapshot.some((p) => p.id === prev) ? prev : ''
     );
   }, []);
 
@@ -127,24 +127,11 @@ export function usePatients() {
     };
   }, [applyFetchedData]);
 
-  const selectedPatient = useMemo<Patient | null>(() => {
-    if (patients.length === 0) return null;
-    return patients.find((p) => p.id === selectedPatientId) || patients[0];
-  }, [patients, selectedPatientId]);
-
-  const filteredPatients = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) return patients;
-    return patients.filter((patient) => {
-      return (
-        patient.fullName.toLowerCase().includes(q) ||
-        patient.relativeName.toLowerCase().includes(q) ||
-        patient.phone.includes(q) ||
-        patient.mrn.toLowerCase().includes(q) ||
-        patient.locality.toLowerCase().includes(q)
-      );
-    });
-  }, [patients, searchQuery]);
+  // No fallback: OPD stays empty until the doctor chooses a patient.
+  const selectedPatient = useMemo<Patient | null>(
+    () => patients.find((p) => p.id === selectedPatientId) ?? null,
+    [patients, selectedPatientId]
+  );
 
   const registerPatient = useCallback(
     async (
@@ -197,7 +184,6 @@ export function usePatients() {
       reaction: ReactionType;
       symptoms: string;
       prescriptions: PrescriptionItem[];
-      doctorNotes: string;
       durationDays?: number;
       fee: number;
       feeStatus: 'Paid' | 'Free' | 'Due';
@@ -225,7 +211,6 @@ export function usePatients() {
             reaction: data.reaction,
             symptoms: data.symptoms,
             prescriptions: data.prescriptions,
-            doctorNotes: data.doctorNotes,
             durationDays: data.durationDays ?? clinicConfig.defaultCourseDays,
             fee: data.fee,
             feeStatus: data.feeStatus,
@@ -356,7 +341,7 @@ export function usePatients() {
         setPatients((prev) => {
           const remaining = prev.filter((p) => p.id !== patientId);
           if (selectedPatientId === patientId) {
-            setSelectedPatientId(remaining[0]?.id || '');
+            setSelectedPatientId('');
           }
           return remaining;
         });
@@ -380,7 +365,6 @@ export function usePatients() {
     setSelectedPatientId,
     searchQuery,
     setSearchQuery,
-    filteredPatients,
     todayCount,
     isLoading,
     isSaving,

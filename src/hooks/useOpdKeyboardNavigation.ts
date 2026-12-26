@@ -101,19 +101,6 @@ export function useOpdKeyboardNavigation({
       if (column) activeColumnRef.current = column;
       if (target?.isConnected) rememberedFocusRef.current[column] = target;
 
-      if (
-        column === "patients" &&
-        target === searchInputRef.current &&
-        event.key === "ArrowDown"
-      ) {
-        event.preventDefault();
-        const patientCards = getFocusableElements("patients").filter((element) =>
-          element.hasAttribute("data-patient-id")
-        );
-        focusElement(patientCards[0] ?? null);
-        return;
-      }
-
       if (isEditingTarget(event.target)) return;
 
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -135,12 +122,7 @@ export function useOpdKeyboardNavigation({
 
       if (event.key === "ArrowUp" || event.key === "ArrowDown") {
         let focusable = getFocusableElements(column);
-        if (column === "patients") {
-          const cards = focusable.filter((element) =>
-            element.hasAttribute("data-patient-id")
-          );
-          if (cards.length > 0) focusable = cards;
-        } else if (column === "history") {
+        if (column === "history") {
           const cards = focusable.filter((element) =>
             element.hasAttribute("data-visit-id")
           );

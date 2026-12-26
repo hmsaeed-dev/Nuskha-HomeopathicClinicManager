@@ -86,7 +86,6 @@ interface SeverityHistoryRow {
  * with having no course duration and no prescriptions.
  */
 const REGISTRATION_SYMPTOMS = 'Walk-in registration';
-const REGISTRATION_NOTES = 'Initial registration & OPD check-in';
 
 function toIsoDateOnly(date: Date): string {
   return date.toISOString().slice(0, 10);
@@ -511,17 +510,16 @@ export async function createPatient(input: {
         .input('tokenNo', sql.Int, tokenNo)
         .input('reaction', sql.NVarChar(30), 'First Visit')
         .input('symptoms', sql.NVarChar(sql.MAX), REGISTRATION_SYMPTOMS)
-        .input('doctorNotes', sql.NVarChar(sql.MAX), REGISTRATION_NOTES)
         .input('fee', sql.Decimal(10, 2), input.initialFee)
         .input('feeStatus', sql.NVarChar(10), feeStatus)
         .query(`
           INSERT INTO dbo.visits (
             public_id, patient_id, clinic_date, visited_at, token_no,
-            reaction, symptoms, doctor_notes, fee, fee_status
+            reaction, symptoms, fee, fee_status
           )
           VALUES (
             @publicId, @patientId, @clinicDate, @visitedAt, @tokenNo,
-            @reaction, @symptoms, @doctorNotes, @fee, @feeStatus
+            @reaction, @symptoms, @fee, @feeStatus
           );
         `);
 
