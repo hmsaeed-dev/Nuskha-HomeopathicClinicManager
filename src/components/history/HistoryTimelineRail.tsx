@@ -6,30 +6,30 @@ import {
   MapPin,
   CheckCircle2,
 } from 'lucide-react';
-import { Patient, PastVisit } from '@/types';
+import { Patient } from '@/types';
 import { formatCurrency } from '@/utils/formatters';
 import { playUiCue } from '@/utils/sound';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { useSettingsContext } from '@/context/SettingsContext';
 import { PatientActions } from '@/components/patients/PatientActions';
-import { HistoryVisitCard } from '@/components/ui/clinical';
-import { OpdHistoryVisitCard } from './OpdHistoryVisitCard';
+import { VisitCard } from './VisitCard';
 
 /** Visits shown before the doctor asks for the full history. */
 const RECENT_VISITS = 3;
 
 interface HistoryTimelineRailProps {
   patient: Patient;
-  onEditVisit?: (visit: PastVisit) => void;
 }
 
 export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   patient,
-  onEditVisit,
 }) => {
   const { settlePatientDues, focusedVisitId, setFocusedVisitId } = usePatientsContext();
   const { audioChimeEnabled, clinicConfig } = useSettingsContext();
-  const [isShowingAll, setIsShowingAll] = useState(false);
+  // A visit opened from Analytics may be older than the recent ones.
+  const [isShowingAll, setIsShowingAll] = useState(
+    () => patient.pastVisits.findIndex((v) => v.id === focusedVisitId) >= RECENT_VISITS
+  );
   const [isSettledJustNow, setIsSettledJustNow] = useState(false);
   const [settleError, setSettleError] = useState<{ patientId: string; message: string } | null>(null);
   const historyScrollRef = useRef<HTMLDivElement>(null);
@@ -52,14 +52,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
       .reduce((sum, v) => sum + (v.fee || 0), 0);
   }, [patient.pastVisits]);
 
-  const recentVisits = useMemo(() => {
-    const recent = patient.pastVisits.slice(0, RECENT_VISITS);
-    if (focusedVisitId && !recent.some((v) => v.id === focusedVisitId)) {
-      const focused = patient.pastVisits.find((v) => v.id === focusedVisitId);
-      if (focused) return [...recent, focused];
-    }
-    return recent;
-  }, [patient.pastVisits, focusedVisitId]);
+  const visits = isShowingAll ? patient.pastVisits : patient.pastVisits.slice(0, RECENT_VISITS);
 
   // 1-Click Settle Dues handler
   const handleSettleDues = async () => {
@@ -152,18 +145,14 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           <h2 className="font-display text-base font-bold text-content-primary">
             History
           </h2>
-          {patient.pastVisits.length > 0 && (
+          {patient.pastVisits.length > RECENT_VISITS && (
             <button
               type="button"
               onClick={() => setIsShowingAll((showing) => !showing)}
               aria-expanded={isShowingAll}
               className="text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
-              {isShowingAll
-                ? 'Show less'
-                : patient.pastVisits.length > RECENT_VISITS
-                  ? `Show all ${patient.pastVisits.length} visits`
-                  : 'Show details'}
+              {isShowingAll ? 'Show recent' : `Show all ${patient.pastVisits.length} visits`}
             </button>
           )}
         </div>
@@ -178,29 +167,18 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             </div>
           ) : (
             <div className="flex flex-col gap-2.5 my-1">
-              {isShowingAll
-                ? patient.pastVisits.map((visit, index) => (
-                    <HistoryVisitCard
-                      key={visit.id}
-                      visit={visit}
-                      consultationNumber={patient.pastVisits.length - index}
-                      isLatest={index === 0}
-                      isFocused={visit.id === focusedVisitId}
-                      onEdit={onEditVisit}
-                      currency={clinicConfig.currency}
-                      patientName={patient.fullName}
-                    />
-                  ))
-                : recentVisits.map((visit, index) => (
-                    <OpdHistoryVisitCard
-                      key={visit.id}
-                      visit={visit}
-                      isLatest={index === 0}
-                      isFocused={visit.id === focusedVisitId}
-                      onEdit={onEditVisit}
-                      patientName={patient.fullName}
-                    />
-                  ))}
+              {visits.map((visit, index) => (
+                <VisitCard
+                  key={visit.id}
+                  visit={visit}
+                  visitNumber={patient.pastVisits.length - index}
+                  currency={clinicConfig.currency}
+                  patientName={patient.fullName}
+                  isFocused={visit.id === focusedVisitId}
+                  isLatest={index === 0}
+                  defaultExpanded={visit.id === focusedVisitId}
+                />
+              ))}
             </div>
           )}
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { OpdHistoryVisitCard } from '@/components/history/OpdHistoryVisitCard';
+import { VisitCard } from '@/components/history/VisitCard';
 import type { PastVisit } from '@/types';
 
 const visit: PastVisit = {
@@ -39,8 +39,9 @@ const visit: PastVisit = {
 export default function ReviewHistoryCardPage() {
   return (
     <main className="min-h-screen bg-brand-surface p-6">
-      <div className="w-full max-w-110">
-        <OpdHistoryVisitCard visit={visit} patientName="Saeedullah Khan" isLatest />
+      <div className="w-full max-w-110 flex flex-col gap-4">
+        <VisitCard visit={visit} visitNumber={4} currency="Rs." patientName="Saeedullah Khan" isLatest />
+        <VisitCard visit={visit} visitNumber={4} currency="Rs." patientName="Saeedullah Khan" defaultExpanded />
       </div>
     </main>
   );
