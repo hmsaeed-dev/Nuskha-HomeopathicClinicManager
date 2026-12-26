@@ -87,6 +87,24 @@ The installed app stores writable state under `%APPDATA%\nuskha`:
 Because the SQL Server service cannot write into a user profile, backups are first written to
 `%PUBLIC%\Documents\NuskhaBackupStaging`, then copied into `backups/` by the desktop app.
 
+### Database updates
+
+Every time the desktop app starts, it compares the database with the migrations it ships with. If
+any are missing, it:
+
+1. saves a backup named `<database>-before-update-<time>.bak` in `backups/` (skipped for an empty
+   database),
+2. applies all missing migrations in one transaction, so a failure leaves the database unchanged,
+3. opens the workspace only once this has succeeded.
+
+If the backup or update fails, the app explains why and offers to try again. It also refuses to open
+a database that a newer version of Nuskha has already updated.
+
+When writing a migration, add a new numbered file to `src/db/migrations/`. Never edit, rename or
+delete one that has shipped, and use only statements SQL Server allows inside a transaction. In
+development (`npm run dev` and `npm run dev:desktop`), run `npm run db:migrate` yourself; it applies
+the same way but does not take a backup.
+
 ### Clinic shortcuts and menu
 
 - `Ctrl+Enter` — save consultation and refocus patient search

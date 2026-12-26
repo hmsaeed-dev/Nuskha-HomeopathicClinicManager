@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type * as SqlTypes from 'mssql';
+import { DatabaseUpdateResult, updateDatabase } from './databaseUpdate';
 
 let cachedSql: typeof SqlTypes | null = null;
 
@@ -107,7 +108,10 @@ export function loadDevEnvFile(repoRoot: string): DbConfig | null {
   return null;
 }
 
-function toSqlConfig(config: DbConfig): SqlTypes.config {
+/** Backups and updates can outlast an ordinary query on a large database. */
+const MAINTENANCE_TIMEOUT_MS = 10 * 60 * 1000;
+
+function toSqlConfig(config: DbConfig, requestTimeout = 30000): SqlTypes.config {
   return {
     server: config.DB_HOST || '127.0.0.1',
     port: Number(config.DB_PORT || 1433),
@@ -115,7 +119,7 @@ function toSqlConfig(config: DbConfig): SqlTypes.config {
     user: config.DB_USER,
     password: config.DB_PASSWORD,
     connectionTimeout: 15000,
-    requestTimeout: 30000,
+    requestTimeout,
     options: {
       encrypt: config.DB_ENCRYPT !== 'false',
       trustServerCertificate: config.DB_TRUST_CERT === 'true',
@@ -150,65 +154,27 @@ export async function testDbConnection(
   }
 }
 
-export async function runSqlMigrations(
+/**
+ * Applies any pending database updates, taking a backup first when the
+ * database already holds clinic data.
+ */
+export async function runDatabaseUpdate(
   config: DbConfig,
-  migrationsDir: string
-): Promise<{ appliedCount: number }> {
-  if (!fs.existsSync(migrationsDir)) {
-    throw new Error(`Migrations directory not found: ${migrationsDir}`);
+  options: {
+    migrationsDir: string;
+    backupDir: string;
+    onProgress?: (step: 'backup' | 'update') => void;
   }
-
+): Promise<DatabaseUpdateResult> {
   const sql = getSql();
-  const pool = new sql.ConnectionPool(toSqlConfig(config));
+  const pool = new sql.ConnectionPool(toSqlConfig(config, MAINTENANCE_TIMEOUT_MS));
   try {
     await pool.connect();
-    await pool.request().query(`
-      IF OBJECT_ID(N'dbo.schema_migrations', N'U') IS NULL
-      BEGIN
-        CREATE TABLE dbo.schema_migrations (
-          version NVARCHAR(100) NOT NULL CONSTRAINT PK_schema_migrations PRIMARY KEY,
-          applied_at DATETIMEOFFSET(0) NOT NULL CONSTRAINT DF_schema_migrations_applied_at DEFAULT SYSDATETIMEOFFSET()
-        );
-      END
-    `);
-
-    const files = fs
-      .readdirSync(migrationsDir)
-      .filter((f) => f.endsWith('.sql'))
-      .sort();
-
-    const appliedRes = await pool
-      .request()
-      .query<{ version: string }>('SELECT version FROM dbo.schema_migrations');
-    const applied = new Set(appliedRes.recordset.map((r) => r.version));
-
-    let appliedCount = 0;
-    for (const file of files) {
-      if (applied.has(file)) continue;
-      const rawSql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
-      const batches = rawSql
-        .split(/^\s*GO\s*$/gim)
-        .map((b) => b.trim())
-        .filter((b) => b.length > 0);
-
-      const tx = new sql.Transaction(pool);
-      await tx.begin();
-      try {
-        for (const batch of batches) {
-          await new sql.Request(tx).query(batch);
-        }
-        await new sql.Request(tx)
-          .input('version', sql.NVarChar(100), file)
-          .query('INSERT INTO dbo.schema_migrations (version) VALUES (@version)');
-        await tx.commit();
-        appliedCount++;
-      } catch (err) {
-        await tx.rollback().catch(() => {});
-        throw new Error(`Migration ${file} failed: ${(err as Error).message}`);
-      }
-    }
-
-    return { appliedCount };
+    return await updateDatabase(sql, pool, {
+      migrationsDir: options.migrationsDir,
+      backup: () => createDatabaseBackup(config, options.backupDir, 'before-update'),
+      onProgress: options.onProgress,
+    });
   } finally {
     await pool.close().catch(() => {});
   }
@@ -239,7 +205,8 @@ function describeBackupError(err: unknown): string {
 
 export async function createDatabaseBackup(
   config: DbConfig,
-  backupDir: string
+  backupDir: string,
+  label = ''
 ): Promise<string> {
   if (!fs.existsSync(backupDir)) {
     fs.mkdirSync(backupDir, { recursive: true });
@@ -253,12 +220,12 @@ export async function createDatabaseBackup(
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const dbName = config.DB_NAME || 'NuskhaDB';
   const safeDbName = dbName.replace(/]/g, ']]');
-  const fileName = `${dbName}-${stamp}.bak`;
+  const fileName = `${dbName}-${label ? `${label}-` : ''}${stamp}.bak`;
   const backupFile = path.join(backupDir, fileName);
   const stagingFile = path.join(stagingDir, fileName);
 
   const sql = getSql();
-  const pool = new sql.ConnectionPool(toSqlConfig(config));
+  const pool = new sql.ConnectionPool(toSqlConfig(config, MAINTENANCE_TIMEOUT_MS));
   let staged = false;
   try {
     await pool.connect();
