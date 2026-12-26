@@ -370,38 +370,145 @@ body {
   }
 }
 
-/* Single-visit print view injected by utils/printVisit.ts */
+/* The prescription slip and patient history built by utils/print.ts. No page
+   size is set, so both follow the paper chosen in the print dialog (A4 or A5). */
 #nuskha-print-root {
   display: none;
 }
+@page {
+  margin: 14mm 14mm 16mm;
+  @bottom-right {
+    font: 8pt "Segoe UI", sans-serif;
+    color: #444;
+  }
+}
 @media print {
-  body > *:not(#nuskha-print-root) {
-    visibility: hidden;
+  /* Collapsed, or the screen's length prints as blank pages. Not display: none,
+     which would replay the page's opening animation after printing. */
+  body:has(> #nuskha-print-root) > *:not(#nuskha-print-root) {
+    position: absolute !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+  }
+  html:has(#nuskha-print-root),
+  body:has(> #nuskha-print-root) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    background: #fff;
   }
   #nuskha-print-root {
     display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 24px;
     color: #000;
-    background: #fff;
-    visibility: visible;
-    font-family: Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  #nuskha-print-root .letterhead,
+  #nuskha-print-root .patient,
+  #nuskha-print-root .closing {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    break-inside: avoid;
+  }
+  #nuskha-print-root .letterhead {
+    padding-bottom: 3mm;
+    border-bottom: 1.5pt solid var(--brand-primary);
+    font-size: 9pt;
   }
   #nuskha-print-root h1 {
-    font-size: 20px;
-    margin-bottom: 12px;
+    font-size: 17pt;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brand-primary);
+  }
+  #nuskha-print-root .doctor,
+  #nuskha-print-root .aside {
+    flex-shrink: 0;
+    max-width: 45%;
+    text-align: right;
+  }
+  #nuskha-print-root .patient {
+    padding: 4mm 0;
+    border-bottom: 0.5pt solid #999;
+  }
+  #nuskha-print-root .name {
+    font-size: 13pt;
+    font-weight: 700;
   }
   #nuskha-print-root h2 {
-    font-size: 14px;
-    margin-top: 16px;
-    margin-bottom: 4px;
+    margin: 5mm 0 2mm;
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand-primary);
+    break-after: avoid;
   }
-  #nuskha-print-root footer {
-    margin-top: 32px;
-    font-size: 10px;
-    color: #555;
+  #nuskha-print-root ol {
+    padding-left: 6mm;
+    list-style: decimal;
+  }
+  #nuskha-print-root li {
+    break-inside: avoid;
+  }
+  #nuskha-print-root .medicines li {
+    padding: 2mm 0 3mm;
+  }
+  #nuskha-print-root .medicines li::marker {
+    font-weight: 700;
+  }
+  #nuskha-print-root .medicine {
+    font-size: 11.5pt;
+  }
+  #nuskha-print-root .medicine span,
+  #nuskha-print-root .visit h3 span {
+    margin-left: 2mm;
+    font-size: 9.5pt;
+    font-weight: 400;
+  }
+  /* A line to fill in by hand, tall enough to write on. */
+  #nuskha-print-root .write-in {
+    display: flex;
+    align-items: flex-end;
+    gap: 2mm;
+    height: 9mm;
+    font-size: 9pt;
+  }
+  #nuskha-print-root .write-in::after {
+    content: '';
+    flex: 1;
+    border-bottom: 0.5pt solid #777;
+  }
+  #nuskha-print-root .closing {
+    align-items: flex-end;
+    margin-top: 4mm;
+  }
+  #nuskha-print-root .signature {
+    width: 50mm;
+    margin-top: 14mm;
+    padding-top: 1mm;
+    border-top: 0.5pt solid #000;
+    font-size: 9pt;
+    text-align: center;
+  }
+  #nuskha-print-root .visit {
+    padding: 3mm 0;
+    border-top: 0.5pt solid #bbb;
+    break-inside: avoid;
+  }
+  #nuskha-print-root .visit h3 {
+    font-weight: 700;
+    break-after: avoid;
+  }
+  #nuskha-print-root .observations {
+    margin: 1mm 0;
+    white-space: pre-line;
+  }
+  #nuskha-print-root .credit {
+    margin-top: 8mm;
+    font-size: 8pt;
+    color: #444;
   }
 }

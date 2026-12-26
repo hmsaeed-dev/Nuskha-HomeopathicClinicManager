@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useEffect, useCallback, useState, useRef } from 'react';
-import { RotateCcw, Plus, CheckCircle2, Trash2 } from 'lucide-react';
-import { FeeStatus, Patient, ReactionType, PrescriptionItem } from '@/types';
+import { RotateCcw, Plus, CheckCircle2, Printer, Trash2 } from 'lucide-react';
+import { FeeStatus, PastVisit, Patient, ReactionType, PrescriptionItem } from '@/types';
 import { useSettingsContext } from '@/context/SettingsContext';
+import { printPrescription } from '@/utils/print';
 import { playUiCue } from '@/utils/sound';
 import { isUnusedPrescription } from '@/context/ConsultationDraftsContext';
 import { useConsultationForm } from '@/hooks/useConsultationForm';
@@ -40,7 +41,7 @@ interface ConsultationComposerProps {
     fee: number;
     feeStatus: FeeStatus;
     idempotencyKey?: string;
-  }) => Promise<unknown> | unknown;
+  }) => Promise<PastVisit | undefined>;
 }
 
 export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
@@ -51,7 +52,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   const { remedies, hasFailed: isRemedyListUnavailable } = useRemedies();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [isJustSaved, setIsJustSaved] = useState(false);
+  const [savedVisit, setSavedVisit] = useState<PastVisit | null>(null);
   const inFlightRef = useRef(false);
 
   const {
@@ -100,12 +101,6 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     target?.focus({ preventScroll: true });
   }, []);
 
-  useEffect(() => {
-    if (!isJustSaved) return;
-    const timeout = setTimeout(() => setIsJustSaved(false), 4000);
-    return () => clearTimeout(timeout);
-  }, [isJustSaved]);
-
   const handleSave = useCallback(async () => {
     if (inFlightRef.current) return;
 
@@ -118,7 +113,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
       fee,
     });
     if (problem || !reaction) {
-      setIsJustSaved(false);
+      setSavedVisit(null);
       setSaveError(problem);
       playUiCue('error', audioChimeEnabled);
       return;
@@ -129,7 +124,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     setSaveError(null);
 
     try {
-      await onSaveConsultation({
+      const visit = await onSaveConsultation({
         reaction,
         symptoms,
         prescriptions: filledPrescriptions,
@@ -141,7 +136,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
 
       resetForm();
       setIsRestored(false);
-      setIsJustSaved(true);
+      setSavedVisit(visit ?? null);
       playUiCue('save', audioChimeEnabled);
     } catch (err) {
       setSaveError(
@@ -420,9 +415,21 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
             {saveError}
           </div>
         )}
-        {isJustSaved && !saveError && (
-          <div role="status" className="px-3 py-2 rounded-xl bg-reaction-improved-container text-reaction-improved text-xs font-semibold">
-            Consultation saved for {patient.fullName}.
+        {/* Stays until the next consultation is started, so there is time to print. */}
+        {savedVisit && !saveError && !hasContent && (
+          <div className="px-3 py-2 rounded-xl bg-reaction-improved-container text-reaction-improved text-xs font-semibold flex items-center justify-between gap-3">
+            <span role="status">Consultation saved for {patient.fullName}.</span>
+            {savedVisit.prescriptions.length > 0 && (
+              <button
+                type="button"
+                onClick={() => printPrescription(patient, savedVisit, clinicConfig)}
+                data-opd-focusable
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white font-bold cursor-pointer transition-colors hover:bg-brand-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                Print prescription
+              </button>
+            )}
           </div>
         )}
         <button

@@ -5,9 +5,11 @@ import {
   Phone,
   MapPin,
   CheckCircle2,
+  Printer,
 } from 'lucide-react';
 import { Patient } from '@/types';
 import { formatCurrency } from '@/utils/formatters';
+import { hasPrintableHistory, printHistory } from '@/utils/print';
 import { playUiCue } from '@/utils/sound';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { useSettingsContext } from '@/context/SettingsContext';
@@ -135,11 +137,21 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-content-primary">
             History
+            {patient.pastVisits.length > 0 && (
+              <span className="ml-2 font-sans text-xs font-medium tabular-nums text-content-secondary">
+                {patient.pastVisits.length} {patient.pastVisits.length === 1 ? 'visit' : 'visits'}
+              </span>
+            )}
           </h2>
-          {patient.pastVisits.length > 0 && (
-            <span className="text-xs font-medium tabular-nums text-content-secondary">
-              {patient.pastVisits.length} {patient.pastVisits.length === 1 ? 'visit' : 'visits'}
-            </span>
+          {hasPrintableHistory(patient) && (
+            <button
+              type="button"
+              onClick={() => printHistory(patient, clinicConfig)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-brand-primary hover:bg-brand-primary-container transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              Print history
+            </button>
           )}
         </div>
 
@@ -159,7 +171,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
                   visit={visit}
                   visitNumber={patient.pastVisits.length - index}
                   currency={clinicConfig.currency}
-                  patientName={patient.fullName}
+                  patient={patient}
                   isFocused={visit.id === focusedVisitId}
                   isLatest={index === 0}
                 />

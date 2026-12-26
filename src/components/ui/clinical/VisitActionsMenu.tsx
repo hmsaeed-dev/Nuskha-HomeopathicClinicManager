@@ -5,13 +5,12 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Copy,
   MoreHorizontal,
-  Pencil,
   Printer,
 } from "lucide-react";
-import { PastVisit } from "@/types";
+import { PastVisit, Patient } from "@/types";
 import { useSettingsContext } from "@/context/SettingsContext";
 import { playUiCue } from "@/utils/sound";
-import { copyVisitPrescription, printVisit } from "@/utils/printVisit";
+import { copyVisitPrescription, printPrescription } from "@/utils/print";
 import {
   enterTransition,
   fadeAnimate,
@@ -23,15 +22,13 @@ import {
 
 interface VisitActionsMenuProps {
   visit: PastVisit;
-  onEdit?: (visit: PastVisit) => void;
-  patientName?: string;
+  patient: Patient;
 }
 
 interface Action {
   id: string;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
-  disabled?: boolean;
   run: () => void;
 }
 
@@ -41,8 +38,7 @@ interface Action {
  */
 export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
   visit,
-  onEdit,
-  patientName,
+  patient,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,10 +49,10 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    const firstEnabledItem = containerRef.current?.querySelector<HTMLButtonElement>(
-      '[role="menuitem"]:not(:disabled)'
+    const firstItem = containerRef.current?.querySelector<HTMLButtonElement>(
+      '[role="menuitem"]'
     );
-    firstEnabledItem?.focus();
+    firstItem?.focus();
 
     const handlePointer = (event: MouseEvent) => {
       if (!containerRef.current?.contains(event.target as Node)) {
@@ -86,24 +82,16 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
 
   const actions: Action[] = [
     {
-      id: "edit",
-      label: "Edit consultation",
-      icon: Pencil,
-      disabled: !onEdit,
-      run: () => onEdit?.(visit),
-    },
-    {
       id: "copy",
       label: "Copy prescription",
       icon: Copy,
-      disabled: visit.prescriptions.length === 0,
       run: () => void handleCopy(),
     },
     {
       id: "print",
-      label: "Print visit",
+      label: "Print prescription",
       icon: Printer,
-      run: () => printVisit(visit, clinicConfig, patientName),
+      run: () => printPrescription(patient, visit, clinicConfig),
     },
   ];
 
@@ -163,13 +151,13 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
 							)
 								return;
 							event.preventDefault();
-							const enabledItems = Array.from(
+							const items = Array.from(
 								containerRef.current?.querySelectorAll<HTMLButtonElement>(
-									'[role="menuitem"]:not(:disabled)',
+									'[role="menuitem"]',
 								) ?? [],
 							);
-							if (enabledItems.length === 0) return;
-							const currentIndex = enabledItems.indexOf(
+							if (items.length === 0) return;
+							const currentIndex = items.indexOf(
 								document.activeElement as HTMLButtonElement,
 							);
 							const step = event.key === "ArrowDown" ? 1 : -1;
@@ -178,9 +166,9 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
 									? 0
 									: (currentIndex +
 											step +
-											enabledItems.length) %
-										enabledItems.length;
-							enabledItems[nextIndex]?.focus();
+											items.length) %
+										items.length;
+							items[nextIndex]?.focus();
 						}}
 					>
 						{actions.map((action) => {
@@ -190,12 +178,11 @@ export const VisitActionsMenu: React.FC<VisitActionsMenuProps> = ({
 									key={action.id}
 									type="button"
 									role="menuitem"
-									disabled={action.disabled}
 									onClick={() => {
 										action.run();
 										setIsOpen(false);
 									}}
-									className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-content-primary hover:bg-brand-surface hover:text-brand-primary transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+									className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-content-primary hover:bg-brand-surface hover:text-brand-primary transition-colors cursor-pointer"
 								>
 									<Icon className="w-3.5 h-3.5 shrink-0" />
 									{action.label}
