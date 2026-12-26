@@ -53,5 +53,9 @@ docs/
 !docs/
 docs/*
 !docs/ARCHITECTURE.md
+!docs/BOOKS.md
 !docs/folder-map.mmd
 !docs/runtime-flow.mmd
+
+# book text from third-party sources (see docs/BOOKS.md)
+/reference-data/
