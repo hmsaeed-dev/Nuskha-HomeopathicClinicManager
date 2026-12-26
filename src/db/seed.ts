@@ -2,7 +2,6 @@ import { loadLocalEnv } from './loadEnv';
 import { getPool, sql } from './pool';
 import { INITIAL_PATIENTS } from '../data/mockData';
 import { CLINIC_CONFIG } from '../config/clinic.config';
-import { DOSAGE_MACROS } from '../constants/clinical';
 import { buildVisitedAtIso, parseDisplayDateToClinicDate } from '../lib/clinicDate';
 import { REMEDY_ID_FOR_NAME } from '../services/remedy.service';
 
@@ -25,7 +24,6 @@ async function seedDatabase(): Promise<void> {
       .input('currency', sql.NVarChar(20), CLINIC_CONFIG.currency)
       .input('defaultFee', sql.Decimal(10, 2), CLINIC_CONFIG.defaultConsultationFee)
       .input('defaultDays', sql.Int, CLINIC_CONFIG.defaultCourseDays)
-      .input('sessionTimings', sql.NVarChar(150), CLINIC_CONFIG.sessionTimings)
       .input(
         'availableDurations',
         sql.NVarChar(100),
@@ -37,31 +35,17 @@ async function seedDatabase(): Promise<void> {
           INSERT INTO dbo.clinic_settings (
             id, name, doctor_name, subtitle, license_number, phone, address,
             currency, default_consultation_fee, default_course_days,
-            session_timings, available_course_durations, timezone
+            available_course_durations, timezone
           )
           VALUES (
             1, @name, @doctorName, @subtitle, @licenseNumber, @phone, @address,
             @currency, @defaultFee, @defaultDays,
-            @sessionTimings, @availableDurations, N'Asia/Karachi'
+            @availableDurations, N'Asia/Karachi'
           );
         END
       `);
 
-    // 2. Seed default dosage macros idempotently
-    for (let i = 0; i < DOSAGE_MACROS.length; i++) {
-      await new sql.Request(tx)
-        .input('macroText', sql.NVarChar(200), DOSAGE_MACROS[i])
-        .input('sortOrder', sql.Int, i)
-        .query(`
-          IF NOT EXISTS (SELECT 1 FROM dbo.dosage_macros WHERE macro_text = @macroText)
-          BEGIN
-            INSERT INTO dbo.dosage_macros (macro_text, sort_order)
-            VALUES (@macroText, @sortOrder);
-          END
-        `);
-    }
-
-    // 3. Load existing records to guarantee idempotency and collision-free tokens
+    // 2. Load existing records to guarantee idempotency and collision-free tokens
     const existingPatientsRes = await new sql.Request(tx).query<{
       id: number;
       public_id: string;
@@ -101,7 +85,7 @@ async function seedDatabase(): Promise<void> {
     let insertedPrescriptions = 0;
     let adjustedTokenCount = 0;
 
-    // 4. Insert patients, complaints, severity history, visits, and prescriptions
+    // 3. Insert patients, visits, and prescriptions
     for (const patient of INITIAL_PATIENTS) {
       const mrnMatch = /^NK-(\d+)$/i.exec(patient.mrn);
       if (mrnMatch) {
@@ -121,53 +105,21 @@ async function seedDatabase(): Promise<void> {
           .input('gender', sql.NVarChar(20), patient.gender)
           .input('phone', sql.NVarChar(30), patient.phone)
           .input('locality', sql.NVarChar(120), patient.locality)
-          .input('trackedComplaint', sql.NVarChar(200), patient.severityTrend?.complaintName ?? null)
-          .input('overallRelief', sql.NVarChar(100), patient.severityTrend?.overallRelief ?? null)
           .query<{ id: number }>(`
             INSERT INTO dbo.patients (
               public_id, mrn, full_name, relation_type, relative_name,
-              age, gender, phone, locality, tracked_complaint, overall_relief
+              age, gender, phone, locality
             )
             OUTPUT INSERTED.id
             VALUES (
               @publicId, @mrn, @fullName, @relationType, @relativeName,
-              @age, @gender, @phone, @locality, @trackedComplaint, @overallRelief
+              @age, @gender, @phone, @locality
             );
           `);
 
         dbPatientId = insertPatientRes.recordset[0].id;
         patientIdMap.set(patient.id, dbPatientId);
         insertedPatients++;
-
-        // Chief complaints
-        for (const cc of patient.chiefComplaints ?? []) {
-          await new sql.Request(tx)
-            .input('publicId', sql.NVarChar(50), cc.id)
-            .input('patientId', sql.Int, dbPatientId)
-            .input('name', sql.NVarChar(200), cc.name)
-            .input('severity', sql.NVarChar(20), cc.severity)
-            .input('trend', sql.NVarChar(20), cc.trend)
-            .input('duration', sql.NVarChar(50), cc.duration ?? null)
-            .query(`
-              INSERT INTO dbo.chief_complaints (public_id, patient_id, name, severity, trend, duration)
-              VALUES (@publicId, @patientId, @name, @severity, @trend, @duration);
-            `);
-        }
-
-        // Severity history points
-        for (const point of patient.severityTrend?.history ?? []) {
-          const recordedDate = parseDisplayDateToClinicDate(point.date);
-          await new sql.Request(tx)
-            .input('patientId', sql.Int, dbPatientId)
-            .input('complaintName', sql.NVarChar(200), patient.severityTrend?.complaintName ?? null)
-            .input('recordedAt', sql.Date, recordedDate)
-            .input('label', sql.NVarChar(30), point.label)
-            .input('score', sql.Int, point.score)
-            .query(`
-              INSERT INTO dbo.severity_history (patient_id, complaint_name, recorded_at, label, score)
-              VALUES (@patientId, @complaintName, @recordedAt, @label, @score);
-            `);
-        }
       }
 
       // Past visits + prescriptions
@@ -242,7 +194,7 @@ async function seedDatabase(): Promise<void> {
       }
     }
 
-    // 5. Sync daily_counters to highest token per clinic_date
+    // 4. Sync daily_counters to highest token per clinic_date
     for (const [clinicDate, maxToken] of maxTokenByDate.entries()) {
       await new sql.Request(tx)
         .input('clinicDate', sql.Date, clinicDate)
@@ -262,7 +214,7 @@ async function seedDatabase(): Promise<void> {
         `);
     }
 
-    // 6. Advance MRN sequence beyond highest existing MRN
+    // 5. Advance MRN sequence beyond highest existing MRN
     const nextMrnStart = maxMrnNum + 1;
     await new sql.Request(tx).query(
       `ALTER SEQUENCE dbo.seq_patient_mrn RESTART WITH ${nextMrnStart};`

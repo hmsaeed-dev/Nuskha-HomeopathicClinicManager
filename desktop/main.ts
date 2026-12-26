@@ -6,6 +6,7 @@ import {
   app,
   BrowserWindow,
   Menu,
+  Notification,
   Tray,
   dialog,
   ipcMain,
@@ -18,10 +19,19 @@ import {
   createDatabaseBackup,
   loadConfigFromJson,
   loadDevEnvFile,
+  removeAbandonedBackups,
   runDatabaseUpdate,
   saveConfigToJson,
   testDbConnection,
 } from './dbTools';
+import {
+  DAILY_BACKUPS_KEPT,
+  DAILY_LABEL,
+  loadBackupPreferences,
+  runDailyBackup,
+  saveBackupPreferences,
+} from './dailyBackup';
+import { PRODUCT } from './product';
 
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
@@ -30,6 +40,9 @@ let activePort: number | null = null;
 let activeConfig: DbConfig | null = null;
 let isQuitting = false;
 let lastSetupError: string | null = null;
+let dailyBackup: Promise<void> | null = null;
+let dailyBackupTimer: NodeJS.Timeout | null = null;
+const shownBackupWarnings = new Set<string>();
 
 const MIN_SPLASH_VISIBLE_MS = 1200;
 
@@ -61,6 +74,7 @@ function getAppDataPaths() {
     dataDir,
     configPath: path.join(dataDir, 'config.json'),
     backupDir: path.join(dataDir, 'backups'),
+    backupPreferencesPath: path.join(dataDir, 'backup-settings.json'),
     logPath: path.join(dataDir, 'server.log'),
   };
 }
@@ -327,6 +341,7 @@ function loadSplashHtml(message?: string): string {
             margin: 10px 0 0; font-size: 12px; color: #d2ebe4;
             animation: rise 500ms 260ms both;
           }
+          .maker { position: absolute; bottom: 20px; margin: 0; font-size: 12px; color: #d2ebe4; }
           @keyframes reveal {
             from { opacity: 0; transform: scale(0.86); }
             60% { opacity: 1; transform: scale(1.03); }
@@ -350,10 +365,11 @@ function loadSplashHtml(message?: string): string {
         <div class="content">
           ${logoMarkup}
           <h1>Nuskha</h1>
-          <p class="brandline">Dr. Aslam Homoeopathic Clinic</p>
+          <p class="brandline">Homoeopathic Clinic</p>
           <div class="track"></div>
           <p class="message">${escapeHtml(subtitle)}</p>
         </div>
+        <p class="maker">Made by ${PRODUCT.maker}</p>
       </body>
     </html>
   `)}`;
@@ -507,6 +523,90 @@ async function launchAppWithConfig(config: DbConfig): Promise<void> {
 
   lastSetupError = null;
   await win.loadURL(`http://127.0.0.1:${port}`);
+  startDailyBackups();
+}
+
+const BACKUP_CHECK_MS = 60 * 60 * 1000;
+
+/** Quietly: a doctor with a patient should not have to dismiss a window. */
+function warnAboutBackup(title: string, body: string): void {
+  console.error(`${title}: ${body}`);
+  const key = `${new Date().toDateString()} ${title}`;
+  if (shownBackupWarnings.has(key) || !Notification.isSupported()) return;
+  shownBackupWarnings.add(key);
+  new Notification({ title, body, icon: getIconPath() }).show();
+}
+
+function checkDailyBackup(): Promise<void> {
+  if (dailyBackup) return dailyBackup;
+  const config = activeConfig;
+  if (!config || isQuitting) return Promise.resolve();
+  const { backupDir, backupPreferencesPath } = getAppDataPaths();
+  const dbName = config.DB_NAME;
+
+  dailyBackup = (async () => {
+    try {
+      removeAbandonedBackups(dbName);
+      const { created, copyError } = await runDailyBackup({
+        dbName,
+        backupDir,
+        copyDir: loadBackupPreferences(backupPreferencesPath).copyDir,
+        createBackup: () => createDatabaseBackup(config, backupDir, DAILY_LABEL),
+      });
+      if (created) console.log(`Daily backup: ${created}`);
+      if (copyError) {
+        warnAboutBackup('Second backup copy not saved', `${copyError} Nuskha will try again.`);
+      }
+    } catch (err) {
+      warnAboutBackup(
+        "Today's backup failed",
+        `${err instanceof Error ? err.message : String(err)} Nuskha will try again.`
+      );
+    }
+  })().finally(() => {
+    dailyBackup = null;
+  });
+  return dailyBackup;
+}
+
+/** Checks when the workspace opens, then hourly for computers left on overnight. */
+function startDailyBackups(): void {
+  if (dailyBackupTimer) clearInterval(dailyBackupTimer);
+  dailyBackupTimer = setInterval(() => void checkDailyBackup(), BACKUP_CHECK_MS);
+  void checkDailyBackup();
+}
+
+async function chooseSecondBackupFolder(): Promise<void> {
+  const win = mainWindow;
+  if (!win) return;
+  const { backupPreferencesPath } = getAppDataPaths();
+  const { copyDir } = loadBackupPreferences(backupPreferencesPath);
+
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'info',
+    title: 'Second Backup Folder',
+    message: copyDir ? `Daily backups are also copied to ${copyDir}` : 'Keep a second copy of your daily backups',
+    detail: `Nuskha backs up once a day and keeps the last ${DAILY_BACKUPS_KEPT}. A copy on a USB drive or another disk protects your records if this computer fails.\n\nBackups contain patient records and are not locked with a password. Keep the drive somewhere safe.`,
+    buttons: copyDir ? ['Change Folder', 'Stop Copying', 'Cancel'] : ['Choose Folder', 'Cancel'],
+    defaultId: 0,
+    cancelId: copyDir ? 2 : 1,
+    noLink: true,
+  });
+  if (copyDir && response === 1) {
+    saveBackupPreferences(backupPreferencesPath, { copyDir: null });
+    return;
+  }
+  if (response !== 0) return;
+
+  const { canceled, filePaths } = await dialog.showOpenDialog(win, {
+    title: 'Choose a folder for the second copy',
+    properties: ['openDirectory', 'createDirectory'],
+  });
+  if (canceled || !filePaths[0]) return;
+  saveBackupPreferences(backupPreferencesPath, { copyDir: filePaths[0] });
+  // A check already running may have read the old folder.
+  await dailyBackup;
+  await checkDailyBackup();
 }
 
 async function handleBackupAction(): Promise<void> {
@@ -546,6 +646,22 @@ async function handleBackupAction(): Promise<void> {
   }
 }
 
+async function showAbout(): Promise<void> {
+  const options: Electron.MessageBoxOptions = {
+    type: 'info',
+    title: `About ${PRODUCT.name}`,
+    message: `${PRODUCT.name} ${app.getVersion()}`,
+    detail: `${PRODUCT.tagline}\nMade by ${PRODUCT.maker} · ${PRODUCT.websiteLabel}\n\n${PRODUCT.legalNotice}\n\n${PRODUCT.copyright}`,
+    buttons: ['Close', 'Visit Website'],
+    defaultId: 0,
+    cancelId: 0,
+  };
+  const { response } = mainWindow
+    ? await dialog.showMessageBox(mainWindow, options)
+    : await dialog.showMessageBox(options);
+  if (response === 1) void shell.openExternal(PRODUCT.website);
+}
+
 function buildAppMenu(): void {
   const { backupDir } = getAppDataPaths();
   const template: Electron.MenuItemConstructorOptions[] = [
@@ -557,6 +673,12 @@ function buildAppMenu(): void {
           accelerator: 'Ctrl+Shift+B',
           click: () => {
             void handleBackupAction();
+          },
+        },
+        {
+          label: '&Second Backup Folder...',
+          click: () => {
+            void chooseSecondBackupFolder();
           },
         },
         {
@@ -602,6 +724,14 @@ function buildAppMenu(): void {
         { role: 'resetZoom' },
         { role: 'zoomIn' },
         { role: 'zoomOut' },
+      ],
+    },
+    {
+      label: '&Help',
+      submenu: [
+        { label: `${PRODUCT.name} Website`, click: () => void shell.openExternal(PRODUCT.website) },
+        { type: 'separator' },
+        { label: `About ${PRODUCT.name}`, click: () => void showAbout() },
       ],
     },
   ];
@@ -732,6 +862,12 @@ async function createMainWindow(): Promise<void> {
     },
   });
 
+  // Links leave the app: open them in the user's browser, never in a new window.
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('https://')) void shell.openExternal(url);
+    return { action: 'deny' };
+  });
+
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
@@ -792,7 +928,9 @@ if (!gotLock) {
     if (isQuitting) return;
     isQuitting = true;
     event.preventDefault();
-    void stopNextServer().finally(() => {
+    // Let a backup in progress finish, but never hold up closing for long.
+    const backupDone = Promise.race([dailyBackup, sleep(20000)]);
+    void Promise.all([stopNextServer(), backupDone]).finally(() => {
       tray?.destroy();
       tray = null;
       app.exit(0);

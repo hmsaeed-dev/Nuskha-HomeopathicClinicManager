@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { BookOpen, UserPlus, FileSpreadsheet, LayoutDashboard, Clock, Keyboard } from 'lucide-react';
 import { useSettingsContext } from '@/context/SettingsContext';
+import { getClinicName } from '@/config/clinic.config';
+import { PRODUCT } from '../../../desktop/product';
 
 interface HeaderProps {
   /** Left out on OPD, where the search bar has its own New Patient button. */
@@ -27,13 +29,13 @@ export const Header: React.FC<HeaderProps> = ({
   return (
 		<header className="sticky top-0 z-30 mx-4 sm:mx-5 lg:mx-6 mt-3 rounded-2xl bg-white shadow-xs px-3 sm:px-6 py-3.5">
 			<div className="flex items-center justify-between gap-2 sm:gap-4">
-				{/* Logo & Clinic Title (SSOT Configured) */}
+				{/* The software's name is fixed; the clinic's own name sits below it. */}
 				<div className="flex items-center flex-1 justify-start min-w-0">
 					<Link href="/" className="flex items-center gap-3 group">
 						<div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
 							<Image
 								src="/logos/nuskha-logomark-full-color.svg"
-								alt={clinicConfig.name}
+								alt={PRODUCT.name}
 								width={40}
 								height={40}
 								className="w-10 h-10 object-contain"
@@ -43,11 +45,11 @@ export const Header: React.FC<HeaderProps> = ({
 						<div className="hidden sm:flex flex-col">
 							<div className="flex items-center gap-2">
 								<span className="font-display text-xl font-bold text-content-primary leading-none tracking-tight">
-									{clinicConfig.name}
+									{PRODUCT.name}
 								</span>
 							</div>
 							<span className="text-xs text-content-secondary mt-0.5">
-								{clinicConfig.subtitle}
+								{getClinicName(clinicConfig)}
 							</span>
 						</div>
 					</Link>

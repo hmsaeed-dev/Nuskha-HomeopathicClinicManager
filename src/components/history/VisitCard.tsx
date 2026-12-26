@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Droplet, Pill } from 'lucide-react';
-import type { PastVisit, PrescriptionItem, ReactionType } from '@/types';
+import type { PastVisit, Patient, PrescriptionItem, ReactionType } from '@/types';
 import { isRegistrationOnly } from '@/constants/clinical';
 import { getFeeStatusMeta, getReactionMeta } from '@/constants/vocab';
 import { REACTION_ICONS, VisitActionsMenu } from '@/components/ui/clinical';
@@ -21,7 +21,7 @@ interface VisitCardProps {
   visitNumber: number;
   /** Live currency symbol from clinic settings. */
   currency: string;
-  patientName?: string;
+  patient: Patient;
   /** Opened from another page: outlined so it is easy to spot. */
   isFocused?: boolean;
   isLatest?: boolean;
@@ -51,7 +51,7 @@ export const VisitCard: React.FC<VisitCardProps> = ({
   visit,
   visitNumber,
   currency,
-  patientName,
+  patient,
   isFocused = false,
   isLatest = false,
 }) => {
@@ -88,7 +88,9 @@ export const VisitCard: React.FC<VisitCardProps> = ({
                 .join(' · ')}
             </p>
           </div>
-          <VisitActionsMenu visit={visit} patientName={patientName} />
+          {visit.prescriptions.length > 0 && (
+            <VisitActionsMenu visit={visit} patient={patient} />
+          )}
         </header>
 
         {isRegistrationOnly(visit) ? (

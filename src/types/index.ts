@@ -6,8 +6,6 @@ export type {
   FeeStatus,
   RelationType,
   Gender,
-  Severity,
-  Trend,
   DemographicCohort,
 } from '@/constants/vocab';
 
@@ -17,8 +15,6 @@ import type {
   Gender,
   ReactionType,
   RelationType,
-  Severity,
-  Trend,
 } from '@/constants/vocab';
 
 /** A remedy from the reference list. */
@@ -62,14 +58,6 @@ export interface PastVisit {
   awaitingConsultation?: boolean;
 }
 
-export interface ChiefComplaint {
-	id: string;
-	name: string; // e.g. "Migraine", "Gastric Acidity", "Knee Pain"
-	severity: Severity;
-	trend: Trend;
-	duration?: string; // e.g. "4 yrs", "6 mos"
-}
-
 export interface Patient {
   id: string;
   mrn: string; // Lifetime Medical Record Number (e.g. NK-1492)
@@ -84,13 +72,7 @@ export interface Patient {
   /** Canonical clinic-local ISO date of the most recent visit. */
   lastVisitClinicDate?: string;
   lastVisitDate: string;
-  chiefComplaints?: ChiefComplaint[];
   pastVisits: PastVisit[];
-  severityTrend?: {
-    complaintName?: string; // Name of complaint being tracked
-    overallRelief: string; // e.g. "-70%"
-    history: Array<{ label: string; date: string; score: number }>;
-  };
 }
 
 export interface DemographicStyle {

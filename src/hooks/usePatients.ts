@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { Patient, PastVisit, ReactionType, PrescriptionItem } from '@/types';
-import { ensureLocalStorageMigrated } from '@/lib/migrateLocalClient';
 import { useSettingsContext } from '@/context/SettingsContext';
 
 async function parseJsonOrThrow<T>(res: Response): Promise<T> {
@@ -104,8 +103,7 @@ export function usePatients() {
   useEffect(() => {
     let active = true;
 
-    ensureLocalStorageMigrated()
-      .then(() => fetch('/api/patients', { cache: 'no-store' }))
+    fetch('/api/patients', { cache: 'no-store' })
       .then((res) =>
         parseJsonOrThrow<{ patients: Patient[]; todayCount: number }>(res)
       )

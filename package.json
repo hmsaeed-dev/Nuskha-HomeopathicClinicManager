@@ -1,9 +1,11 @@
 {
   "name": "nuskha",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "private": true,
-  "description": "Nuskha Homoeopathic Clinic Desktop Workspace",
-  "author": "Nuskha Clinic",
+  "description": "Nuskha — offline homoeopathic clinic software",
+  "author": "HMSaeed (https://hmsaeed.com)",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://nuskha.hmsaeed.com",
   "main": "desktop/dist/main.js",
   "scripts": {
     "dev": "next dev",

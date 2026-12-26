@@ -12,6 +12,18 @@ loadLocalEnv();
 
 /** The driver stalls on parameters of a megabyte or more, so stay well below. */
 const BATCH_CHARACTERS = 90000;
+/** Few enough that SQL Server can delete them with very little memory. */
+const DELETE_ROWS = 4000;
+/** A computer short of memory is slow here, which is no reason to give up. */
+const REQUEST_TIMEOUT_MS = 5 * 60 * 1000;
+
+// The driver takes a time limit per request, but its type definitions leave it out.
+const TimedRequest = sql.Request as unknown as new (
+  tx: sql.Transaction,
+  options: { requestTimeout: number }
+) => sql.Request;
+const newRequest = (tx: sql.Transaction) =>
+  new TimedRequest(tx, { requestTimeout: REQUEST_TIMEOUT_MS });
 
 interface KentBook {
   remedies: Array<{ code: string; abbreviation: string; name: string }>;
@@ -27,23 +39,28 @@ function readBook<T>(file: string): T {
 
 type Row = Array<string | number | null>;
 
-/** Sends rows as JSON arrays and lets SQL Server unpack them, many at a time. */
+/**
+ * Sends rows as JSON arrays and lets SQL Server unpack them, many at a time. The
+ * rows are made as they are sent, since all of them at once take a lot of memory.
+ */
 async function insertRows(
   tx: sql.Transaction,
   table: string,
   columns: Array<[name: string, type: string]>,
-  rows: Row[]
+  rows: Iterable<Row>
 ): Promise<void> {
   const names = columns.map(([name]) => name).join(', ');
   const shape = columns.map(([name, type], index) => `${name} ${type} '$[${index}]'`).join(', ');
   const insert = (batch: string[]) =>
-    new sql.Request(tx)
+    newRequest(tx)
       .input('rows', sql.NVarChar(sql.MAX), `[${batch.join(',')}]`)
       .query(`INSERT INTO ${table} (${names}) SELECT ${names} FROM OPENJSON(@rows) WITH (${shape})`);
 
   let batch: string[] = [];
   let size = 0;
+  let count = 0;
   for (const row of rows) {
+    count++;
     const json = JSON.stringify(row);
     if (batch.length > 0 && size + json.length > BATCH_CHARACTERS) {
       await insert(batch);
@@ -54,6 +71,21 @@ async function insertRows(
     size += json.length + 1;
   }
   if (batch.length > 0) await insert(batch);
+  console.log(`[db:books] ${table}: ${count} rows`);
+}
+
+/** Empties ref.rubrics from the end, since narrower symptoms follow wider ones. */
+async function deleteRubrics(tx: sql.Transaction): Promise<void> {
+  const { recordset } = await newRequest(tx).query<{ last: number | null }>(
+    'SELECT MAX(id) AS last FROM ref.rubrics'
+  );
+  for (let from = (recordset[0].last ?? 0) - DELETE_ROWS; ; from -= DELETE_ROWS) {
+    await newRequest(tx)
+      .input('from', sql.Int, from)
+      .query('DELETE FROM ref.rubrics WHERE id > @from');
+    if (from <= 0) break;
+  }
+  console.log('[db:books] Earlier books removed');
 }
 
 async function loadBooks(): Promise<void> {
@@ -64,15 +96,16 @@ async function loadBooks(): Promise<void> {
   const tx = new sql.Transaction(pool);
   await tx.begin();
   try {
-    await new sql.Request(tx).batch(`
+    await newRequest(tx).batch(`
+      TRUNCATE TABLE ref.rubric_links;
       TRUNCATE TABLE ref.rubric_remedies;
       TRUNCATE TABLE ref.materia_medica_sections;
-      DELETE FROM ref.rubrics;
     `);
+    await deleteRubrics(tx);
 
     // Remedies only Kent names. OPD does not list these; see remedy.service.ts.
     for (const remedy of kent.remedies) {
-      await new sql.Request(tx)
+      await newRequest(tx)
         .input('code', sql.NVarChar(30), remedy.code)
         .input('name', sql.NVarChar(150), remedy.name)
         .input('abbreviation', sql.NVarChar(30), remedy.abbreviation).query(`
@@ -83,7 +116,7 @@ async function loadBooks(): Promise<void> {
     }
 
     const ids = new Map<string, number>();
-    const known = await new sql.Request(tx).query<{ id: number; code: string }>(
+    const known = await newRequest(tx).query<{ id: number; code: string }>(
       'SELECT id, code FROM ref.remedies'
     );
     for (const { id, code } of known.recordset) ids.set(code, id);
@@ -94,7 +127,7 @@ async function loadBooks(): Promise<void> {
     };
 
     for (const { code, commonName } of boericke) {
-      await new sql.Request(tx)
+      await newRequest(tx)
         .input('code', sql.NVarChar(30), code)
         .input('commonName', sql.NVarChar(400), commonName)
         .query('UPDATE ref.remedies SET common_name = @commonName WHERE code = @code');
@@ -134,6 +167,7 @@ async function loadBooks(): Promise<void> {
         ['path', 'NVARCHAR(1000)'],
         ['see_also', 'NVARCHAR(400)'],
         ['page', 'INT'],
+        ['medicine_count', 'SMALLINT'],
       ],
       kent.rubrics.map((rubric, index) => [
         index + 1,
@@ -143,6 +177,7 @@ async function loadBooks(): Promise<void> {
         paths[index],
         rubric.seeAlso,
         rubric.page,
+        rubric.remedies.length,
       ])
     );
     await insertRows(
@@ -153,8 +188,22 @@ async function loadBooks(): Promise<void> {
         ['remedy_id', 'INT'],
         ['grade', 'TINYINT'],
       ],
+      (function* (): Generator<Row> {
+        for (const [index, rubric] of kent.rubrics.entries()) {
+          for (const [code, grade] of rubric.remedies) yield [index + 1, idOf(code), grade];
+        }
+      })()
+    );
+
+    await insertRows(
+      tx,
+      'ref.rubric_links',
+      [
+        ['rubric_id', 'INT'],
+        ['linked_rubric_id', 'INT'],
+      ],
       kent.rubrics.flatMap((rubric, index) =>
-        rubric.remedies.map(([code, grade]): Row => [index + 1, idOf(code), grade])
+        rubric.seeAlsoRubrics.map((linked): Row => [index + 1, linked + 1])
       )
     );
 
@@ -163,6 +212,7 @@ async function loadBooks(): Promise<void> {
       medicines: boericke.length,
       symptoms: kent.rubrics.length,
       symptomMedicines: kent.rubrics.reduce((sum, rubric) => sum + rubric.remedies.length, 0),
+      symptomLinks: kent.rubrics.reduce((sum, rubric) => sum + rubric.seeAlsoRubrics.length, 0),
     });
   } catch (err) {
     await tx.rollback().catch(() => {});

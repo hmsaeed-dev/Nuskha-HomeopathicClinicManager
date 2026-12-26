@@ -18,7 +18,15 @@ const readPage = (file: string): string =>
 const splitLigatures = (text: string): string =>
   text.replace(/æ/g, 'ae').replace(/Æ/g, 'Ae').replace(/œ/g, 'oe').replace(/Œ/g, 'Oe');
 
-const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' };
+const ENTITIES: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  aelig: 'ae',
+  oelig: 'oe',
+};
 const toText = (html: string): string =>
   html
     .replace(/<[^>]+>/g, '')
@@ -28,7 +36,10 @@ const toText = (html: string): string =>
     .trim();
 
 const titleCase = (text: string): string =>
-  text.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (_, before, letter) => before + letter.toUpperCase());
+  text
+    .toLowerCase()
+    .replace(/(^|[\s(-])([a-z])/g, (_, before, letter) => before + letter.toUpperCase())
+    .replace(/ And /g, ' and ');
 
 // --- The remedy list Nuskha already has (002_remedy_list.sql) ----------------
 
@@ -64,6 +75,38 @@ export interface BoerickeEntry {
   sections: Array<{ title: string; text: string }>;
 }
 
+/** One spelling for section titles the source writes in more than one way. */
+const SECTION_TITLES: Record<string, string> = {
+  'Back and extremities': 'Back and Extremities',
+  Doses: 'Dose',
+  Ear: 'Ears',
+  Eye: 'Eyes',
+  'Gastro-intestinal': 'Gastro-Intestinal',
+  Modality: 'Modalities',
+  'Non-homeopathic Uses': 'Non-Homeopathic Uses',
+  'Nose and throat': 'Nose and Throat',
+  Stools: 'Stool',
+};
+
+/** Slips in the source page itself, by remedy code. */
+const BOERICKE_CORRECTIONS: Record<string, Array<[from: string, to: string]>> = {
+  camph: [['Male--</b></font>Besire', 'Male.--</b></font>Desire']],
+  sanic: [['Ottawa, I11', 'Ottawa, Ill.']],
+};
+
+/** Tidies spelling and spacing for reading and searching. Wording is not changed. */
+const tidyBookText = (text: string): string =>
+  splitLigatures(text)
+    .replace(/\s*-{2,}\s*/g, ' — ')
+    .replace(/\bi\.e(?!\.)/g, 'i.e.')
+    .replace(/([a-z)]\.(?:\*\*)?)(?=[A-Z])/g, '$1 ')
+    .replace(/\)(?=[a-z])/g, ') ')
+    .replace(/\s+([,.;:])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const endSentence = (text: string): string => (/[A-Za-z0-9]$/.test(text) ? `${text}.` : text);
+
 /** Keeps emphasis as `**…**`, joining neighbours the page split up. */
 const toMarkedText = (html: string): string => {
   const text = toText(html.replace(/<i\b[^>]*>/gi, '\u0002').replace(/<\/i>/gi, '\u0003'))
@@ -79,14 +122,19 @@ const toMarkedText = (html: string): string => {
   return (text.slice(0, stray) + text.slice(stray + 2)).trim();
 };
 
-function parseBoericke(code: string, html: string): BoerickeEntry {
+function parseBoericke(code: string, page: string): BoerickeEntry {
+  const html = (BOERICKE_CORRECTIONS[code] ?? []).reduce((text, [from, to]) => {
+    if (!text.includes(from)) throw new Error(`${code}: "${from}" not found`);
+    return text.replace(from, to);
+  }, page);
   // The remedy name is the last large heading; the common name follows it.
   const nameStart = html.search(/<font[^>]*size="5"[^>]*>(?![\s\S]*<font[^>]*size="5")/i);
   const nameEnd = html.indexOf('</font>', nameStart);
   const headingEnd = html.slice(nameEnd).search(/<\/p>/i) + nameEnd;
   if (nameStart === -1 || headingEnd < nameEnd) throw new Error(`${code}: heading not found`);
   // Alternative Latin names in brackets are already in the remedy list.
-  const commonName = toText(html.slice(nameEnd, headingEnd)).replace(/\s*\([A-Z .,-]+\)/g, '').trim() || null;
+  const commonName =
+    tidyBookText(toText(html.slice(nameEnd, headingEnd)).replace(/\s*\([A-Z .,-]+\)/g, '')) || null;
 
   const end = html.search(/<p[^>]*>(?:\s|<[^>]+>)*Copyright/i);
   const body = html
@@ -100,11 +148,14 @@ function parseBoericke(code: string, html: string): BoerickeEntry {
   return {
     code,
     commonName,
-    introduction: toMarkedText(introduction),
+    introduction: endSentence(tidyBookText(toMarkedText(introduction))),
     sections: parts
       .map((part) => {
         const [title, text = ''] = part.split('\u0004');
-        return { title: title.trim(), text: toMarkedText(text) };
+        return {
+          title: SECTION_TITLES[title.trim()] ?? title.trim(),
+          text: endSentence(tidyBookText(toMarkedText(text))),
+        };
       })
       .filter((section) => section.text),
   };
@@ -119,6 +170,8 @@ export interface KentRubric {
   text: string;
   /** Kent's "See …" pointer to another symptom. */
   seeAlso: string | null;
+  /** Positions of the symptoms that pointer leads to, where they are certain. */
+  seeAlsoRubrics: number[];
   page: number;
   /** Remedy code and grade, 1 to 3. */
   remedies: Array<[string, number]>;
@@ -199,6 +252,184 @@ function matchKentRemedies(names: Map<string, string>) {
   // Short forms used in the book but missing from its own index.
   for (const code of byCode.keys()) if (!codes.has(code)) codes.set(code, code);
   return { codes, added, uncertain, loose };
+}
+
+/**
+ * Places where the source page lost an indent, so the details of one body part
+ * were filed beside it. Each was recognised by its details starting the
+ * alphabet again under a parent that already has them. `lift` marks a body part
+ * that also belongs one level up. Doubtful cases are left alone and listed in
+ * review.json.
+ */
+const LOST_INDENTS: ReadonlyArray<{
+  page: number;
+  under: string;
+  heading: string;
+  first: string;
+  last: string;
+  lift?: true;
+}> = [
+  { page: 148, under: 'Head › Pain, headache in general › sleep, before going to', heading: 'siesta, after a', first: 'amel.', last: 'amel.' },
+  { page: 175, under: 'Head › Pain, headache in general › Boring, digging, screwing › Forehead', heading: 'eyes, over', first: 'afternoon', last: 'walking, while' },
+  { page: 228, under: 'Head › Pulsating, beating, throbbing › Sides', heading: 'Temples', first: 'right', last: 'walking, while', lift: true },
+  { page: 238, under: 'Eye › Dryness', heading: 'canthi', first: 'evening', last: 'evening' },
+  { page: 345, under: 'Nose › Pain, in › burning, smarting', heading: 'septum', first: 'morning', last: 'morning' },
+  { page: 445, under: 'Teeth › Pain, toothache in general › stitching, stinging', heading: 'upper', first: 'left', last: 'left' },
+  { page: 450, under: 'Throat › Discoloration, black › redness', heading: 'Uvula', first: 'dark red', last: 'dark red' },
+  { page: 569, under: 'Abdomen › Pain, aching, dull pain › Sides', heading: 'Spleen', first: 'morning', last: 'exercising, on', lift: true },
+  { page: 623, under: 'Rectum › Itching', heading: 'perineum', first: 'forenoon', last: 'walking, while' },
+  { page: 849, under: 'Chest › Pain › Sternum', heading: 'behind', first: 'coughing, when', last: 'extending to back' },
+  { page: 887, under: 'Back › Eruptions', heading: 'eczema', first: 'Cervical region', last: 'Cervical region' },
+  { page: 1002, under: 'Extremities › Eruption › Leg', heading: 'calf', first: 'blotches', last: 'vesicles' },
+  { page: 1131, under: 'Extremities › Pain › sore, bruised › Thigh', heading: 'anterior part of', first: 'evening', last: 'walking, while' },
+  { page: 1131, under: 'Extremities › Pain › sore, bruised › Thigh', heading: 'bend of', first: 'evening', last: 'walking, while' },
+  { page: 1131, under: 'Extremities › Pain › sore, bruised › Thigh', heading: 'inner side', first: 'ascending stairs', last: 'walking rapidly' },
+  { page: 1131, under: 'Extremities › Pain › sore, bruised › Thigh', heading: 'middle of', first: 'afternoon, while sitting', last: 'walking in open air' },
+  { page: 1143, under: 'Extremities › Pain › stitching › Hand', heading: 'palm', first: 'morning, in bed', last: 'extending to back of forearm' },
+  { page: 1163, under: 'Extremities › Pain › tearing › Hand', heading: 'ulnar side', first: 'motion amel.', last: 'extending to little finger' },
+  { page: 1192, under: 'Extremities › Stiffness', heading: 'Shoulder', first: 'paralytic', last: 'paralytic' },
+  { page: 1209, under: 'Extremities › Tingling, prickling, asleep › Foot', heading: 'sole', first: 'scratching, after', last: 'walking, while' },
+  { page: 1397, under: 'Generalities › Riding horseback agg.', heading: 'in a wagon, or on the cars', first: 'amel.', last: 'amel.' },
+];
+
+/** The symptoms directly under each symptom; the widest ones are under null. */
+function groupByParent(rubrics: KentRubric[]): Map<number | null, number[]> {
+  const children = new Map<number | null, number[]>();
+  rubrics.forEach(({ parent }, index) => {
+    const siblings = children.get(parent);
+    if (siblings) siblings.push(index);
+    else children.set(parent, [index]);
+  });
+  return children;
+}
+
+const pathWithin = (rubrics: KentRubric[], index: number): string => {
+  const { parent, chapter, text } = rubrics[index];
+  return `${parent === null ? chapter : pathWithin(rubrics, parent)} › ${text}`;
+};
+
+/** Puts the details listed in LOST_INDENTS under the body part they describe. */
+function restoreIndents(source: KentRubric[]): { rubrics: KentRubric[]; moved: number } {
+  const rubrics = source.map((rubric) => ({ ...rubric }));
+  let moved = 0;
+  for (const { page, under, heading, first, last, lift } of LOST_INDENTS) {
+    const where = `p. ${page}: "${heading}" under "${under}"`;
+    const headingIndex = rubrics.findIndex(
+      (rubric, index) =>
+        rubric.text === heading &&
+        rubric.page === page &&
+        rubric.parent !== null &&
+        pathWithin(rubrics, rubric.parent) === under &&
+        index > 0
+    );
+    if (headingIndex === -1) throw new Error(`${where} not found`);
+    const parent = rubrics[headingIndex].parent!;
+    const following = rubrics.flatMap((rubric, index) =>
+      rubric.parent === parent && index > headingIndex ? [index] : []
+    );
+    const end = following.findIndex((index) => rubrics[index].text === last);
+    if (end === -1 || rubrics[following[0]].text !== first) {
+      throw new Error(`${where} is not followed by "${first}" to "${last}"`);
+    }
+    for (const index of following.slice(0, end + 1)) rubrics[index].parent = headingIndex;
+    moved += end + 1;
+
+    if (lift) {
+      const wider = rubrics[parent].parent;
+      rubrics[headingIndex].parent = wider;
+      // The next page's heading had put the same body part back without details.
+      const twin = rubrics.findIndex(
+        (rubric, index) =>
+          index > headingIndex &&
+          rubric.parent === wider &&
+          rubric.remedies.length === 0 &&
+          rubric.text.toLowerCase() === heading.toLowerCase()
+      );
+      if (twin !== -1) {
+        for (const rubric of rubrics) if (rubric.parent === twin) rubric.parent = headingIndex;
+        rubrics.splice(twin, 1);
+        for (const rubric of rubrics) {
+          if (rubric.parent !== null && rubric.parent > twin) rubric.parent--;
+        }
+      }
+    }
+  }
+  return { rubrics, moved };
+}
+
+const comparable = (text: string): string =>
+  text.toLowerCase().replace(/[^a-z0-9 ,]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * Finds the symptoms Kent's "See …" pointers name. A pointer is looked up beside
+ * the symptom first, then beside each wider one. A name found only in another
+ * chapter is not used, since it often means something else there.
+ */
+function linkSeeAlso(rubrics: KentRubric[]): { linked: number; unlinked: string[] } {
+  const children = groupByParent(rubrics);
+  const names = rubrics.map((rubric) => comparable(rubric.text));
+  const topByChapter = new Map<string, number[]>();
+  for (const index of children.get(null) ?? []) {
+    const { chapter } = rubrics[index];
+    topByChapter.set(chapter, [...(topByChapter.get(chapter) ?? []), index]);
+  }
+  const chapterNames = new Map([...topByChapter.keys()].map((name) => [comparable(name), name]));
+  const mainWord = (name: string) => name.split(',')[0].trim();
+  const pick = (candidates: number[], term: string, self: number): number | undefined => {
+    const others = candidates.filter((index) => index !== self);
+    return (
+      others.find((index) => names[index] === term) ??
+      others.find((index) => mainWord(names[index]) === term) ??
+      others.find((index) => names[index].startsWith(`${term} `))
+    );
+  };
+  const find = (from: number, term: string): number | undefined => {
+    let self = from;
+    for (;;) {
+      const { parent, chapter } = rubrics[self];
+      const beside = parent === null ? topByChapter.get(chapter)! : children.get(parent)!;
+      const match = pick(beside, term, self);
+      if (match !== undefined) return match;
+      if (parent === null) break;
+      self = parent;
+    }
+    // "See Generalities" means the same symptom in that chapter.
+    const other = chapterNames.get(term);
+    return other === undefined || other === rubrics[from].chapter
+      ? undefined
+      : topByChapter.get(other)!.find((index) => mainWord(names[index]) === mainWord(names[from]));
+  };
+
+  let linked = 0;
+  const unlinked: string[] = [];
+  rubrics.forEach((rubric, index) => {
+    if (!rubric.seeAlso) return;
+    const whole = comparable(rubric.seeAlso);
+    const single = find(index, whole);
+    const targets =
+      single !== undefined
+        ? [single]
+        : whole
+            .split(/,|\band\b|\balso\b/)
+            .map((term) => term.trim())
+            .filter(Boolean)
+            .map((term) => find(index, term));
+    rubric.seeAlsoRubrics = [...new Set(targets.filter((target) => target !== undefined))];
+    if (rubric.seeAlsoRubrics.length > 0) linked++;
+    else unlinked.push(`p. ${rubric.page}: "${rubric.seeAlso}" from "${pathWithin(rubrics, index)}"`);
+  });
+  return { linked, unlinked };
+}
+
+/** The same name twice under one symptom: a lost indent that is not certain. */
+function findRepeatedNames(rubrics: KentRubric[]): string[] {
+  const seen = new Set<string>();
+  return rubrics.flatMap((rubric, index) => {
+    const key = `${rubric.parent ?? rubric.chapter}|${rubric.text.toLowerCase()}`;
+    if (seen.has(key)) return [`p. ${rubric.page}: "${pathWithin(rubrics, index)}"`];
+    seen.add(key);
+    return [];
+  });
 }
 
 const RED = /color="?#ff0000/i;
@@ -283,8 +514,12 @@ function parseKent() {
 
       const colon = /\s:\s|\s:$/.exec(text);
       const label = colon ? text.slice(0, colon.index) : text;
-      const see = /\(?\s*\bSee\b\s+([^)]*)\)?/.exec(label);
-      const words = splitLigatures(label).replace(/\(?\s*\bSee\b[^)]*\)?/, ' ').replace(/\s+/g, ' ').trim();
+      const see = /\(?\s*\bSee\b\s+([^)]*)\)?|\(see\s+([^)]*)\)/.exec(label);
+      const words = splitLigatures(label)
+        .replace(/\(?\s*\bSee\b[^)]*\)?|\(see\s[^)]*\)/, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/ (?=[,;])/g, '')
+        .trim();
       if (!words) return;
 
       const remedies = new Map<string, number>();
@@ -331,6 +566,7 @@ function parseKent() {
             chapter,
             text: between[0],
             seeAlso: null,
+            seeAlsoRubrics: [],
             page,
             remedies: [],
           });
@@ -341,7 +577,8 @@ function parseKent() {
         parent: level === 0 ? null : stack[level - 1],
         chapter,
         text: level === 0 ? words.charAt(0) + words.slice(1).toLowerCase() : words,
-        seeAlso: see ? splitLigatures(see[1]).replace(/\s+/g, ' ').trim() || null : null,
+        seeAlso: see ? splitLigatures(see[1] ?? see[2]).replace(/\s+/g, ' ').trim() || null : null,
+        seeAlsoRubrics: [],
         page,
         remedies: [...remedies],
       });
@@ -387,9 +624,11 @@ function parseKent() {
     finishLine();
   }
 
+  const repaired = restoreIndents(rubrics);
+  const links = linkSeeAlso(repaired.rubrics);
   const used = new Set(rubrics.flatMap((rubric) => rubric.remedies.map(([code]) => code)));
   return {
-    kent: { remedies: added.filter((remedy) => used.has(remedy.code)), rubrics },
+    kent: { remedies: added.filter((remedy) => used.has(remedy.code)), rubrics: repaired.rubrics },
     review: {
       uncertainAbbreviations: uncertain,
       looselyMatchedAbbreviations: loose,
@@ -398,8 +637,12 @@ function parseKent() {
       ),
       restoredFromPageHeadings: restored,
       headingMismatches,
+      repeatedNames: findRepeatedNames(repaired.rubrics),
+      seeAlsoNotLinked: links.unlinked,
     },
     headings,
+    detailsMoved: repaired.moved,
+    seeAlsoLinked: links.linked,
   };
 }
 
@@ -419,7 +662,7 @@ for (const [code] of byCode) {
   if (boerickePages.has(code) && fs.existsSync(path.join(RAW_DIR, file))) boericke.push(parseBoericke(code, readPage(file)));
   else missing.push(code);
 }
-const { kent, review, headings } = parseKent();
+const { kent, review, headings, detailsMoved, seeAlsoLinked } = parseKent();
 
 fs.writeFileSync(BOERICKE_JSON, JSON.stringify(boericke));
 fs.writeFileSync(KENT_JSON, JSON.stringify(kent));
@@ -433,4 +676,8 @@ console.log('[books:parse]', {
   headingsChecked: headings,
   headingsNotMatching: review.headingMismatches.length,
   unknownAbbreviations: Object.keys(review.unknownAbbreviations).length,
+  detailsMoved,
+  seeAlsoLinked,
+  seeAlsoNotLinked: review.seeAlsoNotLinked.length,
+  repeatedNames: review.repeatedNames.length,
 });

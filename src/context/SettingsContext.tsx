@@ -10,9 +10,8 @@ import React, {
   ReactNode,
 } from 'react';
 import { CLINIC_CONFIG, ClinicConfig } from '@/config/clinic.config';
-import { ensureLocalStorageMigrated } from '@/lib/migrateLocalClient';
 
-export type SettingsTab = 'shortcuts' | 'clinic' | 'preferences';
+export type SettingsTab = 'shortcuts' | 'clinic' | 'preferences' | 'about';
 
 interface SettingsContextValue {
   isSettingsOpen: boolean;
@@ -106,8 +105,7 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
   useEffect(() => {
     mountedRef.current = true;
     let active = true;
-    ensureLocalStorageMigrated()
-      .then(() => fetch('/api/settings', { cache: 'no-store' }))
+    fetch('/api/settings', { cache: 'no-store' })
       .then((res) =>
         parseJsonOrThrow<{ clinicConfig?: ClinicConfig }>(res)
       )
