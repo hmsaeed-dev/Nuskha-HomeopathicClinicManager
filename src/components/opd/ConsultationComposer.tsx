@@ -7,6 +7,7 @@ import { useSettingsContext } from '@/context/SettingsContext';
 import { playUiCue } from '@/utils/sound';
 import { isUnusedPrescription } from '@/context/ConsultationDraftsContext';
 import { useConsultationForm } from '@/hooks/useConsultationForm';
+import { useRemedies } from '@/hooks/useRemedies';
 import { ConfirmDialog } from '@/components/ui/modal';
 import { FEE_STATUSES, REACTIONS } from '@/constants/vocab';
 import { isDialogOpen } from '@/utils/dialog';
@@ -55,6 +56,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   onSaveConsultation,
 }) => {
   const { clinicConfig, audioChimeEnabled, singleKeyShortcutsEnabled } = useSettingsContext();
+  const { remedies, hasFailed: isRemedyListUnavailable } = useRemedies();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isJustSaved, setIsJustSaved] = useState(false);
@@ -354,6 +356,8 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
               key={prescriptionItem.id}
               index={idx}
               prescription={prescriptionItem}
+              remedies={remedies}
+              isRemedyListUnavailable={isRemedyListUnavailable}
               isSearchActive={activeRemedySearchIndex === idx}
               onOpenSearch={() => setActiveRemedySearchIndex(idx)}
               onCloseSearch={() => setActiveRemedySearchIndex(null)}

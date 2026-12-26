@@ -5,6 +5,7 @@ import {
 } from '@/lib/clinicDate';
 import { MigrateLocalPayload } from '@/lib/validations/schemas';
 import { CLINIC_CONFIG } from '@/config/clinic.config';
+import { REMEDY_ID_FOR_NAME } from '@/services/remedy.service';
 
 export interface MigrateLocalResult {
   importedPatients: number;
@@ -221,10 +222,10 @@ export async function migrateLocalData(
               IF NOT EXISTS (SELECT 1 FROM dbo.prescriptions WHERE public_id = @publicId)
               BEGIN
                 INSERT INTO dbo.prescriptions (
-                  public_id, visit_id, remedy, potency, vehicle, dosage, is_repeat, sort_order
+                  public_id, visit_id, remedy, remedy_id, potency, vehicle, dosage, is_repeat, sort_order
                 )
                 VALUES (
-                  @publicId, @visitId, @remedy, @potency, @vehicle, @dosage, @isRepeat, @sortOrder
+                  @publicId, @visitId, @remedy, ${REMEDY_ID_FOR_NAME}, @potency, @vehicle, @dosage, @isRepeat, @sortOrder
                 );
               END
             `);

@@ -17,6 +17,7 @@ import {
   getClinicDateString,
 } from '@/lib/clinicDate';
 import { ApiError } from '@/lib/api/response';
+import { REMEDY_ID_FOR_NAME } from '@/services/remedy.service';
 
 interface PatientRow {
   id: number;
@@ -780,10 +781,10 @@ export async function saveConsultation(
         .input('sortOrder', sql.Int, i)
         .query(`
           INSERT INTO dbo.prescriptions (
-            public_id, visit_id, remedy, potency, vehicle, dosage, is_repeat, sort_order
+            public_id, visit_id, remedy, remedy_id, potency, vehicle, dosage, is_repeat, sort_order
           )
           VALUES (
-            @publicId, @visitId, @remedy, @potency, @vehicle, @dosage, @isRepeat, @sortOrder
+            @publicId, @visitId, @remedy, ${REMEDY_ID_FOR_NAME}, @potency, @vehicle, @dosage, @isRepeat, @sortOrder
           );
         `);
 
