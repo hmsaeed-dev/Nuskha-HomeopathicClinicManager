@@ -17,6 +17,19 @@
   --brand-surface-card: #ffffff;
   --brand-dark: #0d221f;
   --brand-dark-accent: #8fe0d1;
+  /* The logo's saffron. An accent for small marks only, never text. */
+  --brand-accent: #d86f2b;
+
+  /* Charts (checked for colour-blind separation on white) */
+  --chart-1: #00806a;
+  --chart-2: var(--brand-accent);
+  --chart-3: #3f7fb5;
+  --chart-4: #c69738;
+  --chart-soft: #86b8ad;
+  --chart-improved: #1f8a5b;
+  --chart-stable: #c69738;
+  --chart-decline: #c0392b;
+  --chart-neutral: #9fb5af;
 
   /* Typography & Content Colors (High Contrast - No Faint Muted Grays) */
   --content-primary: #101816;
@@ -81,6 +94,7 @@
   --color-brand-surface-subtle: var(--brand-surface-subtle);
   --color-brand-dark: var(--brand-dark);
   --color-brand-dark-accent: var(--brand-dark-accent);
+  --color-brand-accent: var(--brand-accent);
 
   --color-content-primary: var(--content-primary);
   --color-content-secondary: var(--content-secondary);
