@@ -1,9 +1,9 @@
 import { useEffect, RefObject } from 'react';
+import { isDialogOpen } from '@/utils/dialog';
 
 interface KeyboardShortcutsOptions {
   onOpenNewPatient?: () => void;
   onFocusSearch?: () => void;
-  onCloseModals?: () => void;
   onOpenSettings?: () => void;
   onSelectTab?: (tab: 'opd' | 'analytics' | 'patients') => void;
   searchInputRef?: RefObject<HTMLInputElement | null>;
@@ -16,13 +16,17 @@ interface KeyboardShortcutsOptions {
 export function useKeyboardShortcuts({
   onOpenNewPatient,
   onFocusSearch,
-  onCloseModals,
   onOpenSettings,
   onSelectTab,
   searchInputRef,
 }: KeyboardShortcutsOptions) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isDialogOpen()) {
+        // Popups stay in charge until closed; still block browser F-key actions.
+        if (/^F[1-4]$/.test(e.key)) e.preventDefault();
+        return;
+      }
       const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       const isInputFocused =
         targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select';
@@ -77,14 +81,9 @@ export function useKeyboardShortcuts({
         return;
       }
 
-      // Escape: Dismiss drawers / modals
-      if (e.key === 'Escape') {
-        onCloseModals?.();
-        return;
-      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onOpenNewPatient, onFocusSearch, onCloseModals, onOpenSettings, onSelectTab, searchInputRef]);
+  }, [onOpenNewPatient, onFocusSearch, onOpenSettings, onSelectTab, searchInputRef]);
 }

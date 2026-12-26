@@ -1,6 +1,7 @@
 "use client";
 
 import { RefObject, useEffect, useRef } from "react";
+import { isDialogOpen } from "@/utils/dialog";
 
 type OpdColumn = "patients" | "history" | "editor";
 
@@ -18,11 +19,6 @@ function isEditingTarget(target: EventTarget | null): boolean {
     target instanceof HTMLTextAreaElement ||
     target instanceof HTMLSelectElement
   );
-}
-
-function isInsideModal(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return Boolean(target.closest('[role="dialog"], [aria-modal="true"]'));
 }
 
 export function useOpdKeyboardNavigation({
@@ -72,7 +68,7 @@ export function useOpdKeyboardNavigation({
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (isInsideModal(event.target)) return;
+      if (isDialogOpen()) return;
 
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -105,19 +101,6 @@ export function useOpdKeyboardNavigation({
       if (column) activeColumnRef.current = column;
       if (target?.isConnected) rememberedFocusRef.current[column] = target;
 
-      if (
-        column === "patients" &&
-        target === searchInputRef.current &&
-        event.key === "ArrowDown"
-      ) {
-        event.preventDefault();
-        const patientCards = getFocusableElements("patients").filter((element) =>
-          element.hasAttribute("data-patient-id")
-        );
-        focusElement(patientCards[0] ?? null);
-        return;
-      }
-
       if (isEditingTarget(event.target)) return;
 
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -139,12 +122,7 @@ export function useOpdKeyboardNavigation({
 
       if (event.key === "ArrowUp" || event.key === "ArrowDown") {
         let focusable = getFocusableElements(column);
-        if (column === "patients") {
-          const cards = focusable.filter((element) =>
-            element.hasAttribute("data-patient-id")
-          );
-          if (cards.length > 0) focusable = cards;
-        } else if (column === "history") {
+        if (column === "history") {
           const cards = focusable.filter((element) =>
             element.hasAttribute("data-visit-id")
           );

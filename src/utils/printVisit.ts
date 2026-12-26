@@ -77,8 +77,7 @@ export function printVisit(
     <p>${escapeHtml(visit.symptoms || '—')}</p>
     <h2>Prescription</h2>
     <ol>${remedies || '<li>—</li>'}</ol>
-    <h2>Notes</h2>
-    <p>${escapeHtml(visit.doctorNotes || '—')}</p>
+    ${visit.doctorNotes ? `<h2>Notes</h2><p>${escapeHtml(visit.doctorNotes)}</p>` : ''}
     <p><strong>Fee:</strong> ${currency ? `${escapeHtml(currency)} ` : ''}${visit.fee} (${escapeHtml(visit.feeStatus)})</p>
   `;
   document.body.appendChild(root);

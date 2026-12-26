@@ -1,7 +1,5 @@
 import { getPool, sql } from '@/db/pool';
 import { CLINIC_CONFIG, ClinicConfig } from '@/config/clinic.config';
-import { DOSAGE_MACROS } from '@/constants/clinical';
-import { ApiError } from '@/lib/api/response';
 
 interface ClinicSettingsRow {
   name: string;
@@ -20,7 +18,6 @@ interface ClinicSettingsRow {
 
 export interface SettingsPayload {
   clinicConfig: ClinicConfig;
-  dosageMacros: string[];
   timezone: string;
 }
 
@@ -59,30 +56,19 @@ function mapSettingsRow(row: ClinicSettingsRow): {
 export async function getSettings(): Promise<SettingsPayload> {
   const pool = await getPool();
 
-  const [settingsRes, macrosRes] = await Promise.all([
-    pool.request().query<ClinicSettingsRow>(
-      `SELECT name, doctor_name, subtitle, license_number, phone, address,
-              currency, default_consultation_fee, default_course_days,
-              session_timings, available_course_durations, timezone
-       FROM dbo.clinic_settings WHERE id = 1`
-    ),
-    pool.request().query<{ macro_text: string }>(
-      `SELECT macro_text FROM dbo.dosage_macros ORDER BY sort_order ASC, id ASC`
-    ),
-  ]);
+  const settingsRes = await pool.request().query<ClinicSettingsRow>(
+    `SELECT name, doctor_name, subtitle, license_number, phone, address,
+            currency, default_consultation_fee, default_course_days,
+            session_timings, available_course_durations, timezone
+     FROM dbo.clinic_settings WHERE id = 1`
+  );
 
   const mapped = settingsRes.recordset[0]
     ? mapSettingsRow(settingsRes.recordset[0])
     : { clinicConfig: CLINIC_CONFIG, timezone: 'Asia/Karachi' };
 
-  const macros =
-    macrosRes.recordset.length > 0
-      ? macrosRes.recordset.map((r) => r.macro_text)
-      : [...DOSAGE_MACROS];
-
   return {
     clinicConfig: mapped.clinicConfig,
-    dosageMacros: macros,
     timezone: mapped.timezone,
   };
 }
@@ -144,101 +130,41 @@ export async function updateClinicSettings(
   return merged;
 }
 
-export async function listDosageMacros(): Promise<string[]> {
-  const pool = await getPool();
-  const res = await pool
-    .request()
-    .query<{ macro_text: string }>(
-      'SELECT macro_text FROM dbo.dosage_macros ORDER BY sort_order ASC, id ASC'
-    );
-  return res.recordset.map((r) => r.macro_text);
-}
-
-export async function addDosageMacro(macro: string): Promise<string[]> {
-  const trimmed = macro.trim();
-  if (!trimmed) {
-    throw new ApiError(400, 'Macro text cannot be empty.');
-  }
-
-  const pool = await getPool();
-  await pool
-    .request()
-    .input('macroText', sql.NVarChar(200), trimmed)
-    .query(`
-      IF NOT EXISTS (SELECT 1 FROM dbo.dosage_macros WHERE macro_text = @macroText)
-      BEGIN
-        DECLARE @nextOrder INT = ISNULL((SELECT MAX(sort_order) + 1 FROM dbo.dosage_macros), 0);
-        INSERT INTO dbo.dosage_macros (macro_text, sort_order)
-        VALUES (@macroText, @nextOrder);
-      END
-    `);
-
-  return listDosageMacros();
-}
-
-export async function removeDosageMacro(macro: string): Promise<string[]> {
-  const pool = await getPool();
-  await pool
-    .request()
-    .input('macroText', sql.NVarChar(200), macro)
-    .query('DELETE FROM dbo.dosage_macros WHERE macro_text = @macroText');
-
-  return listDosageMacros();
-}
-
 export async function resetSettingsToDefaults(): Promise<SettingsPayload> {
   const pool = await getPool();
-  const tx = new sql.Transaction(pool);
-  await tx.begin();
+  await pool
+    .request()
+    .input('name', sql.NVarChar(120), CLINIC_CONFIG.name)
+    .input('doctorName', sql.NVarChar(120), CLINIC_CONFIG.doctorName)
+    .input('subtitle', sql.NVarChar(200), CLINIC_CONFIG.subtitle)
+    .input('licenseNumber', sql.NVarChar(100), CLINIC_CONFIG.licenseNumber ?? null)
+    .input('phone', sql.NVarChar(40), CLINIC_CONFIG.phone ?? null)
+    .input('address', sql.NVarChar(250), CLINIC_CONFIG.address ?? null)
+    .input('currency', sql.NVarChar(20), CLINIC_CONFIG.currency)
+    .input('defaultFee', sql.Decimal(10, 2), CLINIC_CONFIG.defaultConsultationFee)
+    .input('defaultDays', sql.Int, CLINIC_CONFIG.defaultCourseDays)
+    .input('sessionTimings', sql.NVarChar(150), CLINIC_CONFIG.sessionTimings)
+    .input(
+      'availableDurations',
+      sql.NVarChar(100),
+      JSON.stringify(CLINIC_CONFIG.availableCourseDurations)
+    )
+    .query(`
+      UPDATE dbo.clinic_settings
+      SET name = @name,
+          doctor_name = @doctorName,
+          subtitle = @subtitle,
+          license_number = @licenseNumber,
+          phone = @phone,
+          address = @address,
+          currency = @currency,
+          default_consultation_fee = @defaultFee,
+          default_course_days = @defaultDays,
+          session_timings = @sessionTimings,
+          available_course_durations = @availableDurations,
+          updated_at = SYSDATETIMEOFFSET()
+      WHERE id = 1;
+    `);
 
-  try {
-    await new sql.Request(tx)
-      .input('name', sql.NVarChar(120), CLINIC_CONFIG.name)
-      .input('doctorName', sql.NVarChar(120), CLINIC_CONFIG.doctorName)
-      .input('subtitle', sql.NVarChar(200), CLINIC_CONFIG.subtitle)
-      .input('licenseNumber', sql.NVarChar(100), CLINIC_CONFIG.licenseNumber ?? null)
-      .input('phone', sql.NVarChar(40), CLINIC_CONFIG.phone ?? null)
-      .input('address', sql.NVarChar(250), CLINIC_CONFIG.address ?? null)
-      .input('currency', sql.NVarChar(20), CLINIC_CONFIG.currency)
-      .input('defaultFee', sql.Decimal(10, 2), CLINIC_CONFIG.defaultConsultationFee)
-      .input('defaultDays', sql.Int, CLINIC_CONFIG.defaultCourseDays)
-      .input('sessionTimings', sql.NVarChar(150), CLINIC_CONFIG.sessionTimings)
-      .input(
-        'availableDurations',
-        sql.NVarChar(100),
-        JSON.stringify(CLINIC_CONFIG.availableCourseDurations)
-      )
-      .query(`
-        UPDATE dbo.clinic_settings
-        SET name = @name,
-            doctor_name = @doctorName,
-            subtitle = @subtitle,
-            license_number = @licenseNumber,
-            phone = @phone,
-            address = @address,
-            currency = @currency,
-            default_consultation_fee = @defaultFee,
-            default_course_days = @defaultDays,
-            session_timings = @sessionTimings,
-            available_course_durations = @availableDurations,
-            updated_at = SYSDATETIMEOFFSET()
-        WHERE id = 1;
-      `);
-
-    await new sql.Request(tx).query('DELETE FROM dbo.dosage_macros;');
-    for (let i = 0; i < DOSAGE_MACROS.length; i++) {
-      await new sql.Request(tx)
-        .input('macroText', sql.NVarChar(200), DOSAGE_MACROS[i])
-        .input('sortOrder', sql.Int, i)
-        .query(
-          'INSERT INTO dbo.dosage_macros (macro_text, sort_order) VALUES (@macroText, @sortOrder)'
-        );
-    }
-
-    await tx.commit();
-    return getSettings();
-  } catch (err) {
-    await tx.rollback();
-    throw err;
-  }
+  return getSettings();
 }

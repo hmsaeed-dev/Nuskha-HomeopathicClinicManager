@@ -10,10 +10,9 @@ import React, {
   ReactNode,
 } from 'react';
 import { CLINIC_CONFIG, ClinicConfig } from '@/config/clinic.config';
-import { DOSAGE_MACROS } from '@/constants/clinical';
 import { ensureLocalStorageMigrated } from '@/lib/migrateLocalClient';
 
-export type SettingsTab = 'shortcuts' | 'clinic' | 'macros' | 'preferences';
+export type SettingsTab = 'shortcuts' | 'clinic' | 'preferences';
 
 interface SettingsContextValue {
   isSettingsOpen: boolean;
@@ -25,16 +24,12 @@ interface SettingsContextValue {
   clinicConfig: ClinicConfig;
   updateClinicConfig: (updates: Partial<ClinicConfig>) => void;
   saveClinicSettings: () => Promise<boolean>;
-  dosageMacros: string[];
-  addDosageMacro: (macro: string) => void;
-  removeDosageMacro: (macro: string) => void;
   audioChimeEnabled: boolean;
   setAudioChimeEnabled: (enabled: boolean) => void;
   singleKeyShortcutsEnabled: boolean;
   setSingleKeyShortcutsEnabled: (enabled: boolean) => void;
   resetToDefaults: () => void;
   settingsError: string | null;
-  clearSettingsError: () => void;
   isSavingSettings: boolean;
   showSavedFeedback: boolean;
 }
@@ -63,7 +58,6 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [activeTab, setActiveTab] = useState<SettingsTab>('shortcuts');
 
   const [clinicConfig, setClinicConfig] = useState<ClinicConfig>(CLINIC_CONFIG);
-  const [dosageMacros, setDosageMacros] = useState<string[]>([...DOSAGE_MACROS]);
 
   const [audioChimeEnabled, setAudioChimeEnabled] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -95,10 +89,6 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
   const patchChainRef = useRef<Promise<void>>(Promise.resolve());
   const mountedRef = useRef(true);
 
-  const clearSettingsError = useCallback(() => {
-    setSettingsError(null);
-  }, []);
-
   const triggerSavedFeedback = useCallback(() => {
     if (!mountedRef.current) return;
     setShowSavedFeedback(true);
@@ -119,13 +109,12 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     ensureLocalStorageMigrated()
       .then(() => fetch('/api/settings', { cache: 'no-store' }))
       .then((res) =>
-        parseJsonOrThrow<{ clinicConfig?: ClinicConfig; dosageMacros?: string[] }>(res)
+        parseJsonOrThrow<{ clinicConfig?: ClinicConfig }>(res)
       )
       .then((data) => {
         if (!active || !data) return;
         setSettingsError(null);
         if (data.clinicConfig) setClinicConfig(data.clinicConfig);
-        if (Array.isArray(data.dosageMacros)) setDosageMacros(data.dosageMacros);
       })
       .catch((err) => {
         if (!active) return;
@@ -229,58 +218,6 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     [flushClinicUpdates]
   );
 
-  const addDosageMacro = useCallback((macro: string) => {
-    const trimmed = macro.trim();
-    if (!trimmed) return;
-    setSettingsError(null);
-    setDosageMacros((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
-    void fetch('/api/settings/macros', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ macro: trimmed }),
-    })
-      .then((res) => parseJsonOrThrow<{ dosageMacros?: string[] }>(res))
-      .then((data) => {
-        if (!mountedRef.current) return;
-        triggerSavedFeedback();
-        if (Array.isArray(data?.dosageMacros)) {
-          setDosageMacros(data.dosageMacros);
-        }
-      })
-      .catch((err) => {
-        if (!mountedRef.current) return;
-        setDosageMacros((prev) => prev.filter((m) => m !== trimmed));
-        setSettingsError(
-          err instanceof Error ? err.message : 'Failed to add dosage macro.'
-        );
-      });
-  }, [triggerSavedFeedback]);
-
-  const removeDosageMacro = useCallback((macro: string) => {
-    setSettingsError(null);
-    setDosageMacros((prev) => prev.filter((m) => m !== macro));
-    void fetch('/api/settings/macros', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ macro }),
-    })
-      .then((res) => parseJsonOrThrow<{ dosageMacros?: string[] }>(res))
-      .then((data) => {
-        if (!mountedRef.current) return;
-        triggerSavedFeedback();
-        if (Array.isArray(data?.dosageMacros)) {
-          setDosageMacros(data.dosageMacros);
-        }
-      })
-      .catch((err) => {
-        if (!mountedRef.current) return;
-        setDosageMacros((prev) => (prev.includes(macro) ? prev : [...prev, macro]));
-        setSettingsError(
-          err instanceof Error ? err.message : 'Failed to remove dosage macro.'
-        );
-      });
-  }, [triggerSavedFeedback]);
-
   const handleSetAudioChime = useCallback((enabled: boolean) => {
     setAudioChimeEnabled(enabled);
     try {
@@ -307,7 +244,6 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     pendingClinicUpdatesRef.current = {};
     setSettingsError(null);
     setClinicConfig(CLINIC_CONFIG);
-    setDosageMacros([...DOSAGE_MACROS]);
     setAudioChimeEnabled(true);
     setSingleKeyShortcutsEnabled(true);
     try {
@@ -322,12 +258,10 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         const res = await fetch('/api/settings', { method: 'DELETE' });
         const data = await parseJsonOrThrow<{
           clinicConfig?: ClinicConfig;
-          dosageMacros?: string[];
         }>(res);
         if (!mountedRef.current) return;
         triggerSavedFeedback();
         if (data?.clinicConfig) setClinicConfig(data.clinicConfig);
-        if (Array.isArray(data?.dosageMacros)) setDosageMacros(data.dosageMacros);
       } catch (err) {
         if (mountedRef.current) {
           setSettingsError(
@@ -352,16 +286,12 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         clinicConfig,
         updateClinicConfig,
         saveClinicSettings,
-        dosageMacros,
-        addDosageMacro,
-        removeDosageMacro,
         audioChimeEnabled,
         setAudioChimeEnabled: handleSetAudioChime,
         singleKeyShortcutsEnabled,
         setSingleKeyShortcutsEnabled: handleSetSingleKey,
         resetToDefaults,
         settingsError,
-        clearSettingsError,
         isSavingSettings,
         showSavedFeedback,
       }}

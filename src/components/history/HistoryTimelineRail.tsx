@@ -27,6 +27,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   const { settlePatientDues, focusedVisitId, setFocusedVisitId } = usePatientsContext();
   const { audioChimeEnabled, clinicConfig } = useSettingsContext();
   const [isSettledJustNow, setIsSettledJustNow] = useState(false);
+  const [settleError, setSettleError] = useState<{ patientId: string; message: string } | null>(null);
   const historyScrollRef = useRef<HTMLDivElement>(null);
 
   // Bring a visit opened from Analytics or the Patient Archive into view.
@@ -59,19 +60,23 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   // 1-Click Settle Dues handler
   const handleSettleDues = async () => {
     if (totalDue <= 0) return;
+    setSettleError(null);
     try {
       await settlePatientDues(patient.id);
       playUiCue('settle', audioChimeEnabled);
       setIsSettledJustNow(true);
       setTimeout(() => setIsSettledJustNow(false), 2500);
     } catch (err) {
-      console.error('Failed to settle dues:', err);
+      setSettleError({
+        patientId: patient.id,
+        message: err instanceof Error ? err.message : 'Failed to settle dues.',
+      });
       playUiCue('error', audioChimeEnabled);
     }
   };
 
   return (
-    <section className="rounded-2x p-5 shadow-xs flex flex-col gap-5 h-full overflow-hidden">
+    <section className="flex flex-col gap-5">
       {/* Patient Identity Banner (Unified Brand Hero Dark Green) */}
       <div
         className="rounded-2xl bg-brand-primary-dark text-white p-5 shadow-sm flex flex-col gap-4 shrink-0 transition-colors duration-200"
@@ -129,8 +134,14 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
         </div>
       </div>
 
+      {settleError?.patientId === patient.id && (
+        <div role="alert" className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+          Dues were not settled. {settleError.message}
+        </div>
+      )}
+
       {/* History Feed */}
-      <div className="flex flex-col gap-3 flex-1 overflow-hidden">
+      <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-content-primary">
             History
@@ -145,7 +156,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           </Link>
         </div>
 
-        <div ref={historyScrollRef} className="flex-1 overflow-y-auto pr-1">
+        <div ref={historyScrollRef}>
           {patient.pastVisits.length === 0 ? (
             <div className="text-center py-12 text-xs text-content-secondary bg-brand-surface-subtle rounded-2xl p-6 shadow-2xs">
               No past visits.

@@ -27,6 +27,8 @@ export function usePatients() {
   const [todayCount, setTodayCount] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  // Load failures only: pages replace themselves with an error screen when this
+  // is set. Failed writes are thrown to the calling form so typed work survives.
   const [error, setError] = useState<string | null>(null);
 
   // A snapshot of the last server-confirmed list, used to roll back an
@@ -43,7 +45,7 @@ export function usePatients() {
       setTodayCount(data.todayCount);
       setSelectedPatientId((prev) => {
         if (prev && data.patients.some((p) => p.id === prev)) return prev;
-        return data.patients[0]?.id || '';
+        return '';
       });
     },
     []
@@ -53,7 +55,7 @@ export function usePatients() {
     setPatients(snapshot);
     patientsRef.current = snapshot;
     setSelectedPatientId((prev) =>
-      snapshot.some((p) => p.id === prev) ? prev : snapshot[0]?.id || ''
+      snapshot.some((p) => p.id === prev) ? prev : ''
     );
   }, []);
 
@@ -78,8 +80,10 @@ export function usePatients() {
   );
 
   const refreshPatients = useCallback(async (silent = false) => {
-    if (!silent) setIsLoading(true);
-    setError(null);
+    if (!silent) {
+      setIsLoading(true);
+      setError(null);
+    }
     try {
       const res = await fetch('/api/patients', { cache: 'no-store' });
       const data = await parseJsonOrThrow<{
@@ -88,7 +92,9 @@ export function usePatients() {
       }>(res);
       applyFetchedData(data);
     } catch (err) {
-      setError(errorMessage(err, 'Failed to load patients from database.'));
+      if (!silent) {
+        setError(errorMessage(err, 'Failed to load patients from database.'));
+      }
       throw err;
     } finally {
       if (!silent) setIsLoading(false);
@@ -121,24 +127,11 @@ export function usePatients() {
     };
   }, [applyFetchedData]);
 
-  const selectedPatient = useMemo<Patient | null>(() => {
-    if (patients.length === 0) return null;
-    return patients.find((p) => p.id === selectedPatientId) || patients[0];
-  }, [patients, selectedPatientId]);
-
-  const filteredPatients = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) return patients;
-    return patients.filter((patient) => {
-      return (
-        patient.fullName.toLowerCase().includes(q) ||
-        patient.relativeName.toLowerCase().includes(q) ||
-        patient.phone.includes(q) ||
-        patient.mrn.toLowerCase().includes(q) ||
-        patient.locality.toLowerCase().includes(q)
-      );
-    });
-  }, [patients, searchQuery]);
+  // No fallback: OPD stays empty until the doctor chooses a patient.
+  const selectedPatient = useMemo<Patient | null>(
+    () => patients.find((p) => p.id === selectedPatientId) ?? null,
+    [patients, selectedPatientId]
+  );
 
   const registerPatient = useCallback(
     async (
@@ -178,7 +171,6 @@ export function usePatients() {
         return patient;
       } catch (err) {
         rollbackTo(snapshot);
-        setError(errorMessage(err, 'Failed to register patient.'));
         throw err;
       } finally {
         setIsSaving(false);
@@ -192,7 +184,6 @@ export function usePatients() {
       reaction: ReactionType;
       symptoms: string;
       prescriptions: PrescriptionItem[];
-      doctorNotes: string;
       durationDays?: number;
       fee: number;
       feeStatus: 'Paid' | 'Free' | 'Due';
@@ -220,7 +211,6 @@ export function usePatients() {
             reaction: data.reaction,
             symptoms: data.symptoms,
             prescriptions: data.prescriptions,
-            doctorNotes: data.doctorNotes,
             durationDays: data.durationDays ?? clinicConfig.defaultCourseDays,
             fee: data.fee,
             feeStatus: data.feeStatus,
@@ -233,13 +223,20 @@ export function usePatients() {
           todayCount: number;
         }>(res);
 
-        // Optimistic patch uses values returned by the server — no manual
-        // "+1 visit" or hardcoded "Today" label.
+        // Patch with the server's visit. It may be today's registration visit,
+        // now completed, in which case it replaces the existing entry.
         const canonicalDate = visit.clinicDate;
         setPatients((prev) =>
           prev.map((patient) => {
             if (patient.id !== targetId) return patient;
-            if (patient.pastVisits.some((v) => v.id === visit.id)) return patient;
+            if (patient.pastVisits.some((v) => v.id === visit.id)) {
+              return {
+                ...patient,
+                pastVisits: patient.pastVisits.map((v) =>
+                  v.id === visit.id ? visit : v
+                ),
+              };
+            }
             return {
               ...patient,
               totalVisits: patient.totalVisits + 1,
@@ -262,7 +259,6 @@ export function usePatients() {
         return visit;
       } catch (err) {
         rollbackTo(snapshot);
-        setError(errorMessage(err, 'Failed to save consultation.'));
         throw err;
       } finally {
         setIsSaving(false);
@@ -298,7 +294,6 @@ export function usePatients() {
         return patient;
       } catch (err) {
         rollbackTo(snapshot);
-        setError(errorMessage(err, 'Failed to update patient.'));
         throw err;
       } finally {
         setIsSaving(false);
@@ -325,7 +320,6 @@ export function usePatients() {
         revalidateInBackground(patient.id);
       } catch (err) {
         rollbackTo(snapshot);
-        setError(errorMessage(err, 'Failed to settle dues.'));
         throw err;
       } finally {
         setIsSaving(false);
@@ -347,7 +341,7 @@ export function usePatients() {
         setPatients((prev) => {
           const remaining = prev.filter((p) => p.id !== patientId);
           if (selectedPatientId === patientId) {
-            setSelectedPatientId(remaining[0]?.id || '');
+            setSelectedPatientId('');
           }
           return remaining;
         });
@@ -356,7 +350,6 @@ export function usePatients() {
         });
       } catch (err) {
         rollbackTo(snapshot);
-        setError(errorMessage(err, 'Failed to archive patient.'));
         throw err;
       } finally {
         setIsSaving(false);
@@ -372,7 +365,6 @@ export function usePatients() {
     setSelectedPatientId,
     searchQuery,
     setSearchQuery,
-    filteredPatients,
     todayCount,
     isLoading,
     isSaving,
