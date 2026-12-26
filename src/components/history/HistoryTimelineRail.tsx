@@ -1,19 +1,22 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   Phone,
   MapPin,
   CheckCircle2,
-  ArrowUpRight,
 } from 'lucide-react';
 import { Patient, PastVisit } from '@/types';
 import { formatCurrency } from '@/utils/formatters';
 import { playUiCue } from '@/utils/sound';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { useSettingsContext } from '@/context/SettingsContext';
+import { PatientActions } from '@/components/patients/PatientActions';
+import { HistoryVisitCard } from '@/components/ui/clinical';
 import { OpdHistoryVisitCard } from './OpdHistoryVisitCard';
+
+/** Visits shown before the doctor asks for the full history. */
+const RECENT_VISITS = 3;
 
 interface HistoryTimelineRailProps {
   patient: Patient;
@@ -26,11 +29,12 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
 }) => {
   const { settlePatientDues, focusedVisitId, setFocusedVisitId } = usePatientsContext();
   const { audioChimeEnabled, clinicConfig } = useSettingsContext();
+  const [isShowingAll, setIsShowingAll] = useState(false);
   const [isSettledJustNow, setIsSettledJustNow] = useState(false);
   const [settleError, setSettleError] = useState<{ patientId: string; message: string } | null>(null);
   const historyScrollRef = useRef<HTMLDivElement>(null);
 
-  // Bring a visit opened from Analytics or the Patient Archive into view.
+  // Bring a visit opened from Analytics into view.
   useEffect(() => {
     if (!focusedVisitId || !historyScrollRef.current) return;
     const card = Array.from(
@@ -49,7 +53,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
   }, [patient.pastVisits]);
 
   const recentVisits = useMemo(() => {
-    const recent = patient.pastVisits.slice(0, 3);
+    const recent = patient.pastVisits.slice(0, RECENT_VISITS);
     if (focusedVisitId && !recent.some((v) => v.id === focusedVisitId)) {
       const focused = patient.pastVisits.find((v) => v.id === focusedVisitId);
       if (focused) return [...recent, focused];
@@ -102,23 +106,7 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             </div>
           </div>
 
-          {/* 1-Click Settle Dues Action on Patient Banner */}
-          {totalDue > 0 ? (
-            <button
-              type="button"
-              onClick={() => void handleSettleDues()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer shrink-0 animate-in fade-in"
-              title={`Click to settle outstanding dues of ${formatCurrency(totalDue, clinicConfig.currency)}`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Settle Due: {formatCurrency(totalDue, clinicConfig.currency)}</span>
-            </button>
-          ) : isSettledJustNow ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 text-white font-bold text-xs shadow-xs animate-in fade-in">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Dues Cleared!</span>
-            </span>
-          ) : null}
+          <PatientActions patient={patient} />
         </div>
 
         {/* Secondary Contact Bar */}
@@ -132,6 +120,24 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             {patient.phone}
           </span>
         </div>
+
+        {/* 1-Click Settle Dues Action on Patient Banner */}
+        {totalDue > 0 ? (
+          <button
+            type="button"
+            onClick={() => void handleSettleDues()}
+            className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-white font-bold text-xs shadow-md transition-all active:scale-95 cursor-pointer animate-in fade-in"
+            title={`Click to settle outstanding dues of ${formatCurrency(totalDue, clinicConfig.currency)}`}
+          >
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Settle Due: {formatCurrency(totalDue, clinicConfig.currency)}</span>
+          </button>
+        ) : isSettledJustNow ? (
+          <span className="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 text-white font-bold text-xs shadow-xs animate-in fade-in">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>Dues Cleared!</span>
+          </span>
+        ) : null}
       </div>
 
       {settleError?.patientId === patient.id && (
@@ -146,14 +152,20 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           <h2 className="font-display text-base font-bold text-content-primary">
             History
           </h2>
-          <Link
-            href="/patients"
-            className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors"
-            title="Open complete medical record in Patients"
-          >
-            <span>Details</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          {patient.pastVisits.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setIsShowingAll((showing) => !showing)}
+              aria-expanded={isShowingAll}
+              className="text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+              {isShowingAll
+                ? 'Show less'
+                : patient.pastVisits.length > RECENT_VISITS
+                  ? `Show all ${patient.pastVisits.length} visits`
+                  : 'Show details'}
+            </button>
+          )}
         </div>
 
         <div ref={historyScrollRef}>
@@ -166,16 +178,29 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
             </div>
           ) : (
             <div className="flex flex-col gap-2.5 my-1">
-              {recentVisits.map((visit, index) => (
-                <OpdHistoryVisitCard
-                  key={visit.id}
-                  visit={visit}
-                  isLatest={index === 0}
-                  isFocused={visit.id === focusedVisitId}
-                  onEdit={onEditVisit}
-                  patientName={patient.fullName}
-                />
-              ))}
+              {isShowingAll
+                ? patient.pastVisits.map((visit, index) => (
+                    <HistoryVisitCard
+                      key={visit.id}
+                      visit={visit}
+                      consultationNumber={patient.pastVisits.length - index}
+                      isLatest={index === 0}
+                      isFocused={visit.id === focusedVisitId}
+                      onEdit={onEditVisit}
+                      currency={clinicConfig.currency}
+                      patientName={patient.fullName}
+                    />
+                  ))
+                : recentVisits.map((visit, index) => (
+                    <OpdHistoryVisitCard
+                      key={visit.id}
+                      visit={visit}
+                      isLatest={index === 0}
+                      isFocused={visit.id === focusedVisitId}
+                      onEdit={onEditVisit}
+                      patientName={patient.fullName}
+                    />
+                  ))}
             </div>
           )}
         </div>

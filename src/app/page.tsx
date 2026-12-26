@@ -124,7 +124,7 @@ export default function OpdPage() {
       {selectedPatient ? (
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(290px,1fr)_minmax(0,2fr)] gap-5 lg:gap-6 items-start">
           <div data-opd-column="history" className="min-w-0">
-            <HistoryTimelineRail patient={selectedPatient} />
+            <HistoryTimelineRail key={selectedPatient.id} patient={selectedPatient} />
           </div>
           <div data-opd-column="editor" className="min-w-0">
             <ConsultationComposer
