@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
+  Baby,
   CalendarDays,
   ChevronDown,
   PencilLine,
@@ -12,7 +13,6 @@ import {
   Venus,
   UserRound,
   UserRoundSearch,
-  VenusAndMars,
   UsersRound,
   X,
 } from 'lucide-react';
@@ -24,6 +24,8 @@ import { playUiCue } from '@/utils/sound';
 import { formatLastVisitLabel, getClinicDateString } from '@/lib/clinicDate';
 import { usePresence } from '@/hooks/usePresence';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
+
+const DEFAULT_LOCALITY = LOCALITY_PRESETS[0] || 'Taxila Cantt';
 
 interface NewPatientDrawerProps {
   isOpen: boolean;
@@ -44,10 +46,10 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
   const [fullName, setFullName] = useState('');
   const [relationType, setRelationType] = useState<RelationType>('s/o');
   const [relativeName, setRelativeName] = useState('');
-  const [age, setAge] = useState<number>(35);
+  const [age, setAge] = useState('');
   const [gender, setGender] = useState<Gender>('Male');
-  const [phone, setPhone] = useState('0300-');
-  const [locality, setLocality] = useState<string>(LOCALITY_PRESETS[0] || 'Taxila Cantt');
+  const [phone, setPhone] = useState('');
+  const [locality, setLocality] = useState<string>(DEFAULT_LOCALITY);
   const [feeOverride, setFeeOverride] = useState<number | null>(null);
   const fee = feeOverride ?? clinicConfig.defaultConsultationFee;
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -64,6 +66,10 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
       setSubmitError('Please fill in Patient Name and Relative Name.');
       return;
     }
+    if (!age.trim() || !locality.trim()) {
+      setSubmitError('Please fill in Age and Locality.');
+      return;
+    }
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -74,7 +80,7 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
         fullName: fullName.trim(),
         relationType,
         relativeName: relativeName.trim(),
-        age,
+        age: Number(age),
         gender,
         phone,
         locality,
@@ -84,8 +90,14 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
         initialFee: fee,
       });
 
+      // Nothing may carry over to the next patient.
       setFullName('');
+      setRelationType('s/o');
       setRelativeName('');
+      setAge('');
+      setGender('Male');
+      setPhone('');
+      setLocality(DEFAULT_LOCALITY);
       setFeeOverride(null);
       onClose();
       playUiCue('register', audioChimeEnabled);
@@ -109,6 +121,9 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
       }`}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-patient-title"
         className={`modal-surface w-full max-w-[904px] min-h-[674px] bg-[#fdfcfb] rounded-[20px] shadow-2xl border border-border-subtle flex flex-col max-h-[calc(100vh-32px)] overflow-hidden ${
           isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
         }`}
@@ -124,7 +139,7 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
               </svg>
             </div>
             <div className="flex flex-col">
-              <h2 className="font-display text-lg sm:text-[28px] font-bold text-content-primary leading-tight">
+              <h2 id="new-patient-title" className="font-display text-lg sm:text-[28px] font-bold text-content-primary leading-tight">
                 New Patient Registration
               </h2>
               <span className="mt-1 text-xs sm:text-base text-content-primary/75 font-medium">
@@ -221,11 +236,11 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
                 {[
                   { value: 'Male' as Gender, label: 'Male', icon: UserRound },
                   { value: 'Female' as Gender, label: 'Female', icon: Venus },
-                  { value: 'Child' as Gender, label: 'Other', icon: VenusAndMars },
+                  { value: 'Child' as Gender, label: 'Child', icon: Baby },
                 ].map((option) => {
                   const Icon = option.icon;
                   const isSelected =
-                    (option.value === 'Child' ? gender === 'Child' : gender === option.value);
+                    gender === option.value;
                   return (
                     <button
                       key={option.value}
@@ -255,10 +270,12 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
                 <input
                   id="patient-age"
                   type="number"
-                  min="1"
+                  required
+                  min="0"
                   max="120"
+                  placeholder="--"
                   value={age}
-                  onChange={(e) => setAge(Number(e.target.value))}
+                  onChange={(e) => setAge(e.target.value)}
                   className="w-10 min-w-0 bg-transparent text-center text-lg font-bold text-content-primary focus:outline-none"
                 />
                 <span className="text-sm text-content-secondary font-medium">Years</span>
@@ -346,6 +363,7 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
                   <input
                     id="opd-initial-fee"
                     type="number"
+                    min="0"
                     value={fee}
                     onChange={(e) => setFeeOverride(Number(e.target.value))}
                     className="w-full min-w-0 bg-transparent text-xl font-bold text-content-primary focus:outline-none"
@@ -358,7 +376,7 @@ export const NewPatientDrawer: React.FC<NewPatientDrawerProps> = ({
 
           {/* Modal Actions */}
           {submitError && (
-            <div className="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+            <div role="alert" className="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
               {submitError}
             </div>
           )}

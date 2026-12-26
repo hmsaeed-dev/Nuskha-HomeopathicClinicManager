@@ -1,31 +1,54 @@
 import { useState, useCallback } from 'react';
 import { FeeStatus, Patient, ReactionType, PrescriptionItem, DispensingVehicle } from '@/types';
-import { DEFAULT_INITIAL_PRESCRIPTIONS } from '@/constants/clinical';
 import { useSettingsContext } from '@/context/SettingsContext';
 
 interface UseConsultationFormProps {
   patient: Patient;
 }
 
+const blankPrescription = (id: string): PrescriptionItem => ({
+  id,
+  remedy: '',
+  potency: '30C',
+  vehicle: 'Drops (Water)' as DispensingVehicle,
+  dosage: '',
+});
+
 export function useConsultationForm({ patient }: UseConsultationFormProps) {
   const { clinicConfig } = useSettingsContext();
-  const [reaction, setReaction] = useState<ReactionType>('Improved');
-  const [symptoms, setSymptoms] = useState<string>(
-    'Migraine 70% better; occasional morning gastric acidity persists after heavy meals.'
-  );
+  // Registering a patient opens today's visit with a token and fee; this form
+  // completes it. A patient with no other visits is on their first visit.
+  const openVisit = patient.pastVisits.find((v) => v.awaitingConsultation);
+  const isFirstVisit = patient.pastVisits.every((v) => v.awaitingConsultation);
+
+  // Null means "not chosen": a follow-up reaction is never assumed.
+  const [reactionChoice, setReaction] = useState<ReactionType | null>(null);
+  const reaction = reactionChoice ?? (isFirstVisit ? 'First Visit' : null);
+  const [symptoms, setSymptoms] = useState<string>('');
   const [durationOverride, setDurationOverride] = useState<number | null>(null);
-  const [prescriptions, setPrescriptions] = useState<PrescriptionItem[]>(
-    DEFAULT_INITIAL_PRESCRIPTIONS
-  );
-  const [doctorNotes, setDoctorNotes] = useState<string>(
-    'Continue Bryonia 200C for 2 weeks; review if acidity persists.'
-  );
+  const [prescriptions, setPrescriptions] = useState<PrescriptionItem[]>(() => [
+    blankPrescription('rx-first'),
+  ]);
+  const [doctorNotes, setDoctorNotes] = useState<string>('');
   const [feeOverride, setFeeOverride] = useState<number | null>(null);
   const durationDays = durationOverride ?? clinicConfig.defaultCourseDays;
-  const fee = feeOverride ?? clinicConfig.defaultConsultationFee;
+  const fee = feeOverride ?? openVisit?.fee ?? clinicConfig.defaultConsultationFee;
   const setDurationDays = useCallback((days: number) => setDurationOverride(days), []);
   const setFee = useCallback((nextFee: number) => setFeeOverride(nextFee), []);
-  const [feeStatus, setFeeStatus] = useState<FeeStatus>('Paid');
+  // A zero fee is always Free; Paid/Due is remembered while the amount is edited.
+  const [paymentChoice, setPaymentChoice] = useState<'Paid' | 'Due'>('Paid');
+  const feeStatus: FeeStatus = fee === 0 ? 'Free' : paymentChoice;
+  const setFeeStatus = useCallback(
+    (status: FeeStatus) => {
+      if (status === 'Free') {
+        setFeeOverride(0);
+        return;
+      }
+      setPaymentChoice(status);
+      if (fee === 0) setFeeOverride(null);
+    },
+    [fee]
+  );
   const [activeRemedySearchIndex, setActiveRemedySearchIndex] = useState<number | null>(null);
 
   // Repeat Previous Prescription handler
@@ -46,16 +69,7 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
 
   // Add new remedy row
   const handleAddRemedy = useCallback(() => {
-    setPrescriptions((prev) => [
-      ...prev,
-      {
-        id: `rx-${Date.now()}`,
-        remedy: '',
-        potency: '30C',
-        vehicle: 'Drops (Water)' as DispensingVehicle,
-        dosage: '3 drops BD in water',
-      },
-    ]);
+    setPrescriptions((prev) => [...prev, blankPrescription(`rx-${Date.now()}`)]);
   }, []);
 
   // Remove a remedy row
@@ -73,14 +87,20 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     []
   );
 
-  // Apply quick dosage macro
-  const handleApplyDosageMacro = useCallback((index: number, macro: string) => {
-    setPrescriptions((prev) =>
-      prev.map((item, i) => (i === index ? { ...item, dosage: macro } : item))
-    );
+  // Return to a blank form once a consultation is safely stored
+  const resetForm = useCallback(() => {
+    setReaction(null);
+    setSymptoms('');
+    setDurationOverride(null);
+    setPrescriptions([blankPrescription(`rx-${Date.now()}`)]);
+    setDoctorNotes('');
+    setFeeOverride(null);
+    setPaymentChoice('Paid');
+    setActiveRemedySearchIndex(null);
   }, []);
 
   return {
+    openVisit,
     reaction,
     setReaction,
     symptoms,
@@ -101,6 +121,6 @@ export function useConsultationForm({ patient }: UseConsultationFormProps) {
     handleAddRemedy,
     handleRemoveRemedy,
     handleUpdateRemedy,
-    handleApplyDosageMacro,
+    resetForm,
   };
 }

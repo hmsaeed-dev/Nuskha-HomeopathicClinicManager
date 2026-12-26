@@ -300,6 +300,9 @@ export const SettingsModal: React.FC = () => {
       }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
         className={`modal-surface relative flex h-[min(664px,calc(100vh-32px))] w-full max-w-258 flex-col overflow-hidden rounded-[20px] border border-border-subtle bg-white shadow-2xl ${
           isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
         }`}
@@ -329,7 +332,7 @@ export const SettingsModal: React.FC = () => {
 
             <div className="relative z-10 flex items-center gap-3 pb-4 md:gap-4">
               <div className="min-w-0">
-                <h2 className="font-display text-lg font-bold leading-tight text-content-primary md:text-xl">
+                <h2 id="settings-title" className="font-display text-lg font-bold leading-tight text-content-primary md:text-xl">
                   Settings
                 </h2>
                 <p className="mt-1 text-xs font-medium text-content-secondary">

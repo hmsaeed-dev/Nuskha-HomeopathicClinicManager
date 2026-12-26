@@ -1,4 +1,3 @@
-import { PrescriptionItem } from "@/types";
 import {
   DISPENSING_VEHICLE_VALUES,
   getReactionMeta,
@@ -104,24 +103,3 @@ export const COMMON_REMEDIES: readonly string[] = [
   "Sulphur",
   "Thuja Occidentalis",
 ] as const;
-
-/**
- * Initial Default Prescription Template
- */
-export const DEFAULT_INITIAL_PRESCRIPTIONS: PrescriptionItem[] = [
-  {
-    id: "rx-default-1",
-    remedy: "Bryonia Alba",
-    potency: "200C",
-    vehicle: "Drops (Water)",
-    dosage: "3 drops BD in water",
-    isRepeat: true,
-  },
-  {
-    id: "rx-default-2",
-    remedy: "Nux Vomica",
-    potency: "30C",
-    vehicle: "Pills (Globules)",
-    dosage: "4 pills HS",
-  },
-];
