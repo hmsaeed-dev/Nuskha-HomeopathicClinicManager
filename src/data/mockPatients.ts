@@ -18,41 +18,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 14,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-6-1",
-        "name": "Chronic Gastric Acidity & Reflux",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Chronic Gastric Acidity & Reflux",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1037",
@@ -410,41 +375,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 15,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-7-1",
-        "name": "Sciatica & Lumbar Spondylosis",
-        "severity": "Moderate",
-        "trend": "Declining",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Sciatica & Lumbar Spondylosis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1033",
@@ -807,41 +737,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Mohallah Farooqia",
     "totalVisits": 12,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-8-1",
-        "name": "Dyspepsia & Flatulence",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "8 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Dyspepsia & Flatulence",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1044",
@@ -1173,41 +1068,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Lala Rukh",
     "totalVisits": 15,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-9-1",
-        "name": "Chronic Gastric Acidity & Reflux",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Chronic Gastric Acidity & Reflux",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1016",
@@ -1610,41 +1470,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Sarai Kala",
     "totalVisits": 10,
     "lastVisitDate": "13 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-10-1",
-        "name": "Anxiety & Anticipatory Tremors",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Anxiety & Anticipatory Tremors",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "03 Nov",
-          "date": "03 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "07 Nov",
-          "date": "07 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "09 Nov",
-          "date": "09 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1166",
@@ -1878,41 +1703,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Museum Road",
     "totalVisits": 13,
     "lastVisitDate": "21 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-11-1",
-        "name": "Right-Sided Migraine",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "4 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Right-Sided Migraine",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1060",
@@ -2233,41 +2023,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Faisal Hills",
     "totalVisits": 16,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-12-1",
-        "name": "Sciatica & Lumbar Spondylosis",
-        "severity": "Moderate",
-        "trend": "Declining",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Sciatica & Lumbar Spondylosis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "12 Nov",
-          "date": "12 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1014",
@@ -2667,41 +2422,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Model Town",
     "totalVisits": 8,
     "lastVisitDate": "23 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-13-1",
-        "name": "Allergic Asthma & Wheezing",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "3 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Allergic Asthma & Wheezing",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "07 Nov",
-          "date": "07 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "12 Nov",
-          "date": "12 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1020",
@@ -2901,41 +2621,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 19,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-14-1",
-        "name": "Renal Calculi (Left Flank Pain)",
-        "severity": "Severe",
-        "trend": "Declining",
-        "duration": "4 wks"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Renal Calculi (Left Flank Pain)",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1038",
@@ -3406,41 +3091,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Mohallah Farooqia",
     "totalVisits": 13,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-15-1",
-        "name": "Chronic Gastric Acidity & Reflux",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Chronic Gastric Acidity & Reflux",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1035",
@@ -3769,41 +3419,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Faisal Hills",
     "totalVisits": 12,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-16-1",
-        "name": "Throbbing Headache & Photophobia",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "6 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Throbbing Headache & Photophobia",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1012",
@@ -4103,36 +3718,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 3,
     "lastVisitDate": "14 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-17-1",
-        "name": "Dry Eczema & Pruritus",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "18 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Dry Eczema & Pruritus",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "14 Apr",
-          "date": "14 Apr 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Sep",
-          "date": "18 Sep 2026",
-          "score": 60
-        },
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 40
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1152",
@@ -4227,41 +3812,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 9,
     "lastVisitDate": "20 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-18-1",
-        "name": "Knee Osteoarthritis",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "5 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Knee Osteoarthritis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1077",
@@ -4474,41 +4024,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Model Town",
     "totalVisits": 12,
     "lastVisitDate": "15 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-19-1",
-        "name": "Throbbing Headache & Photophobia",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "6 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Throbbing Headache & Photophobia",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "11 Nov",
-          "date": "11 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "12 Nov",
-          "date": "12 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1142",
@@ -4832,41 +4347,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Lala Rukh",
     "totalVisits": 15,
     "lastVisitDate": "23 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-20-1",
-        "name": "Dry Eczema & Pruritus",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "18 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Dry Eczema & Pruritus",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1021",
@@ -5229,41 +4709,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Sarai Kala",
     "totalVisits": 13,
     "lastVisitDate": "15 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-21-1",
-        "name": "Right-Sided Migraine",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "4 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Right-Sided Migraine",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "02 Nov",
-          "date": "02 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "10 Nov",
-          "date": "10 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1146",
@@ -5576,41 +5021,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Museum Road",
     "totalVisits": 12,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-22-1",
-        "name": "Allergic Rhinitis & Sinusitis",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Allergic Rhinitis & Sinusitis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1011",
@@ -5910,41 +5320,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Faisal Hills",
     "totalVisits": 12,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-23-1",
-        "name": "Chronic Gastric Acidity & Reflux",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Chronic Gastric Acidity & Reflux",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "09 Nov",
-          "date": "09 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1013",
@@ -6276,41 +5651,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 7,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-24-1",
-        "name": "Allergic Asthma & Wheezing",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "3 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Allergic Asthma & Wheezing",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "15 Oct",
-          "date": "15 Oct 2026",
-          "score": 80
-        },
-        {
-          "label": "11 Nov",
-          "date": "11 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1003",
@@ -6489,41 +5829,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 10,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-25-1",
-        "name": "Dry Eczema & Pruritus",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "18 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Dry Eczema & Pruritus",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "04 Nov",
-          "date": "04 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1034",
@@ -6781,41 +6086,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Mohallah Farooqia",
     "totalVisits": 11,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-26-1",
-        "name": "Knee Osteoarthritis",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "5 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Knee Osteoarthritis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1017",
@@ -7110,41 +6380,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Lala Rukh",
     "totalVisits": 16,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-27-1",
-        "name": "Allergic Sneezing & Coryza",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Allergic Sneezing & Coryza",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1002",
@@ -7536,41 +6771,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Model Town",
     "totalVisits": 11,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-28-1",
-        "name": "Right-Sided Migraine",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "4 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Right-Sided Migraine",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "08 Nov",
-          "date": "08 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "12 Nov",
-          "date": "12 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1006",
@@ -7857,41 +7057,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Sarai Kala",
     "totalVisits": 12,
     "lastVisitDate": "20 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-29-1",
-        "name": "Dyspepsia & Flatulence",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "8 mos"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Dyspepsia & Flatulence",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1072",
@@ -8199,41 +7364,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 9,
     "lastVisitDate": "20 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-30-1",
-        "name": "Anxiety & Anticipatory Tremors",
-        "severity": "Moderate",
-        "trend": "Stable",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Anxiety & Anticipatory Tremors",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "09 Nov",
-          "date": "09 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "12 Nov",
-          "date": "12 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1074",
@@ -8470,41 +7600,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 19,
     "lastVisitDate": "23 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-31-1",
-        "name": "Allergic Rhinitis & Sinusitis",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Allergic Rhinitis & Sinusitis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1019",
@@ -8999,41 +8094,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 15,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-32-1",
-        "name": "Pediatric Recurrent Tonsillitis",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Pediatric Recurrent Tonsillitis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1009",
@@ -9396,41 +8456,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Faisal Hills",
     "totalVisits": 14,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-33-1",
-        "name": "Infant Dentition Colic & Fever",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 wks"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Infant Dentition Colic & Fever",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1047",
@@ -9788,41 +8813,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 9,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-34-1",
-        "name": "Infant Dentition Colic & Fever",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 wks"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Infant Dentition Colic & Fever",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1010",
@@ -10051,41 +9041,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Mohallah Farooqia",
     "totalVisits": 10,
     "lastVisitDate": "23 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-35-1",
-        "name": "Pediatric Recurrent Tonsillitis",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Pediatric Recurrent Tonsillitis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1023",
@@ -10335,41 +9290,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Lala Rukh",
     "totalVisits": 5,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-36-1",
-        "name": "Allergic Sneezing & Coryza",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Allergic Sneezing & Coryza",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1036",
@@ -10506,41 +9426,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Museum Road",
     "totalVisits": 6,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-37-1",
-        "name": "Infant Dentition Colic & Fever",
-        "severity": "Mild",
-        "trend": "Improving",
-        "duration": "2 wks"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Infant Dentition Colic & Fever",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "05 Nov",
-          "date": "05 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "06 Nov",
-          "date": "06 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1004",
@@ -10706,41 +9591,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 9,
     "lastVisitDate": "20 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-38-1",
-        "name": "Pediatric Recurrent Tonsillitis",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Pediatric Recurrent Tonsillitis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1071",
@@ -10961,41 +9811,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Cantt",
     "totalVisits": 14,
     "lastVisitDate": "22 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-39-1",
-        "name": "Pediatric Recurrent Tonsillitis",
-        "severity": "Moderate",
-        "trend": "Improving",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Pediatric Recurrent Tonsillitis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1043",
@@ -11353,41 +10168,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Mohallah Farooqia",
     "totalVisits": 11,
     "lastVisitDate": "23 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-40-1",
-        "name": "Knee Osteoarthritis",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "5 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Knee Osteoarthritis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1025",
@@ -11674,41 +10454,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 10,
     "lastVisitDate": "21 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-41-1",
-        "name": "Sciatica & Lumbar Spondylosis",
-        "severity": "Moderate",
-        "trend": "Declining",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Sciatica & Lumbar Spondylosis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "08 Nov",
-          "date": "08 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1050",
@@ -11950,41 +10695,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Taxila Cantt",
     "totalVisits": 7,
     "lastVisitDate": "23 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-42-1",
-        "name": "Knee Osteoarthritis",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "5 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Knee Osteoarthritis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "09 Nov",
-          "date": "09 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1022",
@@ -12171,41 +10881,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Wah Model Town",
     "totalVisits": 11,
     "lastVisitDate": "21 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-43-1",
-        "name": "Chronic Gastric Acidity & Reflux",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "2 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Chronic Gastric Acidity & Reflux",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "12 Nov",
-          "date": "12 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "21 Nov",
-          "date": "21 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1063",
@@ -12468,41 +11143,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Mohallah Farooqia",
     "totalVisits": 13,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-44-1",
-        "name": "Knee Osteoarthritis",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "5 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Knee Osteoarthritis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "17 Nov",
-          "date": "17 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "18 Nov",
-          "date": "18 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "22 Nov",
-          "date": "22 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1015",
@@ -12831,41 +11471,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Sarai Kala",
     "totalVisits": 9,
     "lastVisitDate": "20 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-45-1",
-        "name": "Sciatica & Lumbar Spondylosis",
-        "severity": "Moderate",
-        "trend": "Declining",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Sciatica & Lumbar Spondylosis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "10 Nov",
-          "date": "10 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "14 Nov",
-          "date": "14 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "19 Nov",
-          "date": "19 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "20 Nov",
-          "date": "20 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1070",
@@ -13094,41 +11699,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Sarai Kala",
     "totalVisits": 15,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-46-1",
-        "name": "Knee Osteoarthritis",
-        "severity": "Severe",
-        "trend": "Improving",
-        "duration": "5 yrs"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Knee Osteoarthritis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "15 Nov",
-          "date": "15 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1008",
@@ -13523,41 +12093,6 @@ export const EXTENDED_PATIENTS: Patient[] = [
     "locality": "Faisal Hills",
     "totalVisits": 6,
     "lastVisitDate": "24 Nov 2026",
-    "chiefComplaints": [
-      {
-        "id": "cc-p-47-1",
-        "name": "Sciatica & Lumbar Spondylosis",
-        "severity": "Moderate",
-        "trend": "Declining",
-        "duration": "1 yr"
-      }
-    ],
-    "severityTrend": {
-      "complaintName": "Sciatica & Lumbar Spondylosis",
-      "overallRelief": "-65% relief",
-      "history": [
-        {
-          "label": "13 Nov",
-          "date": "13 Nov 2026",
-          "score": 80
-        },
-        {
-          "label": "16 Nov",
-          "date": "16 Nov 2026",
-          "score": 60
-        },
-        {
-          "label": "23 Nov",
-          "date": "23 Nov 2026",
-          "score": 40
-        },
-        {
-          "label": "24 Nov",
-          "date": "24 Nov 2026",
-          "score": 20
-        }
-      ]
-    },
     "pastVisits": [
       {
         "id": "v-1001",

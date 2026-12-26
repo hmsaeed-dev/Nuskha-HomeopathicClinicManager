@@ -14,41 +14,6 @@ export const INITIAL_PATIENTS: Patient[] = [
 		"locality": "Taxila Cantt",
 		"totalVisits": 10,
 		"lastVisitDate": "24 Nov 2026",
-		"chiefComplaints": [
-				{
-						"id": "cc-p-1-1",
-						"name": "Right-Sided Migraine",
-						"severity": "Moderate",
-						"trend": "Improving",
-						"duration": "4 yrs"
-				}
-		],
-		"severityTrend": {
-				"complaintName": "Right-Sided Migraine",
-				"overallRelief": "-65% relief",
-				"history": [
-						{
-								"label": "20 Nov",
-								"date": "20 Nov 2026",
-								"score": 80
-						},
-						{
-								"label": "22 Nov",
-								"date": "22 Nov 2026",
-								"score": 60
-						},
-						{
-								"label": "23 Nov",
-								"date": "23 Nov 2026",
-								"score": 40
-						},
-						{
-								"label": "24 Nov",
-								"date": "24 Nov 2026",
-								"score": 20
-						}
-				]
-		},
 		"pastVisits": [
 				{
 						"id": "v-1007",
@@ -314,41 +279,6 @@ export const INITIAL_PATIENTS: Patient[] = [
 		"locality": "Mohallah Farooqia",
 		"totalVisits": 16,
 		"lastVisitDate": "24 Nov 2026",
-		"chiefComplaints": [
-				{
-						"id": "cc-p-2-1",
-						"name": "Allergic Rhinitis & Sinusitis",
-						"severity": "Mild",
-						"trend": "Improving",
-						"duration": "2 yrs"
-				}
-		],
-		"severityTrend": {
-				"complaintName": "Allergic Rhinitis & Sinusitis",
-				"overallRelief": "-65% relief",
-				"history": [
-						{
-								"label": "18 Nov",
-								"date": "18 Nov 2026",
-								"score": 80
-						},
-						{
-								"label": "22 Nov",
-								"date": "22 Nov 2026",
-								"score": 60
-						},
-						{
-								"label": "23 Nov",
-								"date": "23 Nov 2026",
-								"score": 40
-						},
-						{
-								"label": "24 Nov",
-								"date": "24 Nov 2026",
-								"score": 20
-						}
-				]
-		},
 		"pastVisits": [
 				{
 						"id": "v-1005",
@@ -772,41 +702,6 @@ export const INITIAL_PATIENTS: Patient[] = [
 		"locality": "Wah Model Town",
 		"totalVisits": 5,
 		"lastVisitDate": "24 Nov 2026",
-		"chiefComplaints": [
-				{
-						"id": "cc-p-3-1",
-						"name": "Knee Osteoarthritis",
-						"severity": "Severe",
-						"trend": "Improving",
-						"duration": "5 yrs"
-				}
-		],
-		"severityTrend": {
-				"complaintName": "Knee Osteoarthritis",
-				"overallRelief": "-65% relief",
-				"history": [
-						{
-								"label": "18 Sep",
-								"date": "18 Sep 2026",
-								"score": 80
-						},
-						{
-								"label": "03 Nov",
-								"date": "03 Nov 2026",
-								"score": 60
-						},
-						{
-								"label": "05 Nov",
-								"date": "05 Nov 2026",
-								"score": 40
-						},
-						{
-								"label": "24 Nov",
-								"date": "24 Nov 2026",
-								"score": 20
-						}
-				]
-		},
 		"pastVisits": [
 				{
 						"id": "v-1018",
@@ -935,41 +830,6 @@ export const INITIAL_PATIENTS: Patient[] = [
 		"locality": "Taxila Cantt",
 		"totalVisits": 20,
 		"lastVisitDate": "21 Nov 2026",
-		"chiefComplaints": [
-				{
-						"id": "cc-p-4-1",
-						"name": "Renal Calculi (Left Flank Pain)",
-						"severity": "Severe",
-						"trend": "Declining",
-						"duration": "4 wks"
-				}
-		],
-		"severityTrend": {
-				"complaintName": "Renal Calculi (Left Flank Pain)",
-				"overallRelief": "-65% relief",
-				"history": [
-						{
-								"label": "12 Nov",
-								"date": "12 Nov 2026",
-								"score": 80
-						},
-						{
-								"label": "15 Nov",
-								"date": "15 Nov 2026",
-								"score": 60
-						},
-						{
-								"label": "19 Nov",
-								"date": "19 Nov 2026",
-								"score": 40
-						},
-						{
-								"label": "21 Nov",
-								"date": "21 Nov 2026",
-								"score": 20
-						}
-				]
-		},
 		"pastVisits": [
 				{
 						"id": "v-1059",
@@ -1501,41 +1361,6 @@ export const INITIAL_PATIENTS: Patient[] = [
 		"locality": "Lala Rukh",
 		"totalVisits": 9,
 		"lastVisitDate": "16 Nov 2026",
-		"chiefComplaints": [
-				{
-						"id": "cc-p-5-1",
-						"name": "Allergic Sneezing & Coryza",
-						"severity": "Mild",
-						"trend": "Improving",
-						"duration": "2 yrs"
-				}
-		],
-		"severityTrend": {
-				"complaintName": "Allergic Sneezing & Coryza",
-				"overallRelief": "-65% relief",
-				"history": [
-						{
-								"label": "02 Nov",
-								"date": "02 Nov 2026",
-								"score": 80
-						},
-						{
-								"label": "05 Nov",
-								"date": "05 Nov 2026",
-								"score": 60
-						},
-						{
-								"label": "10 Nov",
-								"date": "10 Nov 2026",
-								"score": 40
-						},
-						{
-								"label": "16 Nov",
-								"date": "16 Nov 2026",
-								"score": 20
-						}
-				]
-		},
 		"pastVisits": [
 				{
 						"id": "v-1122",
@@ -1774,6 +1599,5 @@ export const INITIAL_PATIENTS: Patient[] = [
 export {
 	COMMON_POTENCIES,
 	DISPENSING_VEHICLES,
-	DOSAGE_MACROS,
 	LOCALITY_PRESETS,
 } from "@/constants/clinical";

@@ -11,7 +11,6 @@ interface ClinicSettingsRow {
   currency: string;
   default_consultation_fee: number;
   default_course_days: number;
-  session_timings: string;
   available_course_durations: string;
   timezone: string;
 }
@@ -46,7 +45,6 @@ function mapSettingsRow(row: ClinicSettingsRow): {
       currency: row.currency,
       defaultConsultationFee: Number(row.default_consultation_fee),
       defaultCourseDays: row.default_course_days,
-      sessionTimings: row.session_timings,
       availableCourseDurations: durations,
     },
     timezone: row.timezone || 'Asia/Karachi',
@@ -59,7 +57,7 @@ export async function getSettings(): Promise<SettingsPayload> {
   const settingsRes = await pool.request().query<ClinicSettingsRow>(
     `SELECT name, doctor_name, subtitle, license_number, phone, address,
             currency, default_consultation_fee, default_course_days,
-            session_timings, available_course_durations, timezone
+            available_course_durations, timezone
      FROM dbo.clinic_settings WHERE id = 1`
   );
 
@@ -91,7 +89,6 @@ export async function updateClinicSettings(
     .input('currency', sql.NVarChar(20), merged.currency)
     .input('defaultFee', sql.Decimal(10, 2), merged.defaultConsultationFee)
     .input('defaultDays', sql.Int, merged.defaultCourseDays)
-    .input('sessionTimings', sql.NVarChar(150), merged.sessionTimings)
     .input(
       'availableDurations',
       sql.NVarChar(100),
@@ -111,19 +108,18 @@ export async function updateClinicSettings(
           currency = @currency,
           default_consultation_fee = @defaultFee,
           default_course_days = @defaultDays,
-          session_timings = @sessionTimings,
           available_course_durations = @availableDurations,
           updated_at = SYSDATETIMEOFFSET()
       WHEN NOT MATCHED THEN
         INSERT (
           id, name, doctor_name, subtitle, license_number, phone, address,
           currency, default_consultation_fee, default_course_days,
-          session_timings, available_course_durations, timezone
+          available_course_durations, timezone
         )
         VALUES (
           1, @name, @doctorName, @subtitle, @licenseNumber, @phone, @address,
           @currency, @defaultFee, @defaultDays,
-          @sessionTimings, @availableDurations, N'Asia/Karachi'
+          @availableDurations, N'Asia/Karachi'
         );
     `);
 
@@ -143,7 +139,6 @@ export async function resetSettingsToDefaults(): Promise<SettingsPayload> {
     .input('currency', sql.NVarChar(20), CLINIC_CONFIG.currency)
     .input('defaultFee', sql.Decimal(10, 2), CLINIC_CONFIG.defaultConsultationFee)
     .input('defaultDays', sql.Int, CLINIC_CONFIG.defaultCourseDays)
-    .input('sessionTimings', sql.NVarChar(150), CLINIC_CONFIG.sessionTimings)
     .input(
       'availableDurations',
       sql.NVarChar(100),
@@ -160,7 +155,6 @@ export async function resetSettingsToDefaults(): Promise<SettingsPayload> {
           currency = @currency,
           default_consultation_fee = @defaultFee,
           default_course_days = @defaultDays,
-          session_timings = @sessionTimings,
           available_course_durations = @availableDurations,
           updated_at = SYSDATETIMEOFFSET()
       WHERE id = 1;

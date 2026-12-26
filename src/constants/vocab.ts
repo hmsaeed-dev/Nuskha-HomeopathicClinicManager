@@ -134,19 +134,6 @@ export const GENDERS = [
   { value: 'Child', label: 'Child', longLabel: 'Child (Pediatric)' },
 ] as const;
 
-export const SEVERITIES = [
-  { value: 'Severe', label: 'Severe' },
-  { value: 'Moderate', label: 'Moderate' },
-  { value: 'Mild', label: 'Mild' },
-  { value: 'Relieved', label: 'Relieved' },
-] as const;
-
-export const TRENDS = [
-  { value: 'Declining', label: 'Declining' },
-  { value: 'Stable', label: 'Stable' },
-  { value: 'Improving', label: 'Improving' },
-] as const;
-
 export const VEHICLES = [
   { value: 'Pills (Globules)', label: 'Pills (Globules)' },
   { value: 'Drops (Water)', label: 'Drops (Water)' },
@@ -179,8 +166,6 @@ export type ReactionType = (typeof REACTIONS)[number]['value'];
 export type FeeStatus = (typeof FEE_STATUSES)[number]['value'];
 export type RelationType = (typeof RELATIONS)[number]['value'];
 export type Gender = (typeof GENDERS)[number]['value'];
-export type Severity = (typeof SEVERITIES)[number]['value'];
-export type Trend = (typeof TRENDS)[number]['value'];
 export type DispensingVehicle = (typeof VEHICLES)[number]['value'];
 export type DemographicCohort = (typeof DEMOGRAPHIC_COHORTS)[number];
 

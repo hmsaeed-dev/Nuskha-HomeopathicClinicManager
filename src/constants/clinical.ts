@@ -24,8 +24,6 @@ export {
   RELATIONS,
   REACTIONS,
   REACTION_TYPES,
-  SEVERITIES,
-  TRENDS,
   VEHICLES,
 } from "./vocab";
 
@@ -58,15 +56,6 @@ export function isRegistrationOnly(visit: {
     visit.prescriptions.length === 0
   );
 }
-
-/** Dosage phrases written to a new database by `npm run db:seed`. */
-export const DOSAGE_MACROS: readonly string[] = [
-  "3 drops BD in water",
-  "4 pills TDS",
-  "1 powder HS",
-  "4 pills BD",
-  "1 dose SOS",
-] as const;
 
 /**
  * Geographic Locality Presets

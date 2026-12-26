@@ -15,7 +15,6 @@ export interface ClinicConfig {
   currency: string;
   defaultConsultationFee: number;
   defaultCourseDays: number;
-  sessionTimings: string;
   availableCourseDurations: number[];
 }
 
@@ -29,7 +28,6 @@ export const CLINIC_CONFIG: ClinicConfig = {
   currency: process.env.NEXT_PUBLIC_CURRENCY || 'Rs.',
   defaultConsultationFee: Number(process.env.NEXT_PUBLIC_DEFAULT_FEE) || 500,
   defaultCourseDays: 15,
-  sessionTimings: 'Morning & Evening Sessions',
   availableCourseDurations: [3, 7, 15, 21, 30],
 };
 

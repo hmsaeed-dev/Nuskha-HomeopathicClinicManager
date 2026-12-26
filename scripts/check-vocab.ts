@@ -8,8 +8,6 @@ import {
   GENDERS,
   RELATIONS,
   REACTIONS,
-  SEVERITIES,
-  TRENDS,
   VEHICLES,
 } from '../src/constants/vocab';
 
@@ -28,8 +26,6 @@ const constraints: Array<{
   { name: 'CK_visits_fee_status', values: FEE_STATUS_VALUES },
   { name: 'CK_patients_gender', values: GENDERS.map((g) => g.value) },
   { name: 'CK_patients_relation_type', values: RELATIONS.map((r) => r.value) },
-  { name: 'CK_chief_complaints_severity', values: SEVERITIES.map((s) => s.value) },
-  { name: 'CK_chief_complaints_trend', values: TRENDS.map((t) => t.value) },
   { name: 'CK_prescriptions_vehicle', values: VEHICLES.map((v) => v.value) },
 ];
 
