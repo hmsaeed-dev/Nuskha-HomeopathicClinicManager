@@ -16,6 +16,7 @@ export async function listRemedies(): Promise<Remedy[]> {
     pool.request().query<Omit<Remedy, 'aliases'>>(`
       SELECT r.code, r.name, r.abbreviation, COALESCE(used.times, 0) AS timesPrescribed
       FROM ref.remedies r
+      INNER JOIN ref.sources s ON s.id = r.source_id AND s.code = N'boericke'
       LEFT JOIN (
         SELECT remedy_id, COUNT(*) AS times
         FROM dbo.prescriptions

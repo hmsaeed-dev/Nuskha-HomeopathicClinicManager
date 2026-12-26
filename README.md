@@ -21,6 +21,7 @@ Useful database scripts:
 
 - `npm run db:migrate` — apply `src/db/migrations/*.sql`
 - `npm run db:seed` — seed local reference data
+- `npm run db:books` — load the text for the Medicines tab (see [docs/BOOKS.md](docs/BOOKS.md))
 - `npm run db:backup` — create a `.bak` file in the configured backup directory
 
 ## Windows desktop app

@@ -91,6 +91,13 @@ const SHORTCUT_LIST: ShortcutItem[] = [
     context: 'Global',
   },
   {
+    id: 'f7',
+    category: 'Navigation',
+    keys: ['F7'],
+    description: 'Switch to Medicines Reference',
+    context: 'Global',
+  },
+  {
     id: 'help',
     category: 'Navigation',
     keys: ['?'],

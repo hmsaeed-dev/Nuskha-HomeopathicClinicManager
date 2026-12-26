@@ -51,6 +51,8 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         router.push('/register');
       } else if (tab === 'patients') {
         router.push('/patients');
+      } else if (tab === 'medicines') {
+        router.push('/medicines');
       }
     },
   });
