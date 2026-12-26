@@ -245,7 +245,8 @@ const MedicineReference: React.FC<{ medicines: Medicine[] }> = ({ medicines }) =
       }}
     >
       <div className="flex flex-col gap-5">
-        <div className="flex flex-col sm:flex-row gap-3">
+        {/* In front of the strip that the medicine's header keeps above itself while scrolling. */}
+        <div className="relative z-20 flex flex-col sm:flex-row gap-3">
           <div
             role="group"
             aria-label="Look up by"
@@ -314,7 +315,7 @@ const MedicineReference: React.FC<{ medicines: Medicine[] }> = ({ medicines }) =
           <button
             type="button"
             onClick={goBack}
-            className="self-start -my-1.5 px-2 py-1 rounded-lg inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:bg-brand-surface-subtle transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            className="relative z-20 self-start -my-1.5 px-2 py-1 rounded-lg inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:bg-brand-surface-subtle transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to {trail[trail.length - 1].title}
