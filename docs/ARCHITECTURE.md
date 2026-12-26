@@ -43,6 +43,7 @@ mindmap
       context/ (shared client state and feature operations)
         PatientsContext.tsx (patient selection, list, registration, consultation operations)
         SettingsContext.tsx (clinic settings, device preferences)
+        ConsultationDraftsContext.tsx (unsaved consultations per patient, kept in memory)
       hooks/ (stateful reusable client behavior)
         usePatients.ts (fetching, saving, optimistic state, search and refresh)
         useConsultationForm.ts (consultation/prescription form state)

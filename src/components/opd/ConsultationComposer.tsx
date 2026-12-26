@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useEffect, useCallback, useState, useRef } from 'react';
-import { RotateCcw, Plus, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, Plus, CheckCircle2, Trash2 } from 'lucide-react';
 import { FeeStatus, Patient, ReactionType, PrescriptionItem } from '@/types';
 import { useSettingsContext } from '@/context/SettingsContext';
 import { playUiCue } from '@/utils/sound';
-import { isUnusedPrescription, useConsultationForm } from '@/hooks/useConsultationForm';
+import { isUnusedPrescription } from '@/context/ConsultationDraftsContext';
+import { useConsultationForm } from '@/hooks/useConsultationForm';
+import { ConfirmDialog } from '@/components/ui/modal';
 import { FEE_STATUSES, REACTIONS } from '@/constants/vocab';
 import { isDialogOpen } from '@/utils/dialog';
 import { ReactionSelector } from './ReactionSelector';
@@ -57,11 +59,11 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isJustSaved, setIsJustSaved] = useState(false);
   const inFlightRef = useRef(false);
-  const pendingIdemKeyRef = useRef<string | null>(null);
 
   const {
     openVisit,
     isFirstVisit,
+    hasContent,
     reaction,
     setReaction,
     symptoms,
@@ -80,7 +82,19 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     handleRemoveRemedy,
     handleUpdateRemedy,
     resetForm,
+    getIdempotencyKey,
   } = useConsultationForm({ patient });
+
+  // Say so when the form opens with earlier unsaved work already in it.
+  const [isRestored, setIsRestored] = useState(hasContent);
+  const [isDiscardOpen, setIsDiscardOpen] = useState(false);
+
+  const handleDiscard = () => {
+    resetForm();
+    setSaveError(null);
+    setIsRestored(false);
+    setIsDiscardOpen(false);
+  };
 
   // The form mounts when a patient is opened. A first visit starts at
   // observations; a follow-up starts on the form so keys 1-4 set the reaction.
@@ -120,13 +134,6 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     setIsSubmitting(true);
     setSaveError(null);
 
-    if (!pendingIdemKeyRef.current) {
-      pendingIdemKeyRef.current =
-        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-          ? crypto.randomUUID()
-          : `idem-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    }
-
     try {
       await onSaveConsultation({
         reaction,
@@ -135,11 +142,11 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         durationDays,
         fee,
         feeStatus,
-        idempotencyKey: pendingIdemKeyRef.current,
+        idempotencyKey: getIdempotencyKey(),
       });
 
-      pendingIdemKeyRef.current = null;
       resetForm();
+      setIsRestored(false);
       setIsJustSaved(true);
       playUiCue('save', audioChimeEnabled);
     } catch (err) {
@@ -161,6 +168,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     fee,
     feeStatus,
     resetForm,
+    getIdempotencyKey,
   ]);
 
   const handleAddRemedyWithFocus = useCallback(() => {
@@ -282,6 +290,23 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           <RotateCcw className="w-4 h-4" />
         </button>
       </div>
+
+      {isRestored && hasContent && (
+        <div
+          role="status"
+          className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold flex items-center justify-between gap-3"
+        >
+          Continuing an unfinished consultation
+          <button
+            type="button"
+            onClick={() => setIsDiscardOpen(true)}
+            data-opd-focusable
+            className="px-2 py-1 rounded-lg underline underline-offset-2 hover:bg-amber-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          >
+            Discard
+          </button>
+        </div>
+      )}
 
       {/* 1. Reaction to Previous Remedy with 1-4 hotkeys */}
       <ReactionSelector
@@ -412,6 +437,17 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
           <CheckCircle2 className="w-5 h-5 text-white" />
         </button>
       </div>
+
+      <ConfirmDialog
+        isOpen={isDiscardOpen}
+        onClose={() => setIsDiscardOpen(false)}
+        onConfirm={handleDiscard}
+        icon={Trash2}
+        title="Discard this consultation?"
+        subtitle={patient.fullName}
+        message="Everything entered here and not saved will be cleared. Saved visits are not affected."
+        confirmLabel="Discard"
+      />
     </section>
   );
 };
