@@ -1,2 +1,2 @@
-export * from "./ReactionBadge";
+export * from "./reactionIcons";
 export * from "./VisitActionsMenu";

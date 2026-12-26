@@ -20,7 +20,7 @@ A focused, keyboard-friendly OPD workspace built around one doctor's homoeopathi
 
 ## Operating Context
 
-Clinic desktop browser. The OPD screen places patient search, recent history, and the consultation composer side by side. The history column expands to a patient's complete record, and their details are edited or deleted from the same place.
+Clinic desktop browser. The OPD screen places patient search, recent history, and the consultation composer side by side. The history column holds a patient's complete record, and their details are edited or deleted from the same place.
 
 ## Capabilities and Constraints
 

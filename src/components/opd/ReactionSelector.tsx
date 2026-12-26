@@ -1,13 +1,8 @@
 "use client";
 
 import React from "react";
-import {
-	TrendingUp,
-	Minus,
-	TrendingDown,
-	type LucideIcon,
-} from "lucide-react";
 import { ReactionType } from "@/types";
+import { REACTION_ICONS } from "@/components/ui/clinical";
 import { FOLLOW_UP_REACTIONS, getReactionMeta } from "@/constants/vocab";
 
 interface ReactionSelectorProps {
@@ -15,12 +10,6 @@ interface ReactionSelectorProps {
 	currentReaction: ReactionType | null;
 	onSelectReaction: (reaction: ReactionType) => void;
 }
-
-const REACTION_ICONS: Record<Exclude<ReactionType, "First Visit">, LucideIcon> = {
-	Decline: TrendingDown,
-	"No Change": Minus,
-	Improved: TrendingUp,
-};
 
 export const ReactionSelector: React.FC<ReactionSelectorProps> = ({
 	currentReaction,

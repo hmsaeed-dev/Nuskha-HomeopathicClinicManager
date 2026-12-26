@@ -41,7 +41,9 @@ export default function ReviewHistoryCardPage() {
     <main className="min-h-screen bg-brand-surface p-6">
       <div className="w-full max-w-110 flex flex-col gap-4">
         <VisitCard visit={visit} visitNumber={4} currency="Rs." patientName="Saeedullah Khan" isLatest />
-        <VisitCard visit={visit} visitNumber={4} currency="Rs." patientName="Saeedullah Khan" defaultExpanded />
+        <VisitCard visit={{ ...visit, id: "v-review-2", reaction: "Decline", feeStatus: "Due" }} visitNumber={3} currency="Rs." patientName="Saeedullah Khan" />
+        <VisitCard visit={{ ...visit, id: "v-review-3", reaction: "No Change" }} visitNumber={2} currency="Rs." patientName="Saeedullah Khan" />
+        <VisitCard visit={{ ...visit, id: "v-review-4", reaction: "First Visit" }} visitNumber={1} currency="Rs." patientName="Saeedullah Khan" />
       </div>
     </main>
   );

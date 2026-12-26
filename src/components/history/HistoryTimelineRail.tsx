@@ -14,9 +14,6 @@ import { useSettingsContext } from '@/context/SettingsContext';
 import { PatientActions } from '@/components/patients/PatientActions';
 import { VisitCard } from './VisitCard';
 
-/** Visits shown before the doctor asks for the full history. */
-const RECENT_VISITS = 3;
-
 interface HistoryTimelineRailProps {
   patient: Patient;
 }
@@ -26,10 +23,6 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
 }) => {
   const { settlePatientDues, focusedVisitId, setFocusedVisitId } = usePatientsContext();
   const { audioChimeEnabled, clinicConfig } = useSettingsContext();
-  // A visit opened from Analytics may be older than the recent ones.
-  const [isShowingAll, setIsShowingAll] = useState(
-    () => patient.pastVisits.findIndex((v) => v.id === focusedVisitId) >= RECENT_VISITS
-  );
   const [isSettledJustNow, setIsSettledJustNow] = useState(false);
   const [settleError, setSettleError] = useState<{ patientId: string; message: string } | null>(null);
   const historyScrollRef = useRef<HTMLDivElement>(null);
@@ -51,8 +44,6 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
       .filter((v) => v.feeStatus === 'Due')
       .reduce((sum, v) => sum + (v.fee || 0), 0);
   }, [patient.pastVisits]);
-
-  const visits = isShowingAll ? patient.pastVisits : patient.pastVisits.slice(0, RECENT_VISITS);
 
   // 1-Click Settle Dues handler
   const handleSettleDues = async () => {
@@ -145,15 +136,10 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
           <h2 className="font-display text-base font-bold text-content-primary">
             History
           </h2>
-          {patient.pastVisits.length > RECENT_VISITS && (
-            <button
-              type="button"
-              onClick={() => setIsShowingAll((showing) => !showing)}
-              aria-expanded={isShowingAll}
-              className="text-xs font-bold text-brand-primary hover:text-brand-primary-dark transition-colors cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-            >
-              {isShowingAll ? 'Show recent' : `Show all ${patient.pastVisits.length} visits`}
-            </button>
+          {patient.pastVisits.length > 0 && (
+            <span className="text-xs font-medium tabular-nums text-content-secondary">
+              {patient.pastVisits.length} {patient.pastVisits.length === 1 ? 'visit' : 'visits'}
+            </span>
           )}
         </div>
 
@@ -166,8 +152,8 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
               </div>
             </div>
           ) : (
-            <div className="flex flex-col gap-2.5 my-1">
-              {visits.map((visit, index) => (
+            <div className="flex flex-col gap-3 my-1">
+              {patient.pastVisits.map((visit, index) => (
                 <VisitCard
                   key={visit.id}
                   visit={visit}
@@ -176,7 +162,6 @@ export const HistoryTimelineRail: React.FC<HistoryTimelineRailProps> = ({
                   patientName={patient.fullName}
                   isFocused={visit.id === focusedVisitId}
                   isLatest={index === 0}
-                  defaultExpanded={visit.id === focusedVisitId}
                 />
               ))}
             </div>
