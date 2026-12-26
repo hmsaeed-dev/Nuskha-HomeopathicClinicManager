@@ -23,5 +23,4 @@ export const fadeAnimate = { opacity: 1 };
 
 export const scaleInitial = { opacity: 0, scale: 0.96 };
 export const scaleAnimate = { opacity: 1, scale: 1 };
-export const scaleExit = { opacity: 0, scale: 0.97, transition: exitTransition };
 export const menuExit = { opacity: 0, scale: 0.96, transition: exitTransition };
