@@ -554,7 +554,7 @@ async function showAbout(): Promise<void> {
     type: 'info',
     title: `About ${PRODUCT.name}`,
     message: `${PRODUCT.name} ${app.getVersion()}`,
-    detail: `${PRODUCT.tagline}\nMade by ${PRODUCT.maker} · ${PRODUCT.websiteLabel}\n\n${PRODUCT.copyright}`,
+    detail: `${PRODUCT.tagline}\nMade by ${PRODUCT.maker} · ${PRODUCT.websiteLabel}\n\n${PRODUCT.legalNotice}\n\n${PRODUCT.copyright}`,
     buttons: ['Close', 'Visit Website'],
     defaultId: 0,
     cancelId: 0,

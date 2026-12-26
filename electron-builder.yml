@@ -16,6 +16,11 @@ files:
   - public/logos/nuskha-logomark-full-color.svg
   - "!brand-kit/**"
   - "!backups/**"
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.nuskha.txt
+  - from: NOTICE.md
+    to: NOTICE.nuskha.md
 extraResources:
   - from: .next/standalone
     to: standalone

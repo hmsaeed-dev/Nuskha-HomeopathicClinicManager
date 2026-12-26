@@ -1,12 +1,13 @@
 import React from 'react';
 import Image from 'next/image';
-import { CodeXml, ExternalLink, Globe, UserRound } from 'lucide-react';
+import { CodeXml, ExternalLink, Globe, Scale, UserRound } from 'lucide-react';
 import { PRODUCT } from '../../../desktop/product';
 
 const LINKS = [
   { label: 'Website', value: PRODUCT.websiteLabel, href: PRODUCT.website, icon: Globe },
   { label: 'Made by', value: PRODUCT.maker, href: PRODUCT.makerUrl, icon: UserRound },
   { label: 'Source code', value: 'GitHub', href: PRODUCT.sourceUrl, icon: CodeXml },
+  { label: 'Licence', value: PRODUCT.license, href: PRODUCT.licenseUrl, icon: Scale },
 ];
 
 export const AboutPanel: React.FC = () => (
@@ -48,8 +49,11 @@ export const AboutPanel: React.FC = () => (
       ))}
     </ul>
 
-    <p className="text-xs text-content-secondary">
-      {PRODUCT.copyright}. The Nuskha name and logo belong to {PRODUCT.maker}.
-    </p>
+    <div className="flex flex-col gap-2 text-xs leading-relaxed text-content-secondary">
+      <p>{PRODUCT.legalNotice}</p>
+      <p>
+        {PRODUCT.copyright}. The Nuskha name and logo belong to {PRODUCT.maker}.
+      </p>
+    </div>
   </div>
 );

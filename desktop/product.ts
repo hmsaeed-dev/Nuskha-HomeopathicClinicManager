@@ -13,4 +13,9 @@ export const PRODUCT = {
   websiteLabel: 'nuskha.hmsaeed.com',
   sourceUrl: 'https://github.com/hmsaeed-dev/nuskha-clinic',
   copyright: '© 2026 HMSaeed',
+  license: 'GNU AGPL v3',
+  licenseUrl: 'https://www.gnu.org/licenses/agpl-3.0.html',
+  /** Shown wherever the app states its license. The full terms are in NOTICE.md. */
+  legalNotice:
+    'Free software: you may share and change it under the GNU Affero General Public License, version 3. It comes with no warranty. Modified versions must credit Nuskha by HMSaeed and use a different name and logo.',
 } as const;

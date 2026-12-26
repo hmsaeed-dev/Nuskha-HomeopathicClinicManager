@@ -122,3 +122,12 @@ the same way but does not take a backup.
 
 The **Clinic** menu and system tray also provide *Backup Database Now*, *Open Backups Folder*,
 and *Database Connection Settings*.
+
+## License
+
+Nuskha is open source under the [GNU Affero General Public License v3.0](LICENSE). You may use, share
+and change it. If you distribute a modified version, or let others use one over a network, you must
+offer its source code under the same license.
+
+Modified versions must credit Nuskha by HMSaeed and use a different name and logo. The exact terms
+are in [NOTICE.md](NOTICE.md).
