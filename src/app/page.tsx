@@ -7,6 +7,7 @@ import { HistoryTimelineRail } from '@/components/history/HistoryTimelineRail';
 import { ConsultationComposer } from '@/components/opd/ConsultationComposer';
 import { usePatientsContext } from '@/context/PatientsContext';
 import { BrandedLoader } from '@/components/ui/BrandedLoader';
+import { isDialogOpen } from '@/utils/dialog';
 import { useOpdKeyboardNavigation } from '@/hooks/useOpdKeyboardNavigation';
 
 export default function OpdPage() {
@@ -30,6 +31,7 @@ export default function OpdPage() {
   // Focus search input on Alt+S or '/' when on OPD page
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isDialogOpen()) return;
       const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       const isInputFocused =
         targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select';

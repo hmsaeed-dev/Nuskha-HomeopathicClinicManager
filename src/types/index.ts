@@ -46,6 +46,11 @@ export interface PastVisit {
   fee: number;
   feeStatus: FeeStatus;
   editedAt?: string;
+  /**
+   * True for today's registration visit that has no consultation yet. The next
+   * consultation completes this visit instead of adding another one.
+   */
+  awaitingConsultation?: boolean;
 }
 
 export interface ChiefComplaint {

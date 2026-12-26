@@ -9,6 +9,9 @@ import {
   DISPENSING_VEHICLES,
 } from '@/constants/clinical';
 
+/** Id of the shared <datalist> of dosage macros rendered by the composer. */
+export const DOSAGE_OPTIONS_ID = 'dosage-macro-options';
+
 interface PrescriptionRowProps {
   prescription: PrescriptionItem;
   index: number;
@@ -180,6 +183,21 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Row 2: Dosage, with the clinic's saved macros as suggestions */}
+      <input
+        type="text"
+        aria-label={`Dosage for medicine ${index + 1}`}
+        list={DOSAGE_OPTIONS_ID}
+        maxLength={250}
+        value={prescription.dosage}
+        onChange={(e) => onUpdateField('dosage', e.target.value)}
+        data-opd-focusable
+        data-prescription-index={index}
+        data-prescription-field="dosage"
+        className="w-full px-2.5 py-2 rounded-lg bg-white shadow-2xs text-xs font-semibold text-content-primary border border-border-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary placeholder:text-content-secondary placeholder:font-normal"
+        placeholder="Dosage, e.g. 4 pills TDS (↓ presets)"
+      />
     </div>
   );
 };

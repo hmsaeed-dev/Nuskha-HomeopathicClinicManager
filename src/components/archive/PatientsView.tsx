@@ -60,6 +60,11 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 	);
 	const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 	const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+	const [settleError, setSettleError] = useState<{
+		patientId: string;
+		message: string;
+	} | null>(null);
+	const [deleteError, setDeleteError] = useState<string | null>(null);
 	const [deleteTarget, setDeleteTarget] = useState<Patient | null>(null);
 	const shouldReduceMotion = useReducedMotion() ?? false;
 	useBodyScrollLock(isDeleteConfirmOpen);
@@ -381,6 +386,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 										<button
 											type="button"
 											onClick={async () => {
+												setSettleError(null);
 												try {
 													await settlePatientDues(
 														selectedPatient.id,
@@ -390,10 +396,13 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 														audioChimeEnabled,
 													);
 												} catch (err) {
-													console.error(
-														"Failed to settle patient dues:",
-														err,
-													);
+													setSettleError({
+														patientId: selectedPatient.id,
+														message:
+															err instanceof Error
+																? err.message
+																: "Failed to settle dues.",
+													});
 													playUiCue(
 														"error",
 														audioChimeEnabled,
@@ -430,6 +439,7 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 										type="button"
 										onClick={() => {
 											setDeleteTarget(selectedPatient);
+											setDeleteError(null);
 											setIsDeleteConfirmOpen(true);
 										}}
 										className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/20 hover:bg-rose-600 text-white text-xs font-bold transition-all active:scale-98 cursor-pointer"
@@ -495,6 +505,12 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 									</div>
 								)}
 						</div>
+
+						{settleError?.patientId === selectedPatient.id && (
+							<div role="alert" className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+								Dues were not settled. {settleError.message}
+							</div>
+						)}
 
 						{/* 2. Lifetime Case Summary Ribbon */}
 						<div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
@@ -719,6 +735,11 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 								This will permanently delete the patient record
 								and consultation history.
 							</p>
+							{deleteError && (
+								<div role="alert" className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+									{deleteError}
+								</div>
+							)}
 							<div className="flex items-center justify-end gap-2 pt-2 border-t border-border-subtle">
 								<button
 									type="button"
@@ -732,15 +753,17 @@ export const PatientsView: React.FC<PatientsViewProps> = ({
 								<button
 									type="button"
 									onClick={async () => {
+										setDeleteError(null);
 										try {
 											await deletePatient(
 												deleteTarget.id,
 											);
 											setIsDeleteConfirmOpen(false);
 										} catch (err) {
-											console.error(
-												"Failed to archive patient:",
-												err,
+											setDeleteError(
+												err instanceof Error
+													? err.message
+													: "Failed to delete patient.",
 											);
 										}
 									}}

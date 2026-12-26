@@ -1,6 +1,7 @@
 "use client";
 
 import { RefObject, useEffect, useRef } from "react";
+import { isDialogOpen } from "@/utils/dialog";
 
 type OpdColumn = "patients" | "history" | "editor";
 
@@ -18,11 +19,6 @@ function isEditingTarget(target: EventTarget | null): boolean {
     target instanceof HTMLTextAreaElement ||
     target instanceof HTMLSelectElement
   );
-}
-
-function isInsideModal(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return Boolean(target.closest('[role="dialog"], [aria-modal="true"]'));
 }
 
 export function useOpdKeyboardNavigation({
@@ -72,7 +68,7 @@ export function useOpdKeyboardNavigation({
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (isInsideModal(event.target)) return;
+      if (isDialogOpen()) return;
 
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();

@@ -6,10 +6,34 @@ import { FeeStatus, Patient, ReactionType, PrescriptionItem } from '@/types';
 import { useSettingsContext } from '@/context/SettingsContext';
 import { playUiCue } from '@/utils/sound';
 import { useConsultationForm } from '@/hooks/useConsultationForm';
-import { REACTIONS } from '@/constants/vocab';
+import { FEE_STATUSES, REACTIONS } from '@/constants/vocab';
+import { isDialogOpen } from '@/utils/dialog';
 import { ReactionSelector } from './ReactionSelector';
-import { PrescriptionRow } from './PrescriptionRow';
+import { DOSAGE_OPTIONS_ID, PrescriptionRow } from './PrescriptionRow';
 import { CourseDurationSelector } from './CourseDurationSelector';
+
+/** Returns what still needs attention before saving, or null when complete. */
+function findProblem(input: {
+  reaction: ReactionType | null;
+  symptoms: string;
+  prescriptions: PrescriptionItem[];
+  fee: number;
+}): string | null {
+  if (!input.reaction) return "Choose the patient's reaction (keys 1–4).";
+  if (!input.symptoms.trim() && input.prescriptions.length === 0) {
+    return 'Enter observations or at least one medicine.';
+  }
+  const incomplete = input.prescriptions.find(
+    (rx) => !rx.remedy.trim() || !rx.dosage.trim()
+  );
+  if (incomplete) {
+    return incomplete.remedy.trim()
+      ? `Enter a dosage for ${incomplete.remedy.trim()}.`
+      : 'Enter a medicine name, or remove the row.';
+  }
+  if (!Number.isFinite(input.fee) || input.fee < 0) return 'Enter a valid fee.';
+  return null;
+}
 
 interface ConsultationComposerProps {
   patient: Patient;
@@ -29,13 +53,16 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   patient,
   onSaveConsultation,
 }) => {
-  const { clinicConfig, audioChimeEnabled, singleKeyShortcutsEnabled } = useSettingsContext();
+  const { clinicConfig, dosageMacros, audioChimeEnabled, singleKeyShortcutsEnabled } =
+    useSettingsContext();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [isJustSaved, setIsJustSaved] = useState(false);
   const inFlightRef = useRef(false);
   const pendingIdemKeyRef = useRef<string | null>(null);
 
   const {
+    openVisit,
     reaction,
     setReaction,
     symptoms,
@@ -48,16 +75,42 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     fee,
     setFee,
     feeStatus,
+    setFeeStatus,
     activeRemedySearchIndex,
     setActiveRemedySearchIndex,
     handleRepeatLastRx,
     handleAddRemedy,
     handleRemoveRemedy,
     handleUpdateRemedy,
+    resetForm,
   } = useConsultationForm({ patient });
+
+  useEffect(() => {
+    if (!isJustSaved) return;
+    const timeout = setTimeout(() => setIsJustSaved(false), 4000);
+    return () => clearTimeout(timeout);
+  }, [isJustSaved]);
 
   const handleSave = useCallback(async () => {
     if (inFlightRef.current) return;
+
+    // Rows the doctor never filled in are not part of the prescription.
+    const filledPrescriptions = prescriptions.filter(
+      (rx) => rx.remedy.trim() || rx.dosage.trim()
+    );
+    const problem = findProblem({
+      reaction,
+      symptoms,
+      prescriptions: filledPrescriptions,
+      fee,
+    });
+    if (problem || !reaction) {
+      setIsJustSaved(false);
+      setSaveError(problem);
+      playUiCue('error', audioChimeEnabled);
+      return;
+    }
+
     inFlightRef.current = true;
     setIsSubmitting(true);
     setSaveError(null);
@@ -73,7 +126,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
       await onSaveConsultation({
         reaction,
         symptoms,
-        prescriptions,
+        prescriptions: filledPrescriptions,
         doctorNotes,
         durationDays,
         fee,
@@ -82,6 +135,8 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
       });
 
       pendingIdemKeyRef.current = null;
+      resetForm();
+      setIsJustSaved(true);
       playUiCue('save', audioChimeEnabled);
     } catch (err) {
       setSaveError(
@@ -102,6 +157,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
     durationDays,
     fee,
     feeStatus,
+    resetForm,
   ]);
 
   const handleAddRemedyWithFocus = useCallback(() => {
@@ -142,6 +198,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
   // Global & OPD Keyboard Shortcuts Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isDialogOpen()) return;
       const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       const isInputFocused =
         targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select';
@@ -202,7 +259,7 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
             Consultation
           </h2>
           <span className="text-sm font-bold text-brand-primary">
-            Visit {patient.totalVisits + 1}
+            Visit {openVisit ? patient.totalVisits : patient.totalVisits + 1}
           </span>
         </div>
 
@@ -271,6 +328,11 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
             />
           ))}
         </div>
+        <datalist id={DOSAGE_OPTIONS_ID}>
+          {dosageMacros.map((macro) => (
+            <option key={macro} value={macro} />
+          ))}
+        </datalist>
       </div>
 
       {/* 4. Course Duration Stepper */}
@@ -298,30 +360,59 @@ export const ConsultationComposer: React.FC<ConsultationComposerProps> = ({
         </div>
 
         <div className="col-span-4 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <label htmlFor="fee" className="text-xs font-bold text-content-primary">
-              Fee ({clinicConfig.currency})
-            </label>
-            <span className="text-xs text-brand-primary font-bold">{feeStatus}</span>
-          </div>
+          <label htmlFor="fee" className="text-md font-bold text-content-primary">
+            Fee ({clinicConfig.currency})
+          </label>
           <div className="relative flex items-center">
             <input
               id="fee"
               data-opd-focusable
               type="number"
+              min="0"
               value={fee}
               onChange={(e) => setFee(Number(e.target.value))}
               className="w-full px-3 py-2 rounded-xl bg-brand-surface-subtle text-xs font-mono font-bold text-content-primary focus:outline-none focus:ring-2 focus:ring-brand-primary shadow-2xs border border-border-subtle"
             />
           </div>
         </div>
+
+        <div
+          role="group"
+          aria-label="Fee status"
+          className="col-span-12 grid grid-cols-3 gap-1 p-1 rounded-xl bg-brand-surface-subtle border border-border-subtle"
+        >
+          {FEE_STATUSES.map((status) => {
+            const isSelected = feeStatus === status.value;
+            return (
+              <button
+                key={status.value}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setFeeStatus(status.value)}
+                data-opd-focusable
+                className={`py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
+                  isSelected
+                    ? status.badgeClass
+                    : 'border border-transparent text-content-secondary hover:bg-white'
+                }`}
+              >
+                {status.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* 6. Primary Action Button */}
       <div className="pt-2 flex flex-col gap-2">
         {saveError && (
-          <div className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+          <div role="alert" className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
             {saveError}
+          </div>
+        )}
+        {isJustSaved && !saveError && (
+          <div role="status" className="px-3 py-2 rounded-xl bg-reaction-improved-container text-reaction-improved text-xs font-semibold">
+            Consultation saved for {patient.fullName}.
           </div>
         )}
         <button

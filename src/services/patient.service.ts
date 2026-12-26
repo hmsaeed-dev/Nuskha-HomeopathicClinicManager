@@ -80,6 +80,14 @@ interface SeverityHistoryRow {
   score: number;
 }
 
+/**
+ * Registration opens a visit holding only a token and fee. Until a consultation
+ * completes it, that visit is recognised by this placeholder text, together
+ * with having no course duration and no prescriptions.
+ */
+const REGISTRATION_SYMPTOMS = 'Walk-in registration';
+const REGISTRATION_NOTES = 'Initial registration & OPD check-in';
+
 function toIsoDateOnly(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
@@ -115,6 +123,7 @@ function hydratePatients(
     });
   }
 
+  const todayClinicDate = getClinicDateString(new Date(), timeZone);
   const patientPublicIdById = new Map<number, string>();
   for (const p of patientRows) {
     patientPublicIdById.set(p.id, p.public_id);
@@ -163,6 +172,11 @@ function hydratePatients(
       fee: Number(v.fee),
       feeStatus: v.fee_status,
       editedAt: v.edited_at ? v.edited_at.toISOString() : undefined,
+      awaitingConsultation:
+        clinicDateStr === todayClinicDate &&
+        v.symptoms === REGISTRATION_SYMPTOMS &&
+        v.duration_days === null &&
+        !rxByVisitId.has(v.id),
     });
   }
 
@@ -496,8 +510,8 @@ export async function createPatient(input: {
         .input('visitedAt', sql.DateTimeOffset, now)
         .input('tokenNo', sql.Int, tokenNo)
         .input('reaction', sql.NVarChar(30), 'First Visit')
-        .input('symptoms', sql.NVarChar(sql.MAX), 'Walk-in registration')
-        .input('doctorNotes', sql.NVarChar(sql.MAX), 'Initial registration & OPD check-in')
+        .input('symptoms', sql.NVarChar(sql.MAX), REGISTRATION_SYMPTOMS)
+        .input('doctorNotes', sql.NVarChar(sql.MAX), REGISTRATION_NOTES)
         .input('fee', sql.Decimal(10, 2), input.initialFee)
         .input('feeStatus', sql.NVarChar(10), feeStatus)
         .query(`
@@ -682,37 +696,75 @@ export async function saveConsultation(
       }
     }
 
-    // 3. Atomically allocate next daily token using MERGE WITH (HOLDLOCK)
-    const tokenNo = await allocateNextDailyToken(tx, clinicDate);
-    const visitPublicId = `v-${crypto.randomUUID().slice(0, 8)}`;
-
-    // 4. Insert visit
-    const visitInsertRes = await new sql.Request(tx)
-      .input('publicId', sql.NVarChar(50), visitPublicId)
+    // 3. A patient registered today already has a visit with a token and fee.
+    // Complete that one so the token and fee are not counted twice.
+    const openVisitRes = await new sql.Request(tx)
       .input('patientId', sql.Int, patientRow.id)
       .input('clinicDate', sql.Date, clinicDate)
+      .input('registrationSymptoms', sql.NVarChar(100), REGISTRATION_SYMPTOMS)
+      .query<{ id: number; public_id: string; token_no: number }>(`
+        SELECT TOP 1 v.id, v.public_id, v.token_no
+        FROM dbo.visits v WITH (UPDLOCK, HOLDLOCK)
+        WHERE v.patient_id = @patientId
+          AND v.clinic_date = @clinicDate
+          AND v.symptoms = @registrationSymptoms
+          AND v.duration_days IS NULL
+          AND NOT EXISTS (SELECT 1 FROM dbo.prescriptions rx WHERE rx.visit_id = v.id)
+        ORDER BY v.id DESC
+      `);
+    const openVisit = openVisitRes.recordset[0];
+
+    const tokenNo = openVisit
+      ? openVisit.token_no
+      : await allocateNextDailyToken(tx, clinicDate);
+    const visitPublicId =
+      openVisit?.public_id ?? `v-${crypto.randomUUID().slice(0, 8)}`;
+
+    // 4. Complete the registration visit, or insert a new one
+    const visitRequest = new sql.Request(tx)
       .input('visitedAt', sql.DateTimeOffset, now)
-      .input('tokenNo', sql.Int, tokenNo)
       .input('reaction', sql.NVarChar(30), input.reaction)
       .input('symptoms', sql.NVarChar(sql.MAX), input.symptoms)
       .input('doctorNotes', sql.NVarChar(sql.MAX), input.doctorNotes ?? null)
       .input('durationDays', sql.Int, input.durationDays ?? null)
       .input('fee', sql.Decimal(10, 2), input.fee)
       .input('feeStatus', sql.NVarChar(10), input.feeStatus)
-      .input('idemKey', sql.NVarChar(64), input.idempotencyKey ?? null)
-      .query<{ id: number }>(`
-        INSERT INTO dbo.visits (
-          public_id, patient_id, clinic_date, visited_at, token_no,
-          reaction, symptoms, doctor_notes, duration_days, fee, fee_status, idempotency_key
-        )
-        OUTPUT INSERTED.id
-        VALUES (
-          @publicId, @patientId, @clinicDate, @visitedAt, @tokenNo,
-          @reaction, @symptoms, @doctorNotes, @durationDays, @fee, @feeStatus, @idemKey
-        );
-      `);
+      .input('idemKey', sql.NVarChar(64), input.idempotencyKey ?? null);
 
-    const dbVisitId = visitInsertRes.recordset[0].id;
+    let dbVisitId: number;
+    if (openVisit) {
+      await visitRequest.input('visitId', sql.Int, openVisit.id).query(`
+        UPDATE dbo.visits
+        SET visited_at = @visitedAt,
+            reaction = @reaction,
+            symptoms = @symptoms,
+            doctor_notes = @doctorNotes,
+            duration_days = @durationDays,
+            fee = @fee,
+            fee_status = @feeStatus,
+            idempotency_key = @idemKey
+        WHERE id = @visitId;
+      `);
+      dbVisitId = openVisit.id;
+    } else {
+      const visitInsertRes = await visitRequest
+        .input('publicId', sql.NVarChar(50), visitPublicId)
+        .input('patientId', sql.Int, patientRow.id)
+        .input('clinicDate', sql.Date, clinicDate)
+        .input('tokenNo', sql.Int, tokenNo)
+        .query<{ id: number }>(`
+          INSERT INTO dbo.visits (
+            public_id, patient_id, clinic_date, visited_at, token_no,
+            reaction, symptoms, doctor_notes, duration_days, fee, fee_status, idempotency_key
+          )
+          OUTPUT INSERTED.id
+          VALUES (
+            @publicId, @patientId, @clinicDate, @visitedAt, @tokenNo,
+            @reaction, @symptoms, @doctorNotes, @durationDays, @fee, @feeStatus, @idemKey
+          );
+        `);
+      dbVisitId = visitInsertRes.recordset[0].id;
+    }
 
     // 5. Insert prescriptions
     const insertedRx: PrescriptionItem[] = [];
@@ -751,6 +803,13 @@ export async function saveConsultation(
       .input('patientId', sql.Int, patientRow.id)
       .query('UPDATE dbo.patients SET updated_at = SYSDATETIMEOFFSET() WHERE id = @patientId');
 
+    // Completing an earlier token must not lower the day's counter on screen.
+    const counterRes = await new sql.Request(tx)
+      .input('clinicDate', sql.Date, clinicDate)
+      .query<{ last_token_no: number }>(
+        'SELECT last_token_no FROM dbo.daily_counters WHERE clinic_date = @clinicDate'
+      );
+
     await tx.commit();
 
     return {
@@ -768,7 +827,7 @@ export async function saveConsultation(
         fee: Number(input.fee),
         feeStatus: input.feeStatus,
       },
-      todayCount: tokenNo,
+      todayCount: counterRes.recordset[0]?.last_token_no ?? tokenNo,
     };
   } catch (err) {
     await tx.rollback();
