@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { Droplet, Pill, Trash2 } from 'lucide-react';
-import { PrescriptionItem, DispensingVehicle } from '@/types';
+import { PrescriptionItem, DispensingVehicle, Remedy } from '@/types';
+import { searchRemedies } from '@/utils/remedySearch';
 import {
-  COMMON_REMEDIES,
   COMMON_POTENCIES,
   DISPENSING_VEHICLES,
 } from '@/constants/clinical';
@@ -12,6 +12,9 @@ import {
 interface PrescriptionRowProps {
   prescription: PrescriptionItem;
   index: number;
+  remedies: Remedy[];
+  /** The list could not be loaded; names can still be typed by hand. */
+  isRemedyListUnavailable: boolean;
   isSearchActive: boolean;
   onOpenSearch: () => void;
   onCloseSearch: () => void;
@@ -22,6 +25,8 @@ interface PrescriptionRowProps {
 export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
   prescription,
   index,
+  remedies,
+  isRemedyListUnavailable,
   isSearchActive,
   onOpenSearch,
   onCloseSearch,
@@ -30,9 +35,25 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
 }) => {
   const [highlightedIndex, setHighlightedIndex] = useState(0);
 
-  const filteredRemedies = COMMON_REMEDIES.filter((remedy) =>
-    remedy.toLowerCase().includes(prescription.remedy.toLowerCase())
-  ).slice(0, 6);
+  const listId = useId();
+
+  const matches = useMemo(
+    () => (isSearchActive ? searchRemedies(remedies, prescription.remedy) : []),
+    [isSearchActive, remedies, prescription.remedy]
+  );
+  const optionId = (optionIndex: number) => `${listId}-option-${optionIndex}`;
+
+  const choose = (remedy: Remedy) => {
+    onUpdateField('remedy', remedy.name);
+    onCloseSearch();
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>(
+          `[data-prescription-index="${index}"][data-prescription-field="potency"]`
+        )
+        ?.focus();
+    });
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onUpdateField('remedy', e.target.value);
@@ -41,7 +62,7 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!isSearchActive || filteredRemedies.length === 0) {
+    if (!isSearchActive || matches.length === 0) {
       if (e.key === 'ArrowDown') {
         onOpenSearch();
       }
@@ -51,23 +72,13 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
     // Keyboard navigation through remedy suggestions
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setHighlightedIndex((prev) => (prev + 1) % filteredRemedies.length);
+      setHighlightedIndex((prev) => (prev + 1) % matches.length);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setHighlightedIndex((prev) => (prev - 1 + filteredRemedies.length) % filteredRemedies.length);
-    } else if (e.key === 'Enter') {
-      if (filteredRemedies[highlightedIndex]) {
-        e.preventDefault();
-        onUpdateField('remedy', filteredRemedies[highlightedIndex]);
-        onCloseSearch();
-        requestAnimationFrame(() => {
-          document
-            .querySelector<HTMLElement>(
-              `[data-prescription-index="${index}"][data-prescription-field="potency"]`
-            )
-            ?.focus();
-        });
-      }
+      setHighlightedIndex((prev) => (prev - 1 + matches.length) % matches.length);
+    } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      choose(matches[Math.min(highlightedIndex, matches.length - 1)].remedy);
     } else if (e.key === 'Escape') {
       e.preventDefault();
       onCloseSearch();
@@ -90,7 +101,19 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
               data-opd-focusable
               data-prescription-index={index}
               data-prescription-field="remedy"
-              onFocus={onOpenSearch}
+              role="combobox"
+              autoComplete="off"
+              aria-expanded={isSearchActive && matches.length > 0}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-activedescendant={
+                isSearchActive && matches.length > 0 ? optionId(highlightedIndex) : undefined
+              }
+              onFocus={() => {
+                setHighlightedIndex(0);
+                onOpenSearch();
+              }}
+              onBlur={onCloseSearch}
               onKeyDown={handleInputKeyDown}
               onChange={handleInputChange}
               className="w-full text-xs font-bold text-content-primary bg-transparent border-0 p-0 focus:outline-none placeholder:text-content-secondary placeholder:font-normal"
@@ -99,32 +122,53 @@ export const PrescriptionRow: React.FC<PrescriptionRowProps> = ({
             />
           </div>
 
-          {/* Autocomplete Dropdown with Keyboard Highlight */}
-          {isSearchActive && filteredRemedies.length > 0 && (
-            <div className="absolute z-20 left-0 right-0 top-full mt-1 bg-white rounded-xl shadow-xl max-h-48 overflow-y-auto p-1 border-2 border-border-strong">
-              {filteredRemedies.map((remedyName, index) => {
-                const isHighlighted = index === highlightedIndex;
-
-                return (
-                  <button
-                    key={remedyName}
-                    type="button"
-                    onMouseEnter={() => setHighlightedIndex(index)}
-                    onMouseDown={() => {
-                      onUpdateField('remedy', remedyName);
-                      onCloseSearch();
-                    }}
-                    className={`w-full text-left px-3 py-2 text-xs font-bold rounded-md transition-colors cursor-pointer flex items-center justify-between ${
-                      isHighlighted
-                        ? 'bg-brand-primary-container text-brand-primary-dark'
-                        : 'text-content-primary hover:bg-brand-surface-subtle'
-                    }`}
-                  >
-                    <span>{remedyName}</span>
-                  </button>
-                );
-              })}
-            </div>
+          {/* Matching remedies. Any other name can still be typed. */}
+          {isSearchActive && matches.length > 0 && (
+            <ul
+              id={listId}
+              role="listbox"
+              aria-label="Matching remedies"
+              className="absolute z-20 left-0 top-full mt-1 w-full min-w-72 max-w-[calc(100vw-4rem)] bg-white rounded-xl shadow-xl p-1 border border-border-subtle"
+            >
+              {matches.map(({ remedy, matchedAlias }, optionIndex) => (
+                <li
+                  key={remedy.code}
+                  id={optionId(optionIndex)}
+                  role="option"
+                  aria-selected={optionIndex === highlightedIndex}
+                  onMouseEnter={() => setHighlightedIndex(optionIndex)}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    choose(remedy);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg cursor-pointer flex items-baseline justify-between gap-3 ${
+                    optionIndex === highlightedIndex
+                      ? 'bg-brand-primary-container text-brand-primary-dark'
+                      : 'text-content-primary'
+                  }`}
+                >
+                  <span className="min-w-0 truncate text-sm font-bold">
+                    {remedy.name}
+                    {matchedAlias && (
+                      <span className="ml-1.5 text-xs font-medium text-content-secondary">
+                        {matchedAlias}
+                      </span>
+                    )}
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-content-secondary">
+                    {remedy.abbreviation}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {isSearchActive && isRemedyListUnavailable && (
+            <p
+              role="status"
+              className="absolute z-20 left-0 top-full mt-1 w-full min-w-72 max-w-[calc(100vw-4rem)] px-3 py-2 bg-white rounded-xl shadow-xl border border-border-subtle text-xs text-content-secondary"
+            >
+              The remedy list could not be loaded. You can still type the name.
+            </p>
           )}
         </div>
 

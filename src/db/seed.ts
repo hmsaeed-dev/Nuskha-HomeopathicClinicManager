@@ -4,6 +4,7 @@ import { INITIAL_PATIENTS } from '../data/mockData';
 import { CLINIC_CONFIG } from '../config/clinic.config';
 import { DOSAGE_MACROS } from '../constants/clinical';
 import { buildVisitedAtIso, parseDisplayDateToClinicDate } from '../lib/clinicDate';
+import { REMEDY_ID_FOR_NAME } from '../services/remedy.service';
 
 loadLocalEnv();
 
@@ -231,10 +232,10 @@ async function seedDatabase(): Promise<void> {
             .input('sortOrder', sql.Int, idx)
             .query(`
               INSERT INTO dbo.prescriptions (
-                public_id, visit_id, remedy, potency, vehicle, dosage, is_repeat, sort_order
+                public_id, visit_id, remedy, remedy_id, potency, vehicle, dosage, is_repeat, sort_order
               )
               VALUES (
-                @publicId, @visitId, @remedy, @potency, @vehicle, @dosage, @isRepeat, @sortOrder
+                @publicId, @visitId, @remedy, ${REMEDY_ID_FOR_NAME}, @potency, @vehicle, @dosage, @isRepeat, @sortOrder
               );
             `);
           insertedPrescriptions++;
